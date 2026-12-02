@@ -41,7 +41,6 @@
             overflow-x: hidden;
         }
 
-        /* Єдина шкала типографіки: мінімум 12.5px по всьому сайту */
         .txt-meta {
             font-size: 12.5px;
             line-height: 1.4;
@@ -112,7 +111,6 @@
             line-height: 1.35;
         }
 
-        /* Прямокутні плашки вибору колірної схеми із заокругленими краями */
         .swatch-tile {
             width: 30px;
             height: 24px;
@@ -139,7 +137,6 @@
             background-color: var(--accent-soft) !important;
         }
 
-        /* Повзунки плеєра та фінансового калькулятора */
         input[type="range"] {
             -webkit-appearance: none;
             appearance: none;
@@ -163,7 +160,6 @@
             margin-top: -6px;
         }
 
-        /* Анімація камери AI-Reels у модулі нерухомості */
         @keyframes droneFlyZoom {
             0% { transform: scale(1.0) translate(0px, 0px); }
             50% { transform: scale(1.16) translate(-10px, -6px); }
@@ -190,11 +186,9 @@
 </head>
 <body class="antialiased selection:bg-purple-200 selection:text-purple-950">
 
-    <!-- ФІКСОВАНА ШАПКА САЙТУ -->
     <header class="sticky top-0 z-40 backdrop-blur-md border-b site-border" style="background-color: color-mix(in srgb, var(--bg-panel) 92%, transparent);">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <!-- Логотип ЕВРОМЕГАС -->
                 <a href="#top" class="flex items-center gap-3.5 group">
                     <div class="w-14 h-13 rounded-2xl flex items-center justify-center shrink-0 border-2 site-border shadow-sm" style="background-color: var(--bg-subpanel);">
                         <svg viewBox="0 0 120 100" shape-rendering="geometricPrecision" class="w-11 h-10">
@@ -210,7 +204,6 @@
                     </div>
                 </a>
 
-                <!-- Кнопки дій шапки -->
                 <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
                     <button type="button" onclick="toggleThemeDrawer()" class="px-3.5 py-2 rounded-xl border site-border txt-body font-bold flex items-center gap-2 cursor-pointer transition hover:opacity-90" style="background-color: var(--bg-panel);">
                         <span class="w-3 h-3 rounded-[4px] inline-block" style="background-color: var(--accent-color);"></span>
@@ -232,7 +225,6 @@
                 </div>
             </div>
 
-            <!-- Навігація + прямокутні плашки колірної схеми (локально для браузера відвідувача) -->
             <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t site-border">
                 <nav class="flex flex-wrap items-center gap-x-5 gap-y-1.5 txt-body font-semibold">
                     <a href="#services" class="hover:underline">Напрями та послуги</a>
@@ -249,7 +241,6 @@
             </div>
         </div>
 
-        <!-- Висувна панель локального налаштування палітри для відвідувача -->
         <div id="theme-drawer" class="hidden border-t site-border px-4 sm:px-6 lg:px-8 py-4" style="background-color: var(--bg-subpanel);">
             <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
                 <div class="space-y-1">
@@ -272,7 +263,6 @@
         </div>
     </header>
 
-    <!-- ПАНЕЛЬ ВЛАСНИКА (РЕЖИМ РЕДАКТОРА) — прихована для звичайних відвідувачів -->
     <section id="editor-panel" class="hidden border-b-2 site-border shadow-xl" style="background-color: #241547; color: #FFFFFF;">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/15">
@@ -300,7 +290,6 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                <!-- Нагадування PIN-коду та статус постійного сховища -->
                 <div class="rounded-2xl bg-white/5 border border-white/15 p-4 space-y-3">
                     <div class="txt-body font-extrabold text-amber-300">Постійне сховище (IndexedDB) та перенесення в нові версії</div>
                     <p class="txt-body text-slate-200">
@@ -315,7 +304,6 @@
                     </div>
                 </div>
 
-                <!-- Швидке додавання / заміна фото або треку за посиланням -->
                 <div class="rounded-2xl bg-white/5 border border-white/15 p-4 space-y-3">
                     <div class="txt-body font-extrabold text-emerald-300">Швидке додавання або заміна за HTTPS-посиланням</div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -337,10 +325,8 @@
         </div>
     </section>
 
-    <!-- ОСНОВНИЙ КОНТЕЙНЕР САЙТУ З ВІДСТУПАМИ ТА ЧІТКИМ РОЗДІЛЕННЯМ СЕКЦІЙ -->
     <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
 
-        <!-- 0. ПЕРШИЙ ЕКРАН (HERO) + КОМПАКТНА ПЛАШКА ДЛЯ ФОТОГРАФІЇ ПОРУЧ ІЗ ПЕРЕЛІКОМ РОБІТ -->
         <section class="site-card p-6 sm:p-8 space-y-6">
             <div class="space-y-4 max-w-4xl">
                 <div class="flex flex-wrap items-center gap-2.5">
@@ -361,7 +347,6 @@
                 </p>
             </div>
 
-            <!-- Перелік основних видів робіт + компактна плашка під фотографію в єдиному рівному ряду -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 items-stretch">
                 <div class="lg:col-span-3 site-subpanel p-4 sm:p-5 flex flex-col justify-between">
                     <div>
@@ -387,7 +372,6 @@
                     </div>
                 </div>
 
-                <!-- Компактна плашка для фотографії без підписів поруч із видами робіт -->
                 <div class="lg:col-span-3">
                     <div id="hero-photo-dropzone"
                          ondragover="handleZoneDragOver(event, this)"
@@ -400,7 +384,6 @@
                              alt=""
                              class="w-full h-full object-cover block">
 
-                        <!-- Елементи заміни фотографії (видимі ТІЛЬКИ в режимі редактора) -->
                         <div id="hero-photo-editor-controls" class="hidden absolute inset-0 bg-slate-950/65 backdrop-blur-[2px] flex flex-col items-center justify-center gap-2 p-2.5 text-center">
                             <span class="txt-meta font-bold text-white leading-snug">
                                 Перетягніть фото або оберіть файл
@@ -429,7 +412,6 @@
             </div>
         </section>
 
-        <!-- 1. НАПРЯМИ ТА ГАЛУЗЕВІ РІШЕННЯ -->
         <section id="services" class="space-y-6">
             <div class="flex flex-wrap items-end justify-between gap-4">
                 <div>
@@ -443,7 +425,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Картка 1: Кастомні додатки та сайти -->
                 <article class="site-card p-6 flex flex-col justify-between space-y-4">
                     <div class="space-y-3">
                         <span class="badge-accent inline-block px-3.5 py-1.5 rounded-lg text-[14px] font-extrabold">КВЕД 62.02 · Пріоритет №1</span>
@@ -464,7 +445,6 @@
                     </div>
                 </article>
 
-                <!-- Картка 2: AI Production -->
                 <article class="site-card p-6 flex flex-col justify-between space-y-4">
                     <div class="space-y-3">
                         <span class="badge-accent inline-block px-3.5 py-1.5 rounded-lg text-[14px] font-extrabold">AI Production · Автоматизація</span>
@@ -485,7 +465,6 @@
                     </div>
                 </article>
 
-                <!-- Картка 3: Право, бізнес, аудит та будівництво -->
                 <article class="site-card p-6 flex flex-col justify-between space-y-4">
                     <div class="space-y-3">
                         <span class="badge-accent inline-block px-3.5 py-1.5 rounded-lg text-[14px] font-extrabold">Право · ISO · Будівництво</span>
@@ -508,7 +487,6 @@
             </div>
         </section>
 
-        <!-- 2. ФОНОВИЙ МУЗИЧНИЙ ПЛЕЄР (СТАРТ 15%, ПЛЕЙЛИСТ БЕЗ ОБМЕЖЕНЬ, DRAG & DROP У РЕДАКТОРІ) -->
         <section id="audio-player-bar" class="site-card p-5 sm:p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
@@ -534,7 +512,6 @@
                 </div>
             </div>
 
-            <!-- Прогрес та гучність -->
             <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center pt-1">
                 <div class="md:col-span-8 flex items-center gap-3">
                     <span id="audio-time-cur" class="txt-meta font-bold w-12 text-right">00:00</span>
@@ -549,7 +526,6 @@
                 </div>
             </div>
 
-            <!-- Зона Drag & Drop для власника (видима лише в режимі редактора) -->
             <div id="audio-editor-dropzone" ondragover="handleZoneDragOver(event, this)" ondragleave="handleZoneDragLeave(event, this)" ondrop="handleAudioDrop(event, this)" class="hidden rounded-2xl border-2 border-dashed site-border p-4 text-center space-y-2" style="background-color: var(--bg-subpanel);">
                 <div class="txt-body font-extrabold">🎵 Перетягніть сюди аудіофайли (MP3, WAV, OGG, M4A) або оберіть з комп’ютера</div>
                 <p class="txt-meta site-muted">Підтримуються повноцінні композиції та пісні будь-якої тривалості. Усі завантажені треки автоматично зберігаються у постійному сховищі браузера (IndexedDB).</p>
@@ -559,11 +535,9 @@
                 </label>
             </div>
 
-            <!-- Список плейлиста -->
             <div id="audio-playlist-container" class="space-y-2 pt-1"></div>
         </section>
 
-        <!-- 3. УНІВЕРСАЛЬНА ЗМІШАНА МЕДІА-КАРУСЕЛЬ (ЗОБРАЖЕННЯ + ВІДЕО + REELS 9:16) -->
         <section id="media-carousel" class="site-card p-6 sm:p-8 space-y-5">
             <div class="flex flex-wrap items-end justify-between gap-3">
                 <div>
@@ -585,7 +559,6 @@
                 </div>
             </div>
 
-            <!-- Зона Drag & Drop каруселі (активна лише в режимі редактора) -->
             <div id="carousel-editor-dropzone" ondragover="handleZoneDragOver(event, this)" ondragleave="handleZoneDragLeave(event, this)" ondrop="handleCarouselDrop(event, this)" class="hidden rounded-2xl border-2 border-dashed site-border p-4 text-center space-y-2" style="background-color: var(--bg-subpanel);">
                 <div class="txt-body font-extrabold">🖼️ Перетягніть сюди зображення (JPG/PNG/WebP) або відео / Reels (MP4/WebM)</div>
                 <p class="txt-meta site-muted">Усі додані фото й відео Reels автоматично зберігаються у постійному сховищі браузера (IndexedDB) і не зникають при оновленні сторінки. Змінюйте порядок слайдів перетягуванням плашок мишкою.</p>
@@ -595,14 +568,11 @@
                 </label>
             </div>
 
-            <!-- Сцена активного слайду -->
             <div id="carousel-stage" class="rounded-2xl border site-border overflow-hidden p-4 sm:p-6 flex flex-col items-center justify-center min-h-[340px]" style="background-color: var(--bg-subpanel);"></div>
 
-            <!-- Мініатюри та керування порядком (для редактора) -->
             <div id="carousel-thumbs" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
         </section>
 
-        <!-- 4. ІНТЕРАКТИВНИЙ МОДУЛЬ НЕРУХОМОСТІ (BRAND Real Estate Engine — компактна плашка з розгортанням) -->
         <section id="realestate-showcase" class="site-card p-6 sm:p-8 space-y-6">
             <div class="flex flex-wrap items-start justify-between gap-4">
                 <div class="space-y-1.5 max-w-3xl">
@@ -624,7 +594,6 @@
                 </div>
             </div>
 
-            <!-- Розгортуваний контейнер картки нерухомості (за замовчуванням повністю прихований у компактній плашці) -->
             <div id="realestate-app-container" style="display: none;" class="pt-6 border-t site-border space-y-6">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
                     <div class="lg:col-span-8 site-subpanel p-5 flex flex-col justify-center">
@@ -644,7 +613,6 @@
                     </div>
                 </div>
 
-                <!-- 7 плашок характеристик + інтерактивна схема / галерея -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
                     <div class="lg:col-span-5 flex flex-col justify-between gap-3">
                         <div class="grid grid-cols-2 gap-3">
@@ -689,7 +657,6 @@
                         </div>
                     </div>
 
-                    <!-- Інтерактивна карта-схема та фотогалерея об’єкта -->
                     <div class="lg:col-span-7 rounded-2xl border site-border overflow-hidden flex flex-col" style="background-color: var(--bg-panel);">
                         <div class="px-4 py-3 border-b site-border flex flex-wrap items-center justify-between gap-2" style="background-color: var(--bg-subpanel);">
                             <div class="flex flex-wrap items-center gap-2">
@@ -719,7 +686,6 @@
                                 <span id="re-photo-counter" class="absolute top-3 right-3 z-20 px-3 py-1 rounded-xl bg-slate-950/85 text-white txt-meta font-extrabold border border-white/20">Фото 1 / 1</span>
                             </div>
 
-                            <!-- Векторна інтерактивна схема ділянки -->
                             <div class="absolute inset-0 aerial-texture arch-grid">
                                 <svg viewBox="0 0 700 380" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
                                     <rect x="0" y="296" width="700" height="54" fill="#1E293B"></rect>
@@ -757,7 +723,6 @@
                     </div>
                 </div>
 
-                <!-- 3 сценарії девелопменту + інтерактивні слайдери ROI -->
                 <div class="site-subpanel p-5 sm:p-6 space-y-5">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <h3 class="txt-card-title font-display font-extrabold">Інвестиційна модель: 3 сценарії реалізації</h3>
@@ -848,7 +813,6 @@
             </div>
         </section>
 
-        <!-- 5. ФОРМА ЗАЯВКИ НА РОЗРОБКУ / КОНСУЛЬТАЦІЮ (ВІДПРАВКА ЧЕРЕЗ /api/order) -->
         <section id="order-section" class="site-card p-6 sm:p-8 lg:p-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-5 space-y-3">
@@ -903,7 +867,6 @@
 
     </main>
 
-    <!-- ПЛАВАЮЧИЙ AI-АСИСТЕНТ ПІДТРИМКИ «ЄВРОМЕГАС» -->
     <div id="support-assistant-root" class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
         <div id="support-chat-window" class="hidden w-[340px] sm:w-[380px] rounded-2xl border-2 site-border shadow-2xl overflow-hidden" style="background-color: var(--bg-panel);">
             <div class="px-4 py-3.5 flex items-center justify-between border-b site-border" style="background-color: var(--accent-color); color: var(--accent-text);">
@@ -939,7 +902,6 @@
         </button>
     </div>
 
-    <!-- Модальне вікно входу в Режим редактора (ЖОДНИХ підказок пароля в інтерфейсі!) -->
     <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
         <form onsubmit="verifyEditorPin(event)" class="site-card max-w-sm w-full p-6 space-y-4">
             <div class="flex items-center justify-between">
@@ -956,7 +918,6 @@
         </form>
     </div>
 
-    <!-- Модальне вікно 15-секундного AI-Reels огляду -->
     <div id="reels-preview-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md items-center justify-center p-4">
         <div class="bg-slate-900 text-white rounded-3xl max-w-3xl w-full overflow-hidden border border-white/20 shadow-2xl">
             <div class="p-4 flex items-center justify-between border-b border-white/15">
@@ -983,9 +944,6 @@
     </footer>
 
     <script>
-        /* =========================================================
-           1. БЕЗПЕКА ТА ЕКРАНУВАННЯ ДАНИХ (XSS-ЗАХИСТ)
-           ========================================================= */
         function escHtml(str) {
             return String(str == null ? '' : str)
                 .replace(/&/g, '&amp;')
@@ -1004,9 +962,6 @@
             return '';
         }
 
-        /* =========================================================
-           2. ПОСТІЙНЕ СХОВИЩЕ ВЛАСНИКА (IndexedDB + localStorage + JSON-ЗБІРКА)
-           ========================================================= */
         const IDB_NAME = 'EuromegasPermanentMediaDB';
         const IDB_STORE = 'state';
 
@@ -1060,9 +1015,6 @@
             });
         }
 
-        /* =========================================================
-           3. ГОЛОВНА ФОТОГРАФІЯ ПЕРШОГО ЕКРАНА (БЕЗ ПІДПИСУ, З ЗАМІНОЮ В РЕДАКТОРІ)
-           ========================================================= */
         const DEFAULT_HERO_PHOTO_DATA_URI = "data:image/svg+xml;utf8," + encodeURIComponent(
             "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'>" +
             "<defs>" +
@@ -1142,73 +1094,16 @@
             await saveEditorConfigToStorage();
         }
 
-        /* =========================================================
-           4. 9 ЛОКАЛЬНИХ КОЛІРНИХ СХЕМ ДЛЯ ВІДВІДУВАЧА (НЕ ЗБЕРІГАЮТЬСЯ НА СЕРВЕРІ)
-           ========================================================= */
         const VISITOR_THEMES = [
-            {
-                id: 'violet-studio',
-                name: '1. Фіолетова студія (фірмова)',
-                bgPage: '#EFEAF9', bgPanel: '#FAF8FE', bgSub: '#E5DDF6',
-                border: '#D2C5EE', text: '#221A38', muted: '#5A4E78',
-                accent: '#6E41E2', hover: '#582EC4', soft: '#E5DCFA'
-            },
-            {
-                id: 'emerald-architect',
-                name: '2. Смарагдовий архітектор',
-                bgPage: '#E8F5F0', bgPanel: '#F7FCFA', bgSub: '#D6EDE4',
-                border: '#B5DFD0', text: '#132A23', muted: '#3F6358',
-                accent: '#0D9488', hover: '#0F766E', soft: '#CCFBF1'
-            },
-            {
-                id: 'cobalt-tech',
-                name: '3. Кобальтовий технологічний',
-                bgPage: '#EAF1FB', bgPanel: '#F8FAFE', bgSub: '#DCE7F8',
-                border: '#C1D4F2', text: '#16233B', muted: '#485B7A',
-                accent: '#2563EB', hover: '#1D4ED8', soft: '#DBEAFE'
-            },
-            {
-                id: 'amber-atelier',
-                name: '4. Тепле ательє',
-                bgPage: '#FBF3E6', bgPanel: '#FFFDF9', bgSub: '#F4E5CE',
-                border: '#E5CFAF', text: '#2D2114', muted: '#695642',
-                accent: '#D97706', hover: '#B45309', soft: '#FEF3C7'
-            },
-            {
-                id: 'graphite-pro',
-                name: '5. Графітовий преміум',
-                bgPage: '#ECEEF2', bgPanel: '#F9FAFB', bgSub: '#DFE3EA',
-                border: '#C7CDD8', text: '#181C24', muted: '#4B5563',
-                accent: '#4F46E5', hover: '#4338CA', soft: '#E0E7FF'
-            },
-            {
-                id: 'ruby-executive',
-                name: '6. Бордово-рубіновий статус',
-                bgPage: '#FBF0F3', bgPanel: '#FFF9FA', bgSub: '#F5DCE3',
-                border: '#E8BFC9', text: '#2E141D', muted: '#6E4754',
-                accent: '#BE123C', hover: '#9F1239', soft: '#FFE4E6'
-            },
-            {
-                id: 'cyan-marine',
-                name: '7. Бірюзовий океан',
-                bgPage: '#E6F6FA', bgPanel: '#F6FCFE', bgSub: '#D0ECF5',
-                border: '#AED9E8', text: '#112933', muted: '#3E6270',
-                accent: '#0284C7', hover: '#0369A1', soft: '#E0F2FE'
-            },
-            {
-                id: 'olive-estate',
-                name: '8. Оливковий девелопмент',
-                bgPage: '#F0F4E8', bgPanel: '#FAFCF7', bgSub: '#E1E9D3',
-                border: '#C7D4B2', text: '#202916', muted: '#526142',
-                accent: '#4D7C0F', hover: '#3F6212', soft: '#ECFCCB'
-            },
-            {
-                id: 'indigo-royal',
-                name: '9. Королівський індиго',
-                bgPage: '#EDEFFE', bgPanel: '#F8F9FF', bgSub: '#DCE0FC',
-                border: '#BFC6F7', text: '#191D3D', muted: '#4B5282',
-                accent: '#4338CA', hover: '#3730A3', soft: '#E0E7FF'
-            }
+            { id: 'violet-studio', name: '1. Фіолетова студія (фірмова)', bgPage: '#EFEAF9', bgPanel: '#FAF8FE', bgSub: '#E5DDF6', border: '#D2C5EE', text: '#221A38', muted: '#5A4E78', accent: '#6E41E2', hover: '#582EC4', soft: '#E5DCFA' },
+            { id: 'emerald-architect', name: '2. Смарагдовий архітектор', bgPage: '#E8F5F0', bgPanel: '#F7FCFA', bgSub: '#D6EDE4', border: '#B5DFD0', text: '#132A23', muted: '#3F6358', accent: '#0D9488', hover: '#0F766E', soft: '#CCFBF1' },
+            { id: 'cobalt-tech', name: '3. Кобальтовий технологічний', bgPage: '#EAF1FB', bgPanel: '#F8FAFE', bgSub: '#DCE7F8', border: '#C1D4F2', text: '#16233B', muted: '#485B7A', accent: '#2563EB', hover: '#1D4ED8', soft: '#DBEAFE' },
+            { id: 'amber-atelier', name: '4. Тепле ательє', bgPage: '#FBF3E6', bgPanel: '#FFFDF9', bgSub: '#F4E5CE', border: '#E5CFAF', text: '#2D2114', muted: '#695642', accent: '#D97706', hover: '#B45309', soft: '#FEF3C7' },
+            { id: 'graphite-pro', name: '5. Графітовий преміум', bgPage: '#ECEEF2', bgPanel: '#F9FAFB', bgSub: '#DFE3EA', border: '#C7CDD8', text: '#181C24', muted: '#4B5563', accent: '#4F46E5', hover: '#4338CA', soft: '#E0E7FF' },
+            { id: 'ruby-executive', name: '6. Бордово-рубіновий статус', bgPage: '#FBF0F3', bgPanel: '#FFF9FA', bgSub: '#F5DCE3', border: '#E8BFC9', text: '#2E141D', muted: '#6E4754', accent: '#BE123C', hover: '#9F1239', soft: '#FFE4E6' },
+            { id: 'cyan-marine', name: '7. Бірюзовий океан', bgPage: '#E6F6FA', bgPanel: '#F6FCFE', bgSub: '#D0ECF5', border: '#AED9E8', text: '#112933', muted: '#3E6270', accent: '#0284C7', hover: '#0369A1', soft: '#E0F2FE' },
+            { id: 'olive-estate', name: '8. Оливковий девелопмент', bgPage: '#F0F4E8', bgPanel: '#FAFCF7', bgSub: '#E1E9D3', border: '#C7D4B2', text: '#202916', muted: '#526142', accent: '#4D7C0F', hover: '#3F6212', soft: '#ECFCCB' },
+            { id: 'indigo-royal', name: '9. Королівський індиго', bgPage: '#EDEFFE', bgPanel: '#F8F9FF', bgSub: '#DCE0FC', border: '#BFC6F7', text: '#191D3D', muted: '#4B5282', accent: '#4338CA', hover: '#3730A3', soft: '#E0E7FF' }
         ];
 
         let activeVisitorThemeId = 'violet-studio';
@@ -1261,9 +1156,6 @@
             if (d) d.classList.toggle('hidden');
         }
 
-        /* =========================================================
-           5. РЕЖИМ РЕДАКТОРА ВЛАСНИКА (PIN ПРИХОВАНИЙ ВІД ВІДВІДУВАЧІВ, НАГАДУВАННЯ ЛИШЕ В РЕДАКТОРІ)
-           ========================================================= */
         const STORAGE_CONFIG_KEY = 'euromegas_editor_config_v2';
         const STORAGE_PIN_KEY = 'euromegas_editor_pin_v2';
         let isEditorMode = false;
@@ -1383,9 +1275,6 @@
             el.classList.remove('drop-zone-active');
         }
 
-        /* =========================================================
-           6. ФОНОВИЙ МУЗИЧНИЙ ПЛЕЄР (СТАРТ 15%, ПОВНА ДОВЖИНА, DRAG & DROP)
-           ========================================================= */
         const DEFAULT_AUDIO_PLAYLIST = [
             {
                 id: 'trk-1',
@@ -1620,9 +1509,6 @@
             renderAudioPlaylist();
         }
 
-        /* =========================================================
-           7. УНІВЕРСАЛЬНА ЗМІШАНА МЕДІА-КАРУСЕЛЬ (ЗОБРАЖЕННЯ + ВІДЕО + REELS 9:16 + DRAG REORDER)
-           ========================================================= */
         const DEFAULT_CAROUSEL_ITEMS = [
             {
                 id: 'sl-1',
@@ -1899,9 +1785,6 @@
             await saveEditorConfigToStorage();
         }
 
-        /* =========================================================
-           8. АВТОЗБЕРЕЖЕННЯ ВЛАСНИКА (IndexedDB + localStorage) ТА ЕКСПОРТ / ІМПОРТ JSON
-           ========================================================= */
         async function saveEditorConfigToStorage() {
             const payload = {
                 heroPhotoUrl: heroPhotoUrl || DEFAULT_HERO_PHOTO_DATA_URI,
@@ -2026,9 +1909,6 @@
             renderReGallery();
         }
 
-        /* =========================================================
-           9. ВБУДОВАНИЙ МОДУЛЬ НЕРУХОМОСТІ (BRAND Real Estate Engine)
-           ========================================================= */
         const RE_LAND_PRICE = 100000;
         const RE_SCENARIOS = {
             townhouse: {
@@ -2261,9 +2141,6 @@
             }
         }
 
-        /* =========================================================
-           10. ПЛАВАЮЧИЙ AI-АСИСТЕНТ ПІДТРИМКИ
-           ========================================================= */
         function toggleSupportChat() {
             const win = document.getElementById('support-chat-window');
             if (win) win.classList.toggle('hidden');
@@ -2312,9 +2189,6 @@
             setTimeout(() => appendSupportMessage(getSupportBotReply(val), false), 220);
         }
 
-        /* =========================================================
-           11. ФОРМА ЗАМОВЛЕННЯ (СЕРВЕРНИЙ ENDPOINT /api/order БЕЗ СЕКРЕТІВ НА КЛІЄНТІ)
-           ========================================================= */
         function presetOrderTopic(topic) {
             const sel = document.getElementById('ord-topic');
             if (sel) sel.value = topic;
@@ -2350,9 +2224,6 @@
             }
         }
 
-        /* =========================================================
-           12. ІНІЦІАЛІЗАЦІЯ ПРИ ЗАВАНТАЖЕННІ СТОРІНКИ
-           ========================================================= */
         (async function initSite() {
             applyVisitorTheme('violet-studio');
             selectReScenario('townhouse');
