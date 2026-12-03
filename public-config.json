@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "publishedAt": "2026-12-03T12:38:02.626Z",
+  "heroPhotoUrl": "/assets/478d8f2823ebd086.jpg",
+  "carouselItems": [
+    {
+      "id": "sl-1796229988087-mc91",
+      "kind": "reel",
+      "title": "Никита Певец",
+      "desc": "Вертикальний відеоогляд Reels (9:16)",
+      "src": "/assets/6db110e90b7246c7.mp4"
+    },
+    {
+      "id": "sl-1796229995967-52s7",
+      "kind": "reel",
+      "title": "Лео и Миа Сквозь Время серия 3 Тайна 1955 #comedy #cat #cartoon #kids #reels",
+      "desc": "Вертикальний відеоогляд Reels (9:16)",
+      "src": "/assets/807117de76aa94c7.mp4"
+    },
+    {
+      "id": "sl-1",
+      "kind": "reel",
+      "title": "AI-Reels презентація (вертикальний формат 9:16)",
+      "desc": "Адаптивний вертикальний контейнер для відеооглядів та динамічних роликів.",
+      "src": ""
+    },
+    {
+      "id": "sl-1796230021814-t593",
+      "kind": "video",
+      "title": "The Colors of Memories",
+      "desc": "Відеопрезентація проєкту",
+      "src": "/assets/5f719e0946258621.mp4"
+    },
+    {
+      "id": "sl-1796230031119-t32f",
+      "kind": "image",
+      "title": "Снимок экрана — 2026-10-31 в 13.47.10",
+      "desc": "Завантажено у вітрину портфоліо",
+      "src": "/assets/577a882af2597ea3.jpg"
+    },
+    {
+      "id": "sl-2",
+      "kind": "image",
+      "title": "Інтерактивна вітрина та архітектура рішень «ЄВРОМЕГАС»",
+      "desc": "Кастомні інтерфейси, фінансові моделі та візуальні модулі під бренд замовника.",
+      "src": ""
+    },
+    {
+      "id": "sl-3",
+      "kind": "video",
+      "title": "Демонстрація цифрових систем та AI-автоматизації",
+      "desc": "Підтримка відеороликів MP4/WebM та зображень високої роздільної здатності.",
+      "src": ""
+    },
+    {
+      "id": "sl-1796230010313-3ue1",
+      "kind": "image",
+      "title": "психологический порттрет",
+      "desc": "Завантажено у вітрину портфоліо",
+      "src": "/assets/e70f01c44721abe4.jpg"
+    }
+  ],
+  "audioPlaylist": [
+    {
+      "id": "trk-1796288098415-zrcd",
+      "title": "The Colors of Memories",
+      "src": "/assets/5f719e0946258621.mp4",
+      "durationLabel": ""
+    },
+    {
+      "id": "trk-1796288340132-34wu",
+      "title": "The Colors of Memories",
+      "src": "/assets/5f719e0946258621.mp4",
+      "durationLabel": ""
+    }
+  ],
+  "loopSingleTrack": false,
+  "defaultPlayerVolume": 15,
+  "rePhotos": []
+}
