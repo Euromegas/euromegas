@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "publishedAt": "2026-12-03T12:38:02.626Z",
+  "publishedAt": "2026-12-03T13:21:04.546Z",
   "heroPhotoUrl": "/assets/478d8f2823ebd086.jpg",
   "carouselItems": [
     {
@@ -76,5 +76,43 @@
   ],
   "loopSingleTrack": false,
   "defaultPlayerVolume": 15,
-  "rePhotos": []
+  "rePhotos": [
+    "https://ireland.apollo.olxcdn.com:443/v1/files/4y8hrggj3sng3-UA/image;s=1200x0",
+    "https://ireland.apollo.olxcdn.com:443/v1/files/4y8hrggj3sng3-UA/image",
+    "https://ireland.apollo.olxcdn.com:443/v1/files/70c2cncrbe141-UA/image",
+    "https://ireland.apollo.olxcdn.com:443/v1/files/u8a32mny04pm3-UA/image",
+    "https://ireland.apollo.olxcdn.com:443/v1/files/mu3ug8ovqvlf1-UA/image",
+    "https://ireland.apollo.olxcdn.com:443/v1/files/uh90sas625552-UA/image",
+    "https://ireland.apollo.olxcdn.com/v1/files/4y8hrggj3sng3-UA/image;s=1000x700",
+    "https://ireland.apollo.olxcdn.com/v1/files/70c2cncrbe141-UA/image;s=1000x700",
+    "https://ireland.apollo.olxcdn.com/v1/files/u8a32mny04pm3-UA/image;s=1000x700",
+    "https://ireland.apollo.olxcdn.com:443/v1/files/mu3ug8ovqvlf1-UA/image;s=1024x574",
+    "https://ireland.apollo.olxcdn.com:443/v1/files/uh90sas625552-UA/image;s=1024x685",
+    "https://ireland.apollo.olxcdn.com:443/v1/files/0fzud42bjp6y2-UA/image;s=2482x3509"
+  ],
+  "reListing": {
+    "title": "Повідомлення",
+    "priceUsd": 175000,
+    "areaSotki": 2.5,
+    "location": "МісцезнаходженняАвангард, Одеська областьЗа 10 км від вас",
+    "purpose": "",
+    "description": "ОписПропонується партнерство, спільна діяльність, інвестування або дольова участь у завершенні будівництва в преміальній локації (центр смт Авангард) в стані «под чистовую отделку» или shell and core / «коробка» (White Box (повна готовність до фінішного оздоблення (за додатуовою угодою): Параметри Лот №1 Обїєм інвестиції - від 175 000 $ (за узгодженим проектом). Площа коттеджу орієнтовно +/- 150 м.кв. Земельна ділянка: 2,5 сотки Статус: Укомплектований лот Економія часу: Стан shell and core / White Box (за додатковою угодою) дозволяє зайти на об'єкт і реалізувати дизайн-проект за лічені тижні, не витрачаючи місяці на чорнові роботи.",
+    "rooms": "6",
+    "floor": "3",
+    "sourceUrl": "https://www.olx.ua/d/uk/obyavlenie/premalniy-kotedzh-splne-nvestuvannya-IDYe8nF.html?bs=olx_pro_listing",
+    "photos": [
+      "https://ireland.apollo.olxcdn.com:443/v1/files/4y8hrggj3sng3-UA/image;s=1200x0",
+      "https://ireland.apollo.olxcdn.com:443/v1/files/4y8hrggj3sng3-UA/image",
+      "https://ireland.apollo.olxcdn.com:443/v1/files/70c2cncrbe141-UA/image",
+      "https://ireland.apollo.olxcdn.com:443/v1/files/u8a32mny04pm3-UA/image",
+      "https://ireland.apollo.olxcdn.com:443/v1/files/mu3ug8ovqvlf1-UA/image",
+      "https://ireland.apollo.olxcdn.com:443/v1/files/uh90sas625552-UA/image",
+      "https://ireland.apollo.olxcdn.com/v1/files/4y8hrggj3sng3-UA/image;s=1000x700",
+      "https://ireland.apollo.olxcdn.com/v1/files/70c2cncrbe141-UA/image;s=1000x700",
+      "https://ireland.apollo.olxcdn.com/v1/files/u8a32mny04pm3-UA/image;s=1000x700",
+      "https://ireland.apollo.olxcdn.com:443/v1/files/mu3ug8ovqvlf1-UA/image;s=1024x574",
+      "https://ireland.apollo.olxcdn.com:443/v1/files/uh90sas625552-UA/image;s=1024x685",
+      "https://ireland.apollo.olxcdn.com:443/v1/files/0fzud42bjp6y2-UA/image;s=2482x3509"
+    ]
+  }
 }
