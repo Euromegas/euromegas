@@ -4,7 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="ЄВРОМЕГАС — кастомні інтерактивні додатки, сайти, AI Production, право, бізнес та будівництво.">
-    <meta name="theme-color" content="#EFEAF9">
+    <meta name="theme-color" content="#CFC4E8">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="uk_UA">
+    <meta property="og:title" content="ЄВРОМЕГАС — інтерактивна демоверсія студії">
+    <meta property="og:description" content="Кастомні інтерактивні додатки, сайти, AI, право, бізнес та будівництво.">
+    <meta property="og:image" content="https://euromegas.pages.dev/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
     <title>ЄВРОМЕГАС — Кастомні інтерактивні додатки, сайти, AI, право, бізнес та будівництво</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100'%3E%3Cpath d='M 78 21 A 41 41 0 1 0 78 79' fill='none' stroke='%236E41E2' stroke-width='7' stroke-linecap='butt'/%3E%3Cpolygon points='11,33 116,33 110,43 11,43' fill='%236E41E2'/%3E%3Cpolygon points='10,48 85,48 79,58 10,58' fill='%236E41E2'/%3E%3Cpolygon points='13,63 58,63 52,73 13,73' fill='%236E41E2'/%3E%3C/svg%3E">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -13,16 +19,21 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-page: #EFEAF9;
-            --bg-panel: #FAF8FE;
-            --bg-subpanel: #E5DDF6;
-            --border-color: #D2C5EE;
-            --text-primary: #221A38;
-            --text-muted: #5A4E78;
-            --accent-color: #6E41E2;
-            --accent-hover: #582EC4;
-            --accent-soft: #E5DCFA;
-            --accent-text: #FFFFFF;
+            --bg-page: #CFC4E8;
+            --bg-panel: #E0ECE8;
+            --bg-subpanel: #CBD0DE;
+            --border-color: #9184B4;
+            --text-primary: #1F1A26;
+            --text-muted: #3A3444;
+            --accent-color: #3B237A;
+            --accent-hover: #301D64;
+            --accent-soft: #F1EBD7;
+            --accent-text: #1F1A26;
+            --logo-vivid-color: #6E41E2;
+            --grad-page: linear-gradient(160deg, #CFC4E8 0%, #A999D1 100%);
+            --grad-panel: linear-gradient(145deg, #C7DCD5 0%, #A8C3BA 100%);
+            --grad-sub: linear-gradient(145deg, #CFC4E8 0%, #CBD0DE 100%);
+            --grad-accent: linear-gradient(135deg, #EAE0C2 0%, #D3C08E 100%);
             --radius-card: 18px;
         }
 
@@ -34,6 +45,8 @@
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-page);
+            background-image: var(--grad-page);
+            background-attachment: fixed;
             color: var(--text-primary);
             font-size: 14px;
             line-height: 1.55;
@@ -64,6 +77,7 @@
 
         .site-card {
             background-color: var(--bg-panel);
+            background-image: var(--grad-panel);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-card);
             box-shadow: 0 6px 24px rgba(34, 26, 56, 0.05);
@@ -76,6 +90,7 @@
 
         .site-subpanel {
             background-color: var(--bg-subpanel);
+            background-image: var(--grad-sub);
             border: 1px solid var(--border-color);
             border-radius: calc(var(--radius-card) - 4px);
             transition: background-color 0.25s ease, border-color 0.25s ease;
@@ -91,12 +106,13 @@
 
         .btn-accent {
             background-color: var(--accent-color);
+            background-image: var(--grad-accent);
             color: var(--accent-text);
             transition: background-color 0.2s ease, transform 0.15s ease;
         }
 
         .btn-accent:hover {
-            background-color: var(--accent-hover);
+            filter: brightness(0.95) saturate(1.05);
         }
 
         .btn-accent:active {
@@ -105,6 +121,7 @@
 
         .badge-accent {
             background-color: var(--accent-soft);
+            background-image: var(--grad-accent);
             color: var(--text-primary);
             border: 1px solid var(--border-color);
             font-size: 12.5px;
@@ -127,7 +144,7 @@
         }
 
         .swatch-tile.active {
-            box-shadow: 0 0 0 2px var(--accent-color);
+            box-shadow: 0 0 0 2px var(--text-primary);
             transform: scale(1.06);
         }
 
@@ -182,50 +199,65 @@
                 radial-gradient(circle at 78% 65%, rgba(110, 65, 226, 0.32), transparent 52%),
                 linear-gradient(135deg, #1E293B 0%, #0F172A 60%, #241547 100%);
         }
+    
+        .lang-btn { padding: 4px 11px; border-radius: 9px; border: 2px solid var(--border-color); background: var(--bg-panel); color: var(--text-primary); font-weight: 800; font-size: 12.5px; cursor: pointer; transition: background .15s, color .15s; }
+        .lang-btn.active { background-image: var(--grad-accent); background-color: var(--accent-soft); color: var(--accent-text); border-color: var(--accent-color); }
+        .lang-btn:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+    
+        #site-header .menu-btn { display: none; }
+        @media (max-width: 767.98px) {
+            #site-header .menu-btn { display: inline-flex; }
+            #hdr-secondary, #hdr-row2 { display: none; }
+            #site-header.menu-open #hdr-secondary { display: flex; width: 100%; order: 5; }
+            #site-header.menu-open #hdr-row2 { display: flex; }
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-purple-200 selection:text-purple-950">
 
-    <header class="sticky top-0 z-40 backdrop-blur-md border-b site-border" style="background-color: color-mix(in srgb, var(--bg-panel) 92%, transparent);">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <a href="#top" class="flex items-center gap-3.5 group">
-                    <div class="w-14 h-13 rounded-2xl flex items-center justify-center shrink-0 border-2 site-border shadow-sm" style="background-color: var(--bg-subpanel);">
-                        <svg viewBox="0 0 120 100" shape-rendering="geometricPrecision" class="w-11 h-10">
-                            <path d="M 78 21 A 41 41 0 1 0 78 79" fill="none" stroke="var(--accent-color)" stroke-width="7" stroke-linecap="butt"></path>
-                            <polygon points="11,33 116,33 110,43 11,43" fill="var(--accent-color)"></polygon>
-                            <polygon points="10,48 85,48 79,58 10,58" fill="var(--accent-color)"></polygon>
-                            <polygon points="13,63 58,63 52,73 13,73" fill="var(--accent-color)"></polygon>
+    <header id="site-header" class="md:sticky md:top-0 z-40 backdrop-blur-md border-b site-border" style="background-color: color-mix(in srgb, var(--bg-panel) 92%, transparent);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 sm:py-3 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+                <a href="#top" class="order-1 flex items-center gap-2 sm:gap-3.5 group shrink-0" aria-label="EUROMEGAS">
+                    <div class="w-9 h-9 sm:w-14 sm:h-12 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 border-2 site-border shadow-sm" style="background-color: var(--bg-panel);">
+                        <svg viewBox="0 0 120 100" shape-rendering="geometricPrecision" class="w-7 h-6 sm:w-11 sm:h-10" aria-hidden="true">
+                            <path d="M 78 21 A 41 41 0 1 0 78 79" fill="none" stroke="var(--logo-vivid-color)" stroke-width="11" stroke-linecap="butt"></path>
+                            <polygon points="11,27 116,27 110,40 11,40" fill="var(--logo-vivid-color)"></polygon>
+                            <polygon points="10,45 85,45 79,59 10,59" fill="var(--logo-vivid-color)"></polygon>
+                            <polygon points="13,64 58,64 52,77 13,77" fill="var(--logo-vivid-color)"></polygon>
                         </svg>
                     </div>
                     <div>
-                        <span class="font-display font-extrabold text-[27px] sm:text-[32px] tracking-tight block leading-none" style="color: #10B981;">EUROMEGAS</span>
-                        <span class="text-[13.5px] font-semibold site-muted block mt-1">Кастомні додатки · Сайти · AI · Право · Будівництво</span>
+                        <span class="font-display font-extrabold text-[19px] sm:text-[32px] tracking-tight block leading-none" style="color: #10B981;">EUROMEGAS</span>
+                        <span class="hidden sm:block text-[13.5px] font-semibold site-muted mt-1">Кастомні додатки · Сайти · AI · Право · Будівництво</span>
                     </div>
                 </a>
 
-                <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                <div id="hdr-secondary" class="order-3 md:order-2 flex flex-wrap items-center gap-2 sm:gap-2.5">
                     <button type="button" onclick="toggleThemeDrawer()" class="px-3.5 py-2 rounded-xl border site-border txt-body font-bold flex items-center gap-2 cursor-pointer transition hover:opacity-90" style="background-color: var(--bg-panel);">
-                        <span class="w-3 h-3 rounded-[4px] inline-block" style="background-color: var(--accent-color);"></span>
+                        <span class="w-3 h-3 rounded-[4px] inline-block" style="background-color: var(--logo-vivid-color);"></span>
                         <span>Оформлення</span>
                     </button>
-
-                    <button type="button" onclick="openRealEstateApp('overview')" class="px-3.5 py-2 rounded-xl border site-border txt-body font-bold flex items-center gap-2 cursor-pointer transition hover:opacity-90" style="background-color: var(--bg-subpanel);">
+                    <button type="button" onclick="openRealEstateApp('overview')" class="px-3.5 py-2 rounded-xl border site-border txt-body font-bold flex items-center gap-2 cursor-pointer transition hover:opacity-90" style="background-color: var(--bg-panel);">
                         <span>🏢 Об’єкт нерухомості</span>
                     </button>
-
                     <button type="button" id="editor-mode-btn" onclick="handleEditorToggle()" class="px-3.5 py-2 rounded-xl border site-border txt-body font-bold flex items-center gap-2 cursor-pointer transition hover:opacity-90" style="background-color: var(--bg-panel);">
                         <span id="editor-mode-icon">🔒</span>
                         <span id="editor-mode-label">Режим редактора</span>
                     </button>
+                </div>
 
-                    <a href="#order-section" class="btn-accent px-4 py-2 rounded-xl txt-body font-extrabold shadow-sm">
+                <div class="order-2 md:order-3 flex items-center gap-1.5 sm:gap-2">
+                    <button type="button" id="menu-btn" onclick="toggleMobileMenu()" class="menu-btn items-center justify-center w-9 h-9 rounded-xl border site-border font-extrabold cursor-pointer" style="background-color: var(--bg-panel);" aria-expanded="false" aria-controls="hdr-secondary" aria-label="Меню">
+                        <span aria-hidden="true">☰</span>
+                    </button>
+                    <a href="#order-section" class="btn-accent px-2.5 sm:px-4 py-2 rounded-xl text-[12px] sm:text-[14px] font-extrabold shadow-sm whitespace-nowrap">
                         Обговорити проєкт
                     </a>
                 </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t site-border">
+            <div id="hdr-row2" class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t site-border">
                 <nav class="flex flex-wrap items-center gap-x-5 gap-y-1.5 txt-body font-semibold">
                     <a href="#services" class="hover:underline">Напрями та послуги</a>
                     <a href="#realestate-showcase" class="hover:underline">Інтерактивний модуль нерухомості</a>
@@ -234,9 +266,16 @@
                     <a href="#order-section" class="hover:underline">Замовити сайт / додаток</a>
                 </nav>
 
-                <div class="flex flex-wrap items-center gap-2">
-                    <span class="txt-meta font-semibold site-muted">Колірна схема (9 палітр локально):</span>
-                    <div id="theme-swatches-bar" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Вибір колірної схеми"></div>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <div id="lang-switch" class="flex items-center gap-1.5" role="group" aria-label="Мова">
+                        <button type="button" class="lang-btn active" data-lang="uk" aria-pressed="true" onclick="applyLang('uk')">UK</button>
+                        <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false" onclick="applyLang('ru')">RU</button>
+                        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" onclick="applyLang('en')">EN</button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="txt-meta font-semibold site-muted">Колірна схема (9 палітр локально):</span>
+                        <div id="theme-swatches-bar" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Вибір колірної схеми"></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -297,7 +336,7 @@
                     </p>
                     <div class="flex flex-wrap items-center gap-2 pt-1">
                         <span class="txt-body font-semibold text-purple-200">Ваш особистий PIN-код:</span>
-                        <input id="editor-pin-setting" type="text" maxlength="16" class="w-28 px-3 py-1.5 rounded-lg bg-slate-900 border border-white/25 text-amber-300 txt-body font-extrabold text-center">
+                        <input id="editor-pin-setting" type="password" autocomplete="new-password" maxlength="32" class="w-28 px-3 py-1.5 rounded-lg bg-slate-900 border border-white/25 text-amber-300 txt-body font-extrabold text-center">
                         <button type="button" onclick="saveNewEditorPin()" class="px-3.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white txt-body font-bold cursor-pointer">
                             Змінити PIN
                         </button>
@@ -320,6 +359,19 @@
                     <button type="button" onclick="addItemFromEditorForm()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 txt-body font-extrabold cursor-pointer">
                         Застосувати / Додати
                     </button>
+                </div>
+            </div>
+
+            <div class="rounded-2xl bg-emerald-400/10 border-2 border-emerald-300/50 p-5 space-y-3">
+                <div class="txt-card-title font-extrabold text-emerald-300">Публікація для всіх відвідувачів</div>
+                <p class="txt-body text-slate-200">Натисніть один раз після того, як додали потрібні фото, відео, музику та фото об’єкта. Сайт для всіх оновиться приблизно за 1–2 хвилини.</p>
+                <div class="flex flex-wrap items-center gap-3">
+                    <input id="pub-owner-key" type="password" autocomplete="off" placeholder="Секретний ключ власника (OWNER_PIN із Cloudflare)" class="flex-1 min-w-[240px] px-3 py-2.5 rounded-xl bg-slate-900 border border-white/25 text-white txt-body">
+                    <button type="button" id="pub-btn" onclick="publishBuild()" class="px-5 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 txt-body font-extrabold cursor-pointer disabled:opacity-60 disabled:cursor-wait">🌐 Опублікувати поточну збірку для всіх відвідувачів</button>
+                </div>
+                <div id="pub-status" role="status" aria-live="polite" class="txt-body font-bold"></div>
+                <div class="pt-3 border-t border-white/15">
+                    <button type="button" onclick="openImportModal()" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white txt-body font-bold border border-white/25 cursor-pointer">📥 Завантажити об’єкт (OLX / DOM.RIA)</button>
                 </div>
             </div>
         </div>
@@ -527,11 +579,11 @@
             </div>
 
             <div id="audio-editor-dropzone" ondragover="handleZoneDragOver(event, this)" ondragleave="handleZoneDragLeave(event, this)" ondrop="handleAudioDrop(event, this)" class="hidden rounded-2xl border-2 border-dashed site-border p-4 text-center space-y-2" style="background-color: var(--bg-subpanel);">
-                <div class="txt-body font-extrabold">🎵 Перетягніть сюди аудіофайли (MP3, WAV, OGG, M4A) або оберіть з комп’ютера</div>
-                <p class="txt-meta site-muted">Підтримуються повноцінні композиції та пісні будь-якої тривалості. Усі завантажені треки автоматично зберігаються у постійному сховищі браузера (IndexedDB).</p>
+                <div class="txt-body font-extrabold">🎵 Перетягніть сюди аудіофайли (MP3, WAV, OGG, M4A) або відеокліпи (MP4 / WebM / MOV), чи оберіть з комп’ютера</div>
+                <p class="txt-meta site-muted">Підтримуються повноцінні композиції та пісні будь-якої тривалості. Для відеокліпів у плеєрі відтворюється лише звукова доріжка. Усі завантажені треки автоматично зберігаються у постійному сховищі браузера (IndexedDB).</p>
                 <label class="inline-block btn-accent px-4 py-2 rounded-xl txt-body font-bold cursor-pointer">
                     Обрати аудіофайли
-                    <input type="file" accept="audio/*" multiple class="hidden" onchange="handleAudioFileSelect(event)">
+                    <input type="file" accept="audio/*,video/mp4,video/webm,video/quicktime,.mov" multiple class="hidden" onchange="handleAudioFileSelect(event)">
                 </label>
             </div>
 
@@ -550,9 +602,7 @@
                     <button type="button" onclick="prevCarouselSlide()" class="px-4 py-2 rounded-xl border site-border txt-body font-extrabold cursor-pointer" style="background-color: var(--bg-subpanel);">
                         ← Назад
                     </button>
-                    <span id="carousel-counter" class="px-3.5 py-2 rounded-xl border site-border txt-body font-extrabold" style="background-color: var(--bg-panel);">
-                        1 / 3
-                    </span>
+                    <span id="carousel-counter" class="flex items-center gap-2 px-2 min-h-[24px]" role="group" aria-label="Слайд"></span>
                     <button type="button" onclick="nextCarouselSlide()" class="px-4 py-2 rounded-xl border site-border txt-body font-extrabold cursor-pointer" style="background-color: var(--bg-subpanel);">
                         Далі →
                     </button>
@@ -568,9 +618,9 @@
                 </label>
             </div>
 
-            <div id="carousel-stage" class="rounded-2xl border site-border overflow-hidden p-4 sm:p-6 flex flex-col items-center justify-center min-h-[340px]" style="background-color: var(--bg-subpanel);"></div>
+            <div id="carousel-stage" class="relative w-full h-[82vh] min-h-[320px] rounded-2xl overflow-hidden p-0 bg-black"></div>
 
-            <div id="carousel-thumbs" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+            <div id="carousel-thumbs" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
         </section>
 
         <section id="realestate-showcase" class="site-card p-6 sm:p-8 space-y-6">
@@ -604,6 +654,7 @@
                             <span id="re-title">Фасадний інвестиційний актив під девелопмент</span>
                             <span id="re-location" class="font-semibold site-muted"> (Південний напрямок, зручний під’їзд)</span>
                         </h3>
+                        <p id="re-description" class="hidden txt-body site-muted mt-2"></p>
                     </div>
 
                     <div class="lg:col-span-4 rounded-2xl border site-border p-5 flex flex-col justify-center" style="background-color: var(--bg-panel);">
@@ -671,6 +722,7 @@
                                 </button>
                             </div>
 
+                            <button type="button" id="re-import-btn" onclick="openImportModal()" class="hidden px-3.5 py-1.5 rounded-xl border site-border txt-meta font-extrabold cursor-pointer" style="background-color: var(--bg-panel);">📥 Завантажити об’єкт (OLX / DOM.RIA)</button>
                             <label id="re-upload-label" class="hidden btn-accent px-3.5 py-1.5 rounded-xl txt-meta font-extrabold cursor-pointer">
                                 + Додати фото об’єкта
                                 <input type="file" accept="image/*" multiple class="hidden" onchange="handleRePhotoUpload(event)">
@@ -700,12 +752,12 @@
                                     <g>
                                         <polygon points="154,64 452,64 452,286 154,286" fill="rgba(244, 63, 94, 0.24)" stroke="#FB7185" stroke-width="3"></polygon>
                                         <rect x="203" y="264" width="200" height="24" rx="6" fill="#E11D48"></rect>
-                                        <text x="303" y="280" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">$10 000 / СОТКА</text>
+                                        <text x="303" y="280" fill="#FFFFFF" font-size="13" font-weight="800" id="re-svg-price" text-anchor="middle">$10 000 / СОТКА</text>
                                     </g>
 
                                     <g id="re-svg-drone-label">
                                         <rect x="193" y="136" width="220" height="72" rx="12" fill="rgba(15, 23, 42, 0.88)" stroke="rgba(255,255,255,0.3)"></rect>
-                                        <text x="303" y="168" fill="#FFFFFF" font-size="22" font-weight="800" text-anchor="middle">10 соток</text>
+                                        <text x="303" y="168" fill="#FFFFFF" font-size="22" font-weight="800" id="re-svg-area" text-anchor="middle">10 соток</text>
                                         <text x="303" y="192" fill="#FDA4AF" font-size="13" font-weight="700" text-anchor="middle">Інвестиційна ділянка</text>
                                     </g>
 
@@ -732,19 +784,19 @@
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <button type="button" id="re-tab-townhouse" onclick="selectReScenario('townhouse')" class="text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 text-slate-900 cursor-pointer">
                             <div class="txt-meta font-extrabold uppercase text-rose-700">Сценарій 1 · Житловий формат</div>
-                            <div class="txt-card-title font-extrabold mt-1">Таунхауси / котеджі (400 м²)</div>
+                            <div id="re-tab-title-townhouse" class="txt-card-title font-extrabold mt-1">Таунхауси / котеджі (400 м²)</div>
                             <p class="txt-body text-slate-700 mt-1">Малоповерхова забудова для довгострокової оренди.</p>
                         </button>
 
                         <button type="button" id="re-tab-apart" onclick="selectReScenario('apart')" class="text-left p-4 rounded-2xl border-2 border-amber-200 bg-amber-50 text-slate-900 cursor-pointer">
                             <div class="txt-meta font-extrabold uppercase text-amber-700">Сценарій 2 · Апарт-формат</div>
-                            <div class="txt-card-title font-extrabold mt-1">Апарт-комплекс (500 м²)</div>
+                            <div id="re-tab-title-apart" class="txt-card-title font-extrabold mt-1">Апарт-комплекс (500 м²)</div>
                             <p class="txt-body text-slate-700 mt-1">Подобова та середньострокова оренда з вищою ставкою.</p>
                         </button>
 
                         <button type="button" id="re-tab-office" onclick="selectReScenario('office')" class="text-left p-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50 text-slate-900 cursor-pointer">
                             <div class="txt-meta font-extrabold uppercase text-emerald-700">Сценарій 3 · Бізнес-формат</div>
-                            <div class="txt-card-title font-extrabold mt-1">Офіси та сервіс (250 м²)</div>
+                            <div id="re-tab-title-office" class="txt-card-title font-extrabold mt-1">Офіси та сервіс (250 м²)</div>
                             <p class="txt-body text-slate-700 mt-1">Комерційні блоки для локального сервісу й офісів.</p>
                         </button>
                     </div>
@@ -787,7 +839,7 @@
                             <div class="rounded-2xl border site-border p-5 flex flex-col justify-between" style="background-color: var(--bg-panel);">
                                 <div class="txt-meta font-extrabold uppercase site-muted">Загальний бюджет (CAPEX)</div>
                                 <div id="re-kpi-capex" class="font-display text-[28px] font-extrabold mt-2">$360 тис.</div>
-                                <div class="txt-meta site-muted mt-1">Ділянка ($100 тис.) + будівництво</div>
+                                <div id="re-kpi-capex-sub" class="txt-meta site-muted mt-1">Ділянка ($100 тис.) + будівництво</div>
                             </div>
 
                             <div class="rounded-2xl border border-emerald-300 bg-emerald-50 text-slate-900 p-5 flex flex-col justify-between">
@@ -823,11 +875,11 @@
                     </p>
                 </div>
 
-                <form id="order-form" onsubmit="submitOrderForm(event)" class="lg:col-span-7 space-y-4">
+                <form id="order-form" onsubmit="submitOrderForm(event)" class="relative lg:col-span-7 space-y-4">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label for="ord-name" class="block txt-body font-bold mb-1">Ваше ім’я *</label>
-                            <input id="ord-name" type="text" required maxlength="100" placeholder="Олександр" class="w-full px-4 py-3 rounded-xl border site-border txt-body outline-none" style="background-color: var(--bg-panel);">
+                            <input id="ord-name" type="text" required maxlength="100" placeholder="Введіть ваше ім’я" class="w-full px-4 py-3 rounded-xl border site-border txt-body outline-none" style="background-color: var(--bg-panel);">
                         </div>
                         <div>
                             <label for="ord-contact" class="block txt-body font-bold mb-1">Телефон або @Telegram *</label>
@@ -850,10 +902,15 @@
                         <textarea id="ord-details" rows="3" maxlength="1200" placeholder="Який сайт, калькулятор чи систему ви хочете створити?" class="w-full px-4 py-3 rounded-xl border site-border txt-body outline-none" style="background-color: var(--bg-panel);"></textarea>
                     </div>
 
+                    <div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+                        <label>Website <input id="ord-website" type="text" tabindex="-1" autocomplete="off"></label>
+                    </div>
+
                     <label class="flex items-start gap-2.5 txt-meta site-muted cursor-pointer">
                         <input id="ord-consent" type="checkbox" required class="mt-1 accent-purple-600">
                         <span>Погоджуюсь на обробку персональних даних для зв’язку щодо мого звернення.</span>
                     </label>
+                    <button type="button" onclick="openPrivacy()" class="txt-meta font-bold underline cursor-pointer" style="color: var(--text-primary);">Політика конфіденційності</button>
 
                     <div class="flex flex-wrap items-center gap-4">
                         <button type="submit" id="ord-submit-btn" class="btn-accent px-6 py-3.5 rounded-xl txt-body font-extrabold shadow-md cursor-pointer">
@@ -869,7 +926,7 @@
 
     <div id="support-assistant-root" class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
         <div id="support-chat-window" class="hidden w-[340px] sm:w-[380px] rounded-2xl border-2 site-border shadow-2xl overflow-hidden" style="background-color: var(--bg-panel);">
-            <div class="px-4 py-3.5 flex items-center justify-between border-b site-border" style="background-color: var(--accent-color); color: var(--accent-text);">
+            <div class="px-4 py-3.5 flex items-center justify-between border-b site-border" style="background-image: var(--grad-accent); background-color: var(--accent-soft); color: var(--accent-text);">
                 <div>
                     <div class="txt-body font-extrabold">Асистент підтримки ЄВРОМЕГАС</div>
                     <div class="txt-meta opacity-90">Онлайн-консультація · Відповідь миттєво</div>
@@ -877,20 +934,30 @@
                 <button type="button" onclick="toggleSupportChat()" class="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 txt-body font-bold cursor-pointer">✕</button>
             </div>
 
-            <div id="support-chat-messages" class="p-4 max-h-72 overflow-y-auto space-y-3 txt-body">
+            <div class="px-4 pt-2 txt-meta site-muted">Діалог з асистентом копіюється власнику сайту в Telegram.</div>
+
+            <form id="chat-auth" onsubmit="startChatSession(event)" class="p-4 space-y-3">
+                <p class="txt-body">Щоб розпочати діалог з AI-асистентом ЄВРОМЕГАС, вкажіть ваше ім’я та номер телефону</p>
+                <input id="chat-visitor-name" type="text" required minlength="2" maxlength="60" autocomplete="name" placeholder="Ваше ім’я" class="w-full px-3 py-2 rounded-xl border site-border txt-body" style="background-color: var(--bg-panel);">
+                <input id="chat-visitor-phone" type="tel" required inputmode="tel" maxlength="24" autocomplete="tel" placeholder="Номер телефону" class="w-full px-3 py-2 rounded-xl border site-border txt-body" style="background-color: var(--bg-panel);">
+                <p id="chat-auth-error" class="hidden txt-meta font-bold text-rose-700"></p>
+                <button type="submit" class="btn-accent w-full px-4 py-2.5 rounded-xl txt-body font-extrabold cursor-pointer">Розпочати чат</button>
+            </form>
+
+            <div id="support-chat-messages" class="hidden p-4 max-h-72 overflow-y-auto space-y-3 txt-body">
                 <div class="p-3 rounded-xl border site-border" style="background-color: var(--bg-subpanel);">
                     Вітаю! Я асистент студії <strong>ЄВРОМЕГАС</strong>. Підкажу щодо розробки кастомних додатків і сайтів, AI-систем, ISO/права або інвестиційного модуля нерухомості. Оберіть тему або напишіть питання:
                 </div>
             </div>
 
-            <div class="px-4 pb-2 flex flex-wrap gap-1.5">
+            <div id="chat-quick" class="px-4 pb-2 flex flex-wrap gap-1.5">
                 <button type="button" onclick="askSupportQuick('Розробка сайту чи додатку')" class="badge-accent px-2.5 py-1 rounded-lg font-bold cursor-pointer">💻 Сайт / додаток</button>
                 <button type="button" onclick="askSupportQuick('AI-рішення та боти')" class="badge-accent px-2.5 py-1 rounded-lg font-bold cursor-pointer">🤖 AI-системи</button>
                 <button type="button" onclick="askSupportQuick('Право, ISO та будівництво')" class="badge-accent px-2.5 py-1 rounded-lg font-bold cursor-pointer">⚖️ Право / ISO</button>
                 <button type="button" onclick="askSupportQuick('Зв’язок у Telegram')" class="badge-accent px-2.5 py-1 rounded-lg font-bold cursor-pointer">✈️ Telegram</button>
             </div>
 
-            <form onsubmit="submitSupportQuestion(event)" class="p-3 border-t site-border flex items-center gap-2">
+            <form id="chat-input-form" onsubmit="submitSupportQuestion(event)" class="p-3 border-t site-border flex items-center gap-2">
                 <input id="support-chat-input" type="text" maxlength="400" placeholder="Напишіть ваше питання..." class="flex-1 px-3 py-2 rounded-xl border site-border txt-body outline-none" style="background-color: var(--bg-panel);">
                 <button type="submit" class="btn-accent px-3.5 py-2 rounded-xl txt-body font-extrabold cursor-pointer">→</button>
             </form>
@@ -902,18 +969,86 @@
         </button>
     </div>
 
+    <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-[60] max-w-[92vw] px-4 py-3 rounded-xl shadow-xl border-2 site-border txt-body font-bold" style="background-color: var(--bg-panel); color: var(--text-primary);"></div>
+
+    <div id="privacy-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+        <div class="site-card max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 space-y-3">
+            <div class="flex items-start justify-between gap-3">
+                <h3 id="privacy-title" class="txt-card-title font-display font-extrabold">Політика конфіденційності</h3>
+                <button type="button" onclick="closePrivacy()" class="txt-card-title font-bold site-muted cursor-pointer" aria-label="Закрити">✕</button>
+            </div>
+            <p class="txt-body"><strong>Які дані ми збираємо.</strong> Лише те, що ви вказуєте у формі заявки та в чаті: ім’я, контакт (телефон, Telegram чи email), опис задачі та текст ваших повідомлень асистенту.</p>
+            <p class="txt-body"><strong>Навіщо.</strong> Щоб відповісти вам і підготувати пропозицію. Дані не продаються третім особам і не використовуються для розсилок.</p>
+            <p class="txt-body"><strong>ШІ-асистент і Telegram.</strong> Повідомлення в чаті обробляє ШІ-сервіс (Google Gemini або Cloudflare Workers AI) і копіюються власнику сайту в Telegram. Не вказуйте в чаті чутливі дані — для зв’язку використовуйте форму заявки.</p>
+            <p class="txt-body"><strong>Куди передаються заявки.</strong> У Telegram та на пошту euromegastaff@gmail.com власника сайту.</p>
+            <p class="txt-body"><strong>Скільки зберігаємо.</strong> Стільки, скільки потрібно для опрацювання звернення. Видалення — за запитом на euromegastaff@gmail.com або в Telegram @pravnichadiya.</p>
+            <p class="txt-body"><strong>Пам’ять браузера.</strong> Сайт зберігає у вашому браузері лише вибір мови та колірної схеми. Рекламної аналітики немає.</p>
+        </div>
+    </div>
+
+    <div id="import-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="import-title">
+        <div class="site-card max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4">
+            <div class="flex items-start justify-between gap-3">
+                <h3 id="import-title" class="txt-card-title font-display font-extrabold">Імпорт об’єкта нерухомості</h3>
+                <button type="button" onclick="closeImportModal()" class="txt-card-title font-bold site-muted cursor-pointer" aria-label="Закрити">✕</button>
+            </div>
+            <p class="txt-meta site-muted">Фото в оголошеннях належать їхнім авторам. Використовуйте лише власні оголошення або матеріали, на які маєте дозвіл.</p>
+
+            <div class="space-y-2">
+                <div class="txt-body font-extrabold">Спосіб 1 · Посилання на оголошення</div>
+                <div class="flex flex-wrap gap-2">
+                    <input id="imp-url" type="url" placeholder="https://www.olx.ua/... або https://dom.ria.com/..." class="flex-1 min-w-[220px] px-3 py-2 rounded-xl border site-border txt-body" style="background-color: var(--bg-panel);">
+                    <button type="button" onclick="importFromUrl()" class="btn-accent px-4 py-2 rounded-xl txt-body font-extrabold cursor-pointer">Отримати дані</button>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <div class="txt-body font-extrabold">Спосіб 2 · Вставте скопійований текст оголошення</div>
+                <textarea id="imp-text" rows="4" maxlength="20000" class="w-full px-3 py-2 rounded-xl border site-border txt-body" style="background-color: var(--bg-panel);"></textarea>
+                <button type="button" onclick="importFromText()" class="px-4 py-2 rounded-xl border site-border txt-body font-extrabold cursor-pointer" style="background-color: var(--bg-panel);">Розпізнати текст</button>
+            </div>
+
+            <div class="space-y-2">
+                <div class="txt-body font-extrabold">Спосіб 3 · Закладка-букмарклет</div>
+                <p class="txt-meta site-muted">Перетягніть цю кнопку на панель закладок браузера. Потім відкрийте оголошення на OLX або DOM.RIA і натисніть закладку — сайт відкриється із заповненою карткою.</p>
+                <a id="imp-bookmarklet" href="#" onclick="event.preventDefault(); showToast('Перетягніть кнопку на панель закладок — натискати її тут не потрібно.');" draggable="true" class="inline-block btn-accent px-4 py-2 rounded-xl txt-body font-extrabold cursor-grab">📌 Імпорт в ЄВРОМЕГАС</a>
+            </div>
+
+            <div class="space-y-3 pt-3 border-t site-border">
+                <div class="txt-body font-extrabold">Перевірте та за потреби виправте дані</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label class="block sm:col-span-2"><span class="txt-meta font-bold">Назва</span><input id="imp-title" type="text" maxlength="140" class="mt-1 w-full px-3 py-2 rounded-xl border site-border txt-body" style="background-color: var(--bg-panel);"></label>
+                    <label class="block"><span class="txt-meta font-bold">Ціна</span><input id="imp-price" type="text" inputmode="decimal" class="mt-1 w-full px-3 py-2 rounded-xl border site-border txt-body" style="background-color: var(--bg-panel);"></label>
+                    <label class="block"><span class="txt-meta font-bold">Валюта</span><select id="imp-currency" onchange="toggleRateField()" class="mt-1 w-full px-3 py-2 rounded-xl border site-border txt-body" style="background-color: var(--bg-panel);"><option value="USD">USD ($)</option><option value="UAH">UAH (грн)</option><option value="EUR">EUR (€)</option></select></label>
+                    <label id="imp-rate-wrap" class="hidden block sm:col-span-2"><span class="txt-meta font-bold">Курс до USD (скільки одиниць валюти за 1 $)</span><input id="imp-rate" type="text" inputmode="decimal" class="mt-1 w-full px-3 py-2 rounded-xl border site-border txt-body" style="background-color: var(--bg-panel);"></label>
+                    <label class="block"><span class="txt-meta font-bold">Площа, соток</span><input id="imp-sotki" type="text" inputmode="decimal" class="mt-1 w-full px-3 py-2 rounded-xl border site-border txt-body" style="background-color: var(--bg-panel);"></label>
+                    <label class="block"><span class="txt-meta font-bold">Локація</span><input id="imp-location" type="text" maxlength="120" class="mt-1 w-full px-3 py-2 rounded-xl border site-border txt-body" style="background-color: var(--bg-panel);"></label>
+                    <label class="block sm:col-span-2"><span class="txt-meta font-bold">Призначення / тип</span><input id="imp-purpose" type="text" maxlength="80" class="mt-1 w-full px-3 py-2 rounded-xl border site-border txt-body" style="background-color: var(--bg-panel);"></label>
+                    <label class="block sm:col-span-2"><span class="txt-meta font-bold">Опис</span><textarea id="imp-desc" rows="3" maxlength="1500" class="mt-1 w-full px-3 py-2 rounded-xl border site-border txt-body" style="background-color: var(--bg-panel);"></textarea></label>
+                    <label class="block sm:col-span-2"><span class="txt-meta font-bold">Фото (посилання, по одному в рядку)</span><textarea id="imp-photos" rows="3" class="mt-1 w-full px-3 py-2 rounded-xl border site-border txt-body" style="background-color: var(--bg-panel);"></textarea></label>
+                </div>
+                <div id="imp-status" role="status" aria-live="polite" class="txt-meta font-bold"></div>
+                <div class="flex justify-end gap-2">
+                    <button type="button" onclick="closeImportModal()" class="px-4 py-2 rounded-xl border site-border txt-body font-bold cursor-pointer">Закрити</button>
+                    <button type="button" onclick="applyImportForm()" class="btn-accent px-5 py-2 rounded-xl txt-body font-extrabold cursor-pointer">Застосувати до картки</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
         <form onsubmit="verifyEditorPin(event)" class="site-card max-w-sm w-full p-6 space-y-4">
             <div class="flex items-center justify-between">
                 <h3 class="txt-card-title font-display font-extrabold">Вхід у режим редактора</h3>
                 <button type="button" onclick="closePinModal()" class="txt-card-title font-bold site-muted cursor-pointer">✕</button>
             </div>
-            <p class="txt-body site-muted">Введіть особистий PIN-код власника для доступу до керування контентом.</p>
-            <input id="pin-modal-input" type="password" autocomplete="current-password" placeholder="Введіть PIN-код" class="w-full px-4 py-3 rounded-xl border site-border txt-body font-bold outline-none">
+            <p id="pin-modal-hint" class="txt-body site-muted">Введіть особистий PIN-код власника для доступу до керування контентом.</p>
+            <p id="pin-modal-note" class="hidden txt-meta site-muted">Це зручний замок інтерфейсу, а не серверний захист: усе, що ви змінюєте, діє лише у вашому браузері, доки ви не опублікуєте збірку (для цього потрібен секретний ключ власника).</p>
+            <input id="pin-modal-input" type="password" autocomplete="current-password" minlength="4" placeholder="Введіть PIN-код" class="w-full px-4 py-3 rounded-xl border site-border txt-body font-bold outline-none">
             <p id="pin-modal-error" class="hidden txt-meta font-bold text-rose-600">Невірний PIN-код. Доступ заборонено.</p>
             <div class="flex justify-end gap-2">
                 <button type="button" onclick="closePinModal()" class="px-4 py-2 rounded-xl border site-border txt-body font-bold cursor-pointer">Скасувати</button>
-                <button type="submit" class="btn-accent px-5 py-2 rounded-xl txt-body font-extrabold cursor-pointer">Увійти</button>
+                <button type="submit" id="pin-modal-submit" class="btn-accent px-5 py-2 rounded-xl txt-body font-extrabold cursor-pointer">Увійти</button>
             </div>
         </form>
     </div>
@@ -928,8 +1063,8 @@
                 <div class="reels-camera-motion absolute inset-0 aerial-texture arch-grid flex items-center justify-center p-6">
                     <div class="rounded-2xl bg-slate-950/85 border border-purple-400/50 p-6 max-w-lg text-center space-y-2">
                         <div class="txt-meta font-extrabold uppercase text-purple-300">Інвестиційний огляд «ЄВРОМЕГАС»</div>
-                        <div class="text-[24px] font-extrabold">10 соток · Фасад під девелопмент</div>
-                        <p class="txt-body text-slate-200">Орієнтовна забудова 400 м² · Чистий дохід (NOI) $31 795 / рік · ROI 8,8% у валюті.</p>
+                        <div id="reels-modal-head" class="text-[24px] font-extrabold">10 соток · Фасад під девелопмент</div>
+                        <p id="reels-modal-body" class="txt-body text-slate-200">Орієнтовна забудова 400 м² · Чистий дохід (NOI) $31 795 / рік · ROI 8,8% у валюті.</p>
                     </div>
                 </div>
             </div>
@@ -939,7 +1074,10 @@
     <footer class="border-t site-border py-8 px-4 sm:px-6 lg:px-8" style="background-color: var(--bg-panel);">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 txt-body site-muted">
             <div class="font-bold">© 2026 ЄВРОМЕГАС — Кастомні інтерактивні додатки, сайти, AI, право, бізнес та будівництво</div>
-            <div class="txt-meta">Telegram: @pravnichadiya · Email: euromegastaff@gmail.com</div>
+            <div class="txt-meta flex flex-wrap items-center gap-x-4 gap-y-1">
+                <span>Telegram: @pravnichadiya · Email: euromegastaff@gmail.com</span>
+                <button type="button" onclick="openPrivacy()" class="underline font-bold cursor-pointer" style="color: var(--text-primary);">Політика конфіденційності</button>
+            </div>
         </div>
     </footer>
 
@@ -956,9 +1094,7 @@
         function sanitizeMediaUrl(url) {
             const s = String(url || '').trim();
             if (!s) return '';
-            if (/^(https?:\/\/|\/|\.\/|\.\.\/|blob:|data:image\/|data:video\/|data:audio\/)/i.test(s)) {
-                return s;
-            }
+            if (/^(https:\/\/|http:\/\/|\/(?!\/)|\.\/|\.\.\/|blob:|data:(?:image|video|audio)\/)/i.test(s)) return s;
             return '';
         }
 
@@ -1095,18 +1231,18 @@
         }
 
         const VISITOR_THEMES = [
-            { id: 'violet-studio', name: '1. Фіолетова студія (фірмова)', bgPage: '#EFEAF9', bgPanel: '#FAF8FE', bgSub: '#E5DDF6', border: '#D2C5EE', text: '#221A38', muted: '#5A4E78', accent: '#6E41E2', hover: '#582EC4', soft: '#E5DCFA' },
-            { id: 'emerald-architect', name: '2. Смарагдовий архітектор', bgPage: '#E8F5F0', bgPanel: '#F7FCFA', bgSub: '#D6EDE4', border: '#B5DFD0', text: '#132A23', muted: '#3F6358', accent: '#0D9488', hover: '#0F766E', soft: '#CCFBF1' },
-            { id: 'cobalt-tech', name: '3. Кобальтовий технологічний', bgPage: '#EAF1FB', bgPanel: '#F8FAFE', bgSub: '#DCE7F8', border: '#C1D4F2', text: '#16233B', muted: '#485B7A', accent: '#2563EB', hover: '#1D4ED8', soft: '#DBEAFE' },
-            { id: 'amber-atelier', name: '4. Тепле ательє', bgPage: '#FBF3E6', bgPanel: '#FFFDF9', bgSub: '#F4E5CE', border: '#E5CFAF', text: '#2D2114', muted: '#695642', accent: '#D97706', hover: '#B45309', soft: '#FEF3C7' },
-            { id: 'graphite-pro', name: '5. Графітовий преміум', bgPage: '#ECEEF2', bgPanel: '#F9FAFB', bgSub: '#DFE3EA', border: '#C7CDD8', text: '#181C24', muted: '#4B5563', accent: '#4F46E5', hover: '#4338CA', soft: '#E0E7FF' },
-            { id: 'ruby-executive', name: '6. Бордово-рубіновий статус', bgPage: '#FBF0F3', bgPanel: '#FFF9FA', bgSub: '#F5DCE3', border: '#E8BFC9', text: '#2E141D', muted: '#6E4754', accent: '#BE123C', hover: '#9F1239', soft: '#FFE4E6' },
-            { id: 'cyan-marine', name: '7. Бірюзовий океан', bgPage: '#E6F6FA', bgPanel: '#F6FCFE', bgSub: '#D0ECF5', border: '#AED9E8', text: '#112933', muted: '#3E6270', accent: '#0284C7', hover: '#0369A1', soft: '#E0F2FE' },
-            { id: 'olive-estate', name: '8. Оливковий девелопмент', bgPage: '#F0F4E8', bgPanel: '#FAFCF7', bgSub: '#E1E9D3', border: '#C7D4B2', text: '#202916', muted: '#526142', accent: '#4D7C0F', hover: '#3F6212', soft: '#ECFCCB' },
-            { id: 'indigo-royal', name: '9. Королівський індиго', bgPage: '#EDEFFE', bgPanel: '#F8F9FF', bgSub: '#DCE0FC', border: '#BFC6F7', text: '#191D3D', muted: '#4B5282', accent: '#4338CA', hover: '#3730A3', soft: '#E0E7FF' }
+            { id: 'lavender-sage', name: '1. Пудрова лаванда · шавлія · гірчиця', c1a: '#CFC4E8', c1b: '#A999D1', c2a: '#C7DCD5', c2b: '#A8C3BA', c3a: '#EAE0C2', c3b: '#D3C08E', bgPage: '#CFC4E8', bgPanel: '#E0ECE8', bgSub: '#CBD0DE', border: '#9184B4', text: '#1F1A26', muted: '#3A3444', accent: '#3B237A', hover: '#301D64', soft: '#F1EBD7', accText: '#1F1A26', logo: '#6E41E2' },
+            { id: 'greige-mustard', name: '2. Теплий сірий · гірчиця · денім', c1a: '#D8D3CA', c1b: '#B3ACA1', c2a: '#EAE0C3', c2b: '#D8C89C', c3a: '#C7D4E0', c3b: '#9BB0C4', bgPage: '#D8D3CA', bgPanel: '#F3EEDE', bgSub: '#E1DAC6', border: '#9A948A', text: '#1F1A26', muted: '#3A3444', accent: '#3F3C38', hover: '#34312E', soft: '#DBE3EB', accText: '#1F1A26', logo: '#57534E' },
+            { id: 'sage-sand', name: '3. М’яка шавлія · пісок · теракота', c1a: '#C7D9CF', c1b: '#9EB9AC', c2a: '#E8DEC9', c2b: '#D4C6AE', c3a: '#EBD0C7', c3b: '#D4A698', bgPage: '#C7D9CF', bgPanel: '#F2EDE1', bgSub: '#D8DCCC', border: '#889F94', text: '#1F1A26', muted: '#3A3444', accent: '#074B45', hover: '#063E39', soft: '#F2E0DB', accText: '#1F1A26', logo: '#0D9488' },
+            { id: 'mustard-taupe', name: '4. Бліда гірчиця · таупе · фісташка', c1a: '#ECE2C6', c1b: '#D5C28F', c2a: '#DAD4CC', c2b: '#BFB7AE', c3a: '#D4DEC9', c3b: '#ACBCA0', bgPage: '#ECE2C6', bgPanel: '#EBE7E3', bgSub: '#E3DBC9', border: '#B7A77B', text: '#1F1A26', muted: '#3A3444', accent: '#713406', hover: '#5D2B05', soft: '#E3EADC', accText: '#1F1A26', logo: '#B45309' },
+            { id: 'denim-greige', name: '5. Туманний денім · грейдж · охра', c1a: '#C8D6E5', c1b: '#9CB2C9', c2a: '#DCDAD5', c2b: '#C0BDB6', c3a: '#EDE2C9', c3b: '#D6C194', bgPage: '#C8D6E5', bgPanel: '#ECEBE8', bgSub: '#D2D8DD', border: '#8699AD', text: '#1F1A26', muted: '#3A3444', accent: '#163B8D', hover: '#123074', soft: '#F3ECDC', accText: '#1F1A26', logo: '#2563EB' },
+            { id: 'rose-grey', name: '6. Пильна троянда · сірий · фісташка', c1a: '#E6CDD1', c1b: '#CFA4AC', c2a: '#DDD7D5', c2b: '#C0B9B6', c3a: '#D0DED2', c3b: '#A8BDA9', bgPage: '#E6CDD1', bgPanel: '#ECE9E8', bgSub: '#E2D2D3', border: '#B28D94', text: '#1F1A26', muted: '#3A3444', accent: '#830C29', hover: '#6B0A22', soft: '#E0EAE2', accText: '#1F1A26', logo: '#BE123C' },
+            { id: 'petrol-beige', name: '7. Світлий петрол · беж · корал', c1a: '#C3DCE0', c1b: '#96B9BF', c2a: '#EAE2D6', c2b: '#D7CCBB', c3a: '#ECD2CC', c3b: '#D4A99F', bgPage: '#C3DCE0', bgPanel: '#F3EFE8', bgSub: '#D6DFDB', border: '#819FA4', text: '#1F1A26', muted: '#3A3444', accent: '#01476B', hover: '#013A58', soft: '#F3E2DE', accText: '#1F1A26', logo: '#0284C7' },
+            { id: 'olive-cashmere', name: '8. Бліда олива · кашемір · слива', c1a: '#D3DEC6', c1b: '#ACB99A', c2a: '#E8DFD1', c2b: '#D4C6B3', c3a: '#DDD2E6', c3b: '#B7A4C4', bgPage: '#D3DEC6', bgPanel: '#F2EDE6', bgSub: '#DEDECC', border: '#949F84', text: '#1F1A26', muted: '#3A3444', accent: '#2E4A09', hover: '#263D07', soft: '#E9E2EF', accText: '#1F1A26', logo: '#4D7C0F' },
+            { id: 'pearl-indigo', name: '9. Перлинно-сірий · гірчиця · індиго', c1a: '#DCDCE0', c1b: '#B2B0B8', c2a: '#ECE2C8', c2b: '#DBCBA1', c3a: '#D1D5E8', c3b: '#A4ABC9', bgPage: '#DCDCE0', bgPanel: '#F5EFE1', bgSub: '#E4DFD4', border: '#99979E', text: '#1F1A26', muted: '#3A3444', accent: '#302891', hover: '#272177', soft: '#E1E4F0', accText: '#1F1A26', logo: '#4338CA' }
         ];
 
-        let activeVisitorThemeId = 'violet-studio';
+        let activeVisitorThemeId = 'lavender-sage';
 
         function renderThemeSwatches() {
             const bar = document.getElementById('theme-swatches-bar');
@@ -1114,9 +1250,10 @@
             bar.innerHTML = VISITOR_THEMES.map(t => `
                 <button type="button"
                     class="swatch-tile ${t.id === activeVisitorThemeId ? 'active' : ''}"
-                    style="background: linear-gradient(135deg, ${t.bgPage} 45%, ${t.accent} 45%);"
+                    style="background: linear-gradient(135deg, ${t.c1a} 0%, ${t.c1b} 28%, ${t.c2a} 42%, ${t.c2b} 62%, ${t.c3a} 78%, ${t.c3b} 100%);"
                     title="${escHtml(t.name)} (локально у вашому браузері)"
                     aria-label="${escHtml(t.name)}"
+                    aria-pressed="${t.id === activeVisitorThemeId ? 'true' : 'false'}"
                     onclick="applyVisitorTheme('${t.id}')">
                 </button>
             `).join('');
@@ -1135,6 +1272,16 @@
             r.setProperty('--accent-color', t.accent);
             r.setProperty('--accent-hover', t.hover);
             r.setProperty('--accent-soft', t.soft);
+            r.setProperty('--accent-text', t.accText);
+            r.setProperty('--logo-vivid-color', t.logo);
+            r.setProperty('--grad-page', `linear-gradient(160deg, ${t.c1a} 0%, ${t.c1b} 100%)`);
+            r.setProperty('--grad-panel', `linear-gradient(145deg, ${t.c2a} 0%, ${t.c2b} 100%)`);
+            r.setProperty('--grad-sub', `linear-gradient(145deg, ${t.c1a} 0%, ${t.bgSub} 100%)`);
+            r.setProperty('--grad-accent', `linear-gradient(135deg, ${t.c3a} 0%, ${t.c3b} 100%)`);
+            const meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', t.bgPage);
+            const picker = document.getElementById('custom-accent-picker');
+            if (picker) picker.value = t.logo;
             renderThemeSwatches();
         }
 
@@ -1143,12 +1290,11 @@
             const r = document.documentElement.style;
             r.setProperty('--accent-color', hex);
             r.setProperty('--accent-hover', hex);
+            r.setProperty('--logo-vivid-color', hex);
         }
 
         function resetVisitorTheme() {
-            applyVisitorTheme('violet-studio');
-            const picker = document.getElementById('custom-accent-picker');
-            if (picker) picker.value = '#6E41E2';
+            applyVisitorTheme('lavender-sage');
         }
 
         function toggleThemeDrawer() {
@@ -1160,44 +1306,13 @@
         const STORAGE_PIN_KEY = 'euromegas_editor_pin_v2';
         let isEditorMode = false;
 
-        function getDefaultOwnerPin() {
-            return String.fromCharCode(50, 48, 50, 54);
-        }
+        
 
-        function getStoredCustomPin() {
-            try {
-                return localStorage.getItem(STORAGE_PIN_KEY) || '';
-            } catch (e) {
-                return '';
-            }
-        }
+        
 
-        function isPinValid(candidate) {
-            const clean = String(candidate || '').trim();
-            if (!clean) return false;
-            const customPin = getStoredCustomPin();
-            if (customPin && clean === customPin) {
-                return true;
-            }
-            return clean === getDefaultOwnerPin();
-        }
+        
 
-        function handleEditorToggle() {
-            if (isEditorMode) {
-                exitEditorMode();
-                return;
-            }
-            const modal = document.getElementById('pin-modal');
-            const inp = document.getElementById('pin-modal-input');
-            const err = document.getElementById('pin-modal-error');
-            if (err) err.classList.add('hidden');
-            if (inp) inp.value = '';
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-                setTimeout(() => inp && inp.focus(), 40);
-            }
-        }
+        
 
         function closePinModal() {
             const modal = document.getElementById('pin-modal');
@@ -1207,62 +1322,39 @@
             }
         }
 
-        function verifyEditorPin(e) {
-            e.preventDefault();
-            const inp = document.getElementById('pin-modal-input');
-            const err = document.getElementById('pin-modal-error');
-            const val = inp ? inp.value.trim() : '';
-            if (isPinValid(val)) {
-                try {
-                    if (!getStoredCustomPin()) {
-                        localStorage.setItem(STORAGE_PIN_KEY, val);
-                    }
-                } catch (errStore) {}
-                closePinModal();
-                enterEditorMode(val);
-            } else if (err) {
-                err.classList.remove('hidden');
-            }
-        }
+        
 
-        function enterEditorMode(authenticatedPin) {
+        function enterEditorMode() {
             isEditorMode = true;
-            document.getElementById('editor-panel').classList.remove('hidden');
-            document.getElementById('hero-photo-editor-controls').classList.remove('hidden');
-            document.getElementById('audio-editor-dropzone').classList.remove('hidden');
-            document.getElementById('carousel-editor-dropzone').classList.remove('hidden');
-            document.getElementById('re-upload-label').classList.remove('hidden');
+            ['editor-panel', 'hero-photo-editor-controls', 'audio-editor-dropzone', 'carousel-editor-dropzone', 're-upload-label', 're-import-btn', 'carousel-thumbs'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.remove('hidden');
+            });
             document.getElementById('editor-mode-icon').textContent = '🔓';
             document.getElementById('editor-mode-label').textContent = 'Редактор активний';
-            document.getElementById('editor-pin-setting').value = getStoredCustomPin() || authenticatedPin || getDefaultOwnerPin();
+            const pin = document.getElementById('editor-pin-setting');
+            if (pin) pin.value = '';
             renderAudioPlaylist();
             renderCarousel();
+            applyPendingImport();
+            checkPublishServer();
         }
 
         function exitEditorMode() {
             isEditorMode = false;
-            document.getElementById('editor-panel').classList.add('hidden');
-            document.getElementById('hero-photo-editor-controls').classList.add('hidden');
-            document.getElementById('audio-editor-dropzone').classList.add('hidden');
-            document.getElementById('carousel-editor-dropzone').classList.add('hidden');
-            document.getElementById('re-upload-label').classList.add('hidden');
+            ['editor-panel', 'hero-photo-editor-controls', 'audio-editor-dropzone', 'carousel-editor-dropzone', 're-upload-label', 're-import-btn', 'carousel-thumbs'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
             document.getElementById('editor-mode-icon').textContent = '🔒';
             document.getElementById('editor-mode-label').textContent = 'Режим редактора';
-            document.getElementById('editor-pin-setting').value = '';
+            const pin = document.getElementById('editor-pin-setting');
+            if (pin) pin.value = '';
             renderAudioPlaylist();
             renderCarousel();
         }
 
-        function saveNewEditorPin() {
-            if (!isEditorMode) return;
-            const val = document.getElementById('editor-pin-setting').value.trim();
-            if (val.length >= 4) {
-                try { localStorage.setItem(STORAGE_PIN_KEY, val); } catch (e) {}
-                alert('Новий особистий PIN-код збережено у вашому браузері.');
-            } else {
-                alert('Вкажіть PIN-код довжиною від 4 символів.');
-            }
-        }
+        
 
         function handleZoneDragOver(e, el) {
             if (!isEditorMode) return;
@@ -1462,7 +1554,7 @@
 
         async function appendAudioFiles(files) {
             if (!isEditorMode) return;
-            const list = Array.from(files || []).filter(f => f && f.type.startsWith('audio/'));
+            const list = Array.from(files || []).filter(f => f && (f.type.startsWith('audio/') || ['video/mp4', 'video/webm', 'video/quicktime'].includes(f.type) || /\.(mp3|wav|ogg|m4a|aac|mp4|webm|mov)$/i.test(f.name || '')));
             for (const file of list) {
                 try {
                     const dataUrl = await fileToPersistentDataUrl(file);
@@ -1595,73 +1687,86 @@
 
             if (currentSlideIdx >= carouselItems.length) currentSlideIdx = 0;
             const item = carouselItems[currentSlideIdx];
-            if (counter) counter.textContent = (currentSlideIdx + 1) + ' / ' + carouselItems.length;
 
-            const safeSrc = sanitizeMediaUrl(item.src);
-            if (safeSrc) {
-                if (item.kind === 'image') {
-                    stage.innerHTML = `
-                        <img src="${escHtml(safeSrc)}" alt="${escHtml(item.title)}" class="max-h-[480px] w-auto rounded-xl object-contain shadow-md">
-                        <div class="mt-4 text-center max-w-2xl">
-                            <div class="txt-card-title font-extrabold">${escHtml(item.title)}</div>
-                            <p class="txt-body site-muted mt-1">${escHtml(item.desc || '')}</p>
-                        </div>
-                    `;
-                } else {
-                    const frameClass = item.kind === 'reel'
-                        ? 'aspect-[9/16] max-h-[520px] w-auto rounded-2xl border-2 site-border shadow-xl bg-black'
-                        : 'w-full max-w-3xl max-h-[460px] rounded-2xl border site-border shadow-xl bg-black';
-                    stage.innerHTML = `
-                        <video src="${escHtml(safeSrc)}" controls playsinline class="${frameClass}"></video>
-                        <div class="mt-4 text-center max-w-2xl">
-                            <span class="badge-accent px-3 py-1 rounded-lg font-extrabold">${item.kind === 'reel' ? 'Reels 9:16' : 'Відео 16:9'}</span>
-                            <div class="txt-card-title font-extrabold mt-2">${escHtml(item.title)}</div>
-                            <p class="txt-body site-muted mt-1">${escHtml(item.desc || '')}</p>
-                        </div>
-                    `;
-                }
-            } else {
-                const isReel = item.kind === 'reel';
-                stage.innerHTML = `
-                    <div class="${isReel ? 'w-64 sm:w-72 aspect-[9/16]' : 'w-full max-w-2xl py-12'} rounded-2xl border-2 site-border p-6 flex flex-col items-center justify-center text-center space-y-3" style="background: linear-gradient(135deg, #2B125A 0%, #6E41E2 100%); color: #FFFFFF;">
-                        <span class="px-3 py-1 rounded-lg bg-white/15 txt-meta font-extrabold border border-white/25">
-                            ${isReel ? 'Формат Reels 9:16' : (item.kind === 'video' ? 'Відеомодуль' : 'Графічний слайд')}
-                        </span>
-                        <div class="txt-card-title font-extrabold">${escHtml(item.title)}</div>
-                        <p class="txt-body text-purple-100">${escHtml(item.desc || '')}</p>
-                    </div>
-                `;
+            if (counter) {
+                counter.textContent = '';
+                carouselItems.forEach((_, idx) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'w-3 h-3 rounded-full border-2 cursor-pointer';
+                    b.style.borderColor = 'var(--text-primary)';
+                    b.style.background = idx === currentSlideIdx ? 'var(--text-primary)' : 'transparent';
+                    b.setAttribute('aria-label', 'Слайд ' + (idx + 1));
+                    b.addEventListener('click', () => goToCarouselSlide(idx));
+                    counter.appendChild(b);
+                });
             }
 
+            const safeSrc = item ? sanitizeMediaUrl(item.src) : '';
+            if (item && safeSrc && item.kind === 'image') {
+                stage.innerHTML = `<img src="${escHtml(safeSrc)}" alt="${escHtml(item.title)}" class="w-full h-full object-contain bg-black">`;
+            } else if (item && safeSrc && item.kind === 'reel') {
+                stage.innerHTML = `
+                    <video data-reel-bg src="${escHtml(safeSrc)}" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-75 pointer-events-none"></video>
+                    <video data-reel-fg src="${escHtml(safeSrc)}" controls playsinline preload="metadata" aria-label="${escHtml(item.title)}" class="relative z-10 block h-full w-auto max-w-full mx-auto object-contain"></video>
+                `;
+                syncReelBackground(stage);
+            } else if (item && safeSrc) {
+                stage.innerHTML = `<video src="${escHtml(safeSrc)}" controls playsinline preload="metadata" aria-label="${escHtml(item.title)}" class="w-full h-full object-contain bg-black"></video>`;
+            } else {
+                const icon = !item ? '🖼️' : (item.kind === 'reel' ? '📱' : (item.kind === 'video' ? '🎬' : '🖼️'));
+                stage.innerHTML = `<div role="img" aria-label="${escHtml(item ? item.title : '')}" class="w-full h-full flex items-center justify-center text-7xl" style="background: linear-gradient(135deg, #2B1253 0%, #1E293B 100%);">${icon}</div>`;
+            }
+
+            if (!isEditorMode) {
+                thumbs.innerHTML = '';
+                return;
+            }
             thumbs.innerHTML = carouselItems.map((sl, idx) => {
                 const active = idx === currentSlideIdx;
-                const dragAttrs = isEditorMode
-                    ? `draggable="true" ondragstart="handleThumbDragStart(event, ${idx})" ondragend="handleThumbDragEnd(event)" ondragover="handleThumbDragOver(event, this, ${idx})" ondragleave="handleThumbDragLeave(event, this)" ondrop="handleThumbDrop(event, this, ${idx})"`
-                    : '';
-                const dragHint = isEditorMode
-                    ? `<span class="txt-meta font-bold site-muted cursor-grab" title="Перетягніть картку мишкою, щоб змінити порядок">⠿ Перетягнути</span>`
-                    : '';
-                const edBtns = isEditorMode ? `
-                    <div class="flex items-center gap-1.5 mt-2 pt-2 border-t site-border">
-                        <button type="button" onclick="moveCarouselSlide(${idx}, -1)" class="px-2.5 py-1 rounded-lg border site-border txt-meta font-bold cursor-pointer">←</button>
-                        <button type="button" onclick="moveCarouselSlide(${idx}, 1)" class="px-2.5 py-1 rounded-lg border site-border txt-meta font-bold cursor-pointer">→</button>
-                        <button type="button" onclick="deleteCarouselSlide(${idx})" class="ml-auto px-2.5 py-1 rounded-lg bg-rose-600 text-white txt-meta font-bold cursor-pointer">Видалити</button>
-                    </div>
-                ` : '';
+                const dragAttrs = `draggable="true" ondragstart="handleThumbDragStart(event, ${idx})" ondragend="handleThumbDragEnd(event)" ondragover="handleThumbDragOver(event, this, ${idx})" ondragleave="handleThumbDragLeave(event, this)" ondrop="handleThumbDrop(event, this, ${idx})"`;
                 return `
                     <div ${dragAttrs} class="p-3.5 rounded-xl border ${active ? 'border-2' : ''} site-border flex flex-col justify-between transition" style="background-color: ${active ? 'var(--accent-soft)' : 'var(--bg-panel)'};">
                         <button type="button" onclick="goToCarouselSlide(${idx})" class="text-left cursor-pointer space-y-1">
                             <div class="flex items-center justify-between gap-2">
                                 <span class="txt-meta font-extrabold uppercase site-muted">${sl.kind === 'reel' ? 'Reels 9:16' : (sl.kind === 'video' ? 'Відео' : 'Фото')}</span>
-                                ${dragHint}
+                                <span class="txt-meta font-bold site-muted cursor-grab" title="Перетягніть картку мишкою, щоб змінити порядок">⠿ Перетягнути</span>
                             </div>
                             <div class="txt-body font-extrabold line-clamp-2">${escHtml(sl.title)}</div>
                         </button>
-                        ${edBtns}
+                        <div class="flex items-center gap-1.5 mt-2 pt-2 border-t site-border">
+                            <button type="button" onclick="moveCarouselSlide(${idx}, -1)" class="px-2.5 py-1 rounded-lg border site-border txt-meta font-bold cursor-pointer">←</button>
+                            <button type="button" onclick="moveCarouselSlide(${idx}, 1)" class="px-2.5 py-1 rounded-lg border site-border txt-meta font-bold cursor-pointer">→</button>
+                            <button type="button" onclick="deleteCarouselSlide(${idx})" class="ml-auto px-2.5 py-1 rounded-lg bg-rose-600 text-white txt-meta font-bold cursor-pointer">Видалити</button>
+                        </div>
                     </div>
                 `;
             }).join('');
         }
+
+        function syncReelBackground(stage) {
+            const fg = stage.querySelector('video[data-reel-fg]');
+            const bg = stage.querySelector('video[data-reel-bg]');
+            if (!fg || !bg) return;
+            const start = () => { try { bg.currentTime = fg.currentTime; } catch (e) { /* ignore */ } const p = bg.play(); if (p && p.catch) p.catch(() => {}); };
+            fg.addEventListener('play', start);
+            fg.addEventListener('pause', () => bg.pause());
+            fg.addEventListener('ended', () => bg.pause());
+            fg.addEventListener('seeked', () => { try { bg.currentTime = fg.currentTime; } catch (e) { /* ignore */ } });
+            fg.addEventListener('timeupdate', () => { if (Math.abs(bg.currentTime - fg.currentTime) > 0.35) { try { bg.currentTime = fg.currentTime; } catch (e) { /* ignore */ } } });
+        }
+
+        function toggleMobileMenu() {
+            const h = document.getElementById('site-header');
+            const b = document.getElementById('menu-btn');
+            if (!h) return;
+            const open = h.classList.toggle('menu-open');
+            if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        document.addEventListener('click', ev => {
+            const a = ev.target.closest && ev.target.closest('#hdr-row2 a[href^="#"]');
+            if (a) { const h = document.getElementById('site-header'); if (h) h.classList.remove('menu-open'); }
+        });
 
         function goToCarouselSlide(idx) {
             currentSlideIdx = idx;
@@ -1757,7 +1862,7 @@
             const kind = document.getElementById('ed-media-kind').value;
             const src = sanitizeMediaUrl(document.getElementById('ed-media-src').value);
             if (!src) {
-                alert('Вкажіть коректне посилання (https://... або /assets/...).');
+                showToast('Вкажіть коректне посилання (https://... або /assets/...).');
                 return;
             }
             if (kind === 'hero_photo') {
@@ -1769,7 +1874,7 @@
                 return;
             }
             if (!title) {
-                alert('Вкажіть назву для слайду або треку.');
+                showToast('Вкажіть назву для слайду або треку.');
                 return;
             }
             if (kind === 'audio') {
@@ -1790,49 +1895,36 @@
                 heroPhotoUrl: heroPhotoUrl || DEFAULT_HERO_PHOTO_DATA_URI,
                 carouselItems: carouselItems,
                 audioPlaylist: audioPlaylist,
-                rePhotos: rePhotos
+                rePhotos: rePhotos,
+                reListing: reListing
             };
             await saveStateToIdb(payload);
             try {
                 localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify({
                     heroPhotoUrl: payload.heroPhotoUrl.length < 1500000 ? payload.heroPhotoUrl : DEFAULT_HERO_PHOTO_DATA_URI,
                     carouselItems: payload.carouselItems.filter(x => String(x.src || '').length < 1500000),
-                    audioPlaylist: payload.audioPlaylist.filter(x => String(x.src || '').length < 1500000)
+                    audioPlaylist: payload.audioPlaylist.filter(x => String(x.src || '').length < 1500000),
+                    reListing: reListing
                 }));
             } catch (e) {}
         }
 
         async function loadEditorConfigFromStorage() {
+            const applyLocal = (d) => {
+                if (d.reListing) applyReListing(d.reListing, true);
+                if (typeof d.heroPhotoUrl === 'string' && sanitizeMediaUrl(d.heroPhotoUrl)) heroPhotoUrl = d.heroPhotoUrl;
+                if (Array.isArray(d.carouselItems) && d.carouselItems.length) carouselItems = d.carouselItems;
+                if (Array.isArray(d.audioPlaylist) && d.audioPlaylist.length) audioPlaylist = d.audioPlaylist;
+                if (Array.isArray(d.rePhotos) && d.rePhotos.length) rePhotos = d.rePhotos;
+            };
             const idbData = await loadStateFromIdb();
-            if (idbData) {
-                if (typeof idbData.heroPhotoUrl === 'string' && idbData.heroPhotoUrl) {
-                    heroPhotoUrl = idbData.heroPhotoUrl;
-                }
-                if (Array.isArray(idbData.carouselItems) && idbData.carouselItems.length) {
-                    carouselItems = idbData.carouselItems;
-                }
-                if (Array.isArray(idbData.audioPlaylist) && idbData.audioPlaylist.length) {
-                    audioPlaylist = idbData.audioPlaylist;
-                }
-                if (Array.isArray(idbData.rePhotos) && idbData.rePhotos.length) {
-                    rePhotos = idbData.rePhotos;
-                }
-                return;
-            }
+            if (idbData) { applyLocal(idbData); return true; }
             try {
                 const raw = localStorage.getItem(STORAGE_CONFIG_KEY);
-                if (!raw) return;
-                const parsed = JSON.parse(raw);
-                if (typeof parsed.heroPhotoUrl === 'string' && parsed.heroPhotoUrl) {
-                    heroPhotoUrl = parsed.heroPhotoUrl;
-                }
-                if (Array.isArray(parsed.carouselItems) && parsed.carouselItems.length) {
-                    carouselItems = parsed.carouselItems;
-                }
-                if (Array.isArray(parsed.audioPlaylist) && parsed.audioPlaylist.length) {
-                    audioPlaylist = parsed.audioPlaylist;
-                }
-            } catch (e) {}
+                if (!raw) return false;
+                applyLocal(JSON.parse(raw));
+                return true;
+            } catch (e) { return false; }
         }
 
         function exportSiteConfigJson() {
@@ -1841,7 +1933,8 @@
                 heroPhotoUrl: heroPhotoUrl || '',
                 carouselItems: carouselItems,
                 audioPlaylist: audioPlaylist,
-                rePhotos: rePhotos
+                rePhotos: rePhotos,
+                reListing: reListing
             };
             const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
@@ -1852,6 +1945,7 @@
             a.click();
             document.body.removeChild(a);
             setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('Збірку збережено у файл.');
         }
 
         function importSiteConfigJson(e) {
@@ -1861,27 +1955,29 @@
             reader.onload = async ev => {
                 try {
                     const data = JSON.parse(String(ev.target.result || '{}'));
-                    if (typeof data.heroPhotoUrl === 'string' && data.heroPhotoUrl) {
-                        heroPhotoUrl = data.heroPhotoUrl;
-                    }
+                    if (typeof data.heroPhotoUrl === 'string' && sanitizeMediaUrl(data.heroPhotoUrl)) heroPhotoUrl = data.heroPhotoUrl;
                     if (Array.isArray(data.carouselItems) && data.carouselItems.length) {
-                        carouselItems = data.carouselItems;
+                        carouselItems = data.carouselItems.slice(0, 100).filter(x => x && ['image', 'video', 'reel'].includes(x.kind)).map((x, i) => ({
+                            id: cfgStr(x.id, 60) || ('imp-sl-' + i), kind: x.kind, title: cfgStr(x.title, 160), desc: cfgStr(x.desc, 600), src: sanitizeMediaUrl(x.src)
+                        }));
                     }
                     if (Array.isArray(data.audioPlaylist) && data.audioPlaylist.length) {
-                        audioPlaylist = data.audioPlaylist;
+                        audioPlaylist = data.audioPlaylist.slice(0, 200).filter(Boolean).map((x, i) => ({
+                            id: cfgStr(x.id, 60) || ('imp-trk-' + i), title: cfgStr(x.title, 160) || 'Трек', src: sanitizeMediaUrl(x.src),
+                            synthPreset: x.synthPreset === 'ambient-violet' ? 'ambient-violet' : '', durationLabel: cfgStr(x.durationLabel, 40)
+                        }));
                     }
-                    if (Array.isArray(data.rePhotos)) {
-                        rePhotos = data.rePhotos;
-                    }
+                    if (Array.isArray(data.rePhotos)) rePhotos = data.rePhotos.map(sanitizeMediaUrl).filter(Boolean).slice(0, 40);
+                    if (data.reListing) applyReListing(data.reListing, true);
                     await saveEditorConfigToStorage();
                     renderHeroPhoto();
                     renderCarousel();
                     renderAudioPlaylist();
                     updatePlayerHeader();
                     renderReGallery();
-                    alert('Усю збірку (фото, відео Reels та аудіо) успішно відновлено!');
+                    showToast('Усю збірку (фото, відео Reels та аудіо) успішно відновлено!');
                 } catch (err) {
-                    alert('Помилка читання JSON-файлу.');
+                    showToast('Помилка читання JSON-файлу.');
                 }
             };
             reader.readAsText(file);
@@ -1894,39 +1990,856 @@
             carouselItems = JSON.parse(JSON.stringify(DEFAULT_CAROUSEL_ITEMS));
             audioPlaylist = JSON.parse(JSON.stringify(DEFAULT_AUDIO_PLAYLIST));
             rePhotos = [];
+            reListing = null;
+            reLandPrice = 100000;
+            rePlotM2 = 1000;
+            RE_SCENARIOS = buildScenarios(1000);
             currentSlideIdx = 0;
             currentTrackIndex = 0;
-            await saveStateToIdb({
-                heroPhotoUrl: heroPhotoUrl,
-                carouselItems: carouselItems,
-                audioPlaylist: audioPlaylist,
-                rePhotos: []
-            });
+            await saveStateToIdb(null);
+            await loadPublicConfig();
             renderHeroPhoto();
             renderCarousel();
             renderAudioPlaylist();
             updatePlayerHeader();
             renderReGallery();
+            selectReScenario(activeReScenario);
         }
 
-        const RE_LAND_PRICE = 100000;
-        const RE_SCENARIOS = {
-            townhouse: {
-                title: 'Таунхауси / котеджі під оренду (400 м²)',
-                desc: 'Орієнтовна забудова 400 м² (40% від площі ділянки 1 000 м²). Малоповерхова забудова для довгострокової оренди.',
-                area: 400, minArea: 240, maxArea: 560, rate: 8, occ: 92, costPerSqm: 650, opex: 0.10
-            },
-            apart: {
-                title: 'Апарт-комплекс / міні-готель (500 м²)',
-                desc: 'Орієнтовна забудова 500 м² (50% від площі ділянки 1 000 м²). Подобова та середньострокова оренда.',
-                area: 500, minArea: 300, maxArea: 700, rate: 13, occ: 70, costPerSqm: 720, opex: 0.28
-            },
-            office: {
-                title: 'Офіси та сервісні приміщення (250 м²)',
-                desc: 'Орієнтовна забудова 250 м² (25% від площі ділянки 1 000 м²). Комерційні блоки для локального бізнесу.',
-                area: 250, minArea: 150, maxArea: 350, rate: 9, occ: 88, costPerSqm: 600, opex: 0.12
+                // =====================================================================
+        // v2: i18n (UK/RU/EN), toast, PIN, public-config, publish, chat, import
+        // =====================================================================
+        const I18N = {"dict": {"ru": {"ЄВРОМЕГАС — Кастомні інтерактивні додатки, сайти, AI, право, бізнес та будівництво": "ЕВРОМЕГАС — Кастомные интерактивные приложения, сайты, AI, право, бизнес и строительство", "ЄВРОМЕГАС — кастомні інтерактивні додатки, сайти, AI Production, право, бізнес та будівництво.": "ЕВРОМЕГАС — кастомные интерактивные приложения, сайты, AI Production, право, бизнес и строительство.", "© 2026 ЄВРОМЕГАС — Кастомні інтерактивні додатки, сайти, AI, право, бізнес та будівництво": "© 2026 ЕВРОМЕГАС — Кастомные интерактивные приложения, сайты, AI, право, бизнес и строительство", "Кастомні додатки · Сайти · AI · Право · Будівництво": "Кастомные приложения · Сайты · AI · Право · Строительство", "Оформлення": "Оформление", "🏢 Об’єкт нерухомості": "🏢 Объект недвижимости", "Режим редактора": "Режим редактора", "Редактор активний": "Редактор активен", "Обговорити проєкт": "Обсудить проект", "Напрями та послуги": "Направления и услуги", "Інтерактивний модуль нерухомості": "Интерактивный модуль недвижимости", "Медіа та Reels (9:16)": "Медиа и Reels (9:16)", "Музичний плеєр": "Музыкальный плеер", "Замовити сайт / додаток": "Заказать сайт / приложение", "Колірна схема (9 палітр локально):": "Цветовая схема (9 палитр локально):", "Локальна примірка колірних рішень": "Локальная примерка цветовых решений", "Зміни кольорів застосовуються лише у вашому браузері на час перегляду й не змінюють вигляд сайту для інших користувачів.": "Изменения цветов применяются только в вашем браузере на время просмотра и не меняют вид сайта для других пользователей.", "Акцент:": "Акцент:", "Скинути до фірмової": "Сбросить до фирменной", "Готово": "Готово", "Режим редактора власника (активний)": "Режим редактора владельца (активен)", "Керування головним фото, каруселлю, музичним плеєром та конфігурацією": "Управление главным фото, каруселью, музыкальным плеером и конфигурацией", "⬇ Зберегти збірку з медіа (.json)": "⬇ Сохранить сборку с медиа (.json)", "⬆ Відновити збірку (.json)": "⬆ Восстановить сборку (.json)", "Скинути локальні правки": "Сбросить локальные правки", "Вийти з редактора ✕": "Выйти из редактора ✕", "Постійне сховище (IndexedDB) та перенесення в нові версії": "Постоянное хранилище (IndexedDB) и перенос в новые версии", "Усі додані фото, відео Reels та аудіо автоматично зберігаються у постійній базі браузера (": "Все добавленные фото, видео Reels и аудио автоматически сохраняются в постоянной базе браузера (", ") і не зникають під час оновлення сторінки. А щоб миттєво перенести весь набір у новий скачаний HTML-файл, натисніть": ") и не исчезают при обновлении страницы. А чтобы мгновенно перенести весь набор в новый скачанный HTML-файл, нажмите", "«Зберегти збірку з медіа (.json)»": "«Сохранить сборку с медиа (.json)»", "і відкрийте його через": "и откройте его через", "«Відновити збірку (.json)»": "«Восстановить сборку (.json)»", "Швидке додавання або заміна за HTTPS-посиланням": "Быстрое добавление или замена по HTTPS-ссылке", "Головна фотографія (перший екран)": "Главная фотография (первый экран)", "Зображення у карусель": "Изображение в карусель", "Відео (16:9) у карусель": "Видео (16:9) в карусель", "Вертикальний Reels (9:16)": "Вертикальный Reels (9:16)", "Музичний трек у плеєр": "Музыкальный трек в плеер", "Застосувати / Додати": "Применить / Добавить", "✨ Жива інтерактивна демоверсія студії «ЄВРОМЕГАС»": "✨ Живая интерактивная демоверсия студии «ЕВРОМЕГАС»", "Клікайте · Тестуйте 9 колірних схем · Відкривайте модулі": "Кликайте · Тестируйте 9 цветовых схем · Открывайте модули", "Розробка кастомних інтерактивних додатків та сайтів під ключ": "Разработка кастомных интерактивных приложений и сайтов под ключ", "Цей сайт працює як": "Этот сайт работает как", "живий демонстраційний стенд": "живой демонстрационный стенд", ": перемикайте 9 колірних схем у своєму браузері, гортайте змішану медіа-карусель, вмикайте фоновий музичний плеєр і тестуйте повноцінний інвестиційний додаток нерухомості з калькулятором окупності.": ": переключайте 9 цветовых схем в своём браузере, листайте смешанную медиа-карусель, включайте фоновый музыкальный плеер и тестируйте полноценное инвестиционное приложение недвижимости с калькулятором окупаемости.", "01 · Розробка": "01 · Разработка", "Сайти та кастомні додатки": "Сайты и кастомные приложения", "Інтерактивні платформи, калькулятори, каталоги та вебсервіси під ключ.": "Интерактивные платформы, калькуляторы, каталоги и веб-сервисы под ключ.", "AI-системи та автоматизація": "AI-системы и автоматизация", "ШІ-асистенти, генерація контенту, Telegram-боти та інтеграції з CRM.": "ИИ-ассистенты, генерация контента, Telegram-боты и интеграции с CRM.", "03 · Консалтинг": "03 · Консалтинг", "Право, бізнес і будівництво": "Право, бизнес и строительство", "Юридичний та ISO-супровід, аудит активів і фінансові моделі девелопменту.": "Юридическое и ISO-сопровождение, аудит активов и финансовые модели девелопмента.", "Перетягніть фото або оберіть файл": "Перетащите фото или выберите файл", "📷 Замінити": "📷 Заменить", "Скинути": "Сбросить", "🏢 Відкрити інтерактивний модуль нерухомості": "🏢 Открыть интерактивный модуль недвижимости", "Замовити розробку під ваш проєкт →": "Заказать разработку под ваш проект →", "Напрями роботи": "Направления работы", "Ключові напрями та галузеві рішення": "Ключевые направления и отраслевые решения", "Кожен напрям представлено окремим модулем: ви можете замовити розробку чи супровід у «ЄВРОМЕГАС» або протестувати готову логіку прямо тут.": "Каждое направление представлено отдельным модулем: вы можете заказать разработку или сопровождение в «ЕВРОМЕГАС» или протестировать готовую логику прямо здесь.", "Стандарти управління: ISO 9001 · 14001 · 27001 · 37001 · 42001 · 45001": "Стандарты управления: ISO 9001 · 14001 · 27001 · 37001 · 42001 · 45001", "КВЕД 62.02 · Пріоритет №1": "КВЭД 62.02 · Приоритет №1", "Розробка кастомних додатків та сайтів": "Разработка кастомных приложений и сайтов", "Інтерактивні вебплатформи, вітрини, калькулятори та кабінети": "Интерактивные веб-платформы, витрины, калькуляторы и кабинеты", "Прикладні скрипти, Telegram-боти та інтеграція з CRM / API": "Прикладные скрипты, Telegram-боты и интеграция с CRM / API", "Повний цикл: від проєктування архітектури до запуску": "Полный цикл: от проектирования архитектуры до запуска", "Дивитись живий модуль →": "Смотреть живой модуль →", "Замовити": "Заказать", "AI Production · Автоматизація": "AI Production · Автоматизация", "Інтелектуальні системи та AI-асистенти": "Интеллектуальные системы и AI-ассистенты", "ШІ-консультанти на сайті та в месенджерах 24/7": "ИИ-консультанты на сайте и в мессенджерах 24/7", "Генерація візуального та текстового контенту під бренд": "Генерация визуального и текстового контента под бренд", "Автоматична кваліфікація лідів та аналітика діалогів": "Автоматическая квалификация лидов и аналитика диалогов", "Приклади AI-візуалу →": "Примеры AI-визуала →", "Право · ISO · Будівництво": "Право · ISO · Строительство", "Комплексний бізнес- і юридичний супровід": "Комплексное бизнес- и юридическое сопровождение", "Юридичний аудит активів, земельних ділянок та договорів": "Юридический аудит активов, земельных участков и договоров", "Впровадження стандартів менеджменту ISO та документообіг": "Внедрение стандартов менеджмента ISO и документооборот", "Девелопмент, фінансове моделювання та будівництво": "Девелопмент, финансовое моделирование и строительство", "Розрахунок девелопменту →": "Расчёт девелопмента →", "Фоновий музичний плеєр · Старт 15%": "Фоновый музыкальный плеер · Старт 15%", "Атмосферний фоновий трек (демо-синтезатор 15%)": "Атмосферный фоновый трек (демо-синтезатор 15%)", "🔊 Атмосферний фоновий трек (демо-синтезатор 15%)": "🔊 Атмосферный фоновый трек (демо-синтезатор 15%)", "Стартова гучність встановлена на 15% — ви можете плавно збільшити звук, перемотати або перемкнути трек.": "Стартовая громкость установлена на 15% — вы можете плавно увеличить звук, перемотать или переключить трек.", "▶ Слухати": "▶ Слушать", "⏸ Пауза": "⏸ Пауза", "Повтор треку": "Повтор трека", "Гучність:": "Громкость:", "Обрати аудіофайли": "Выбрать аудиофайлы", "Потік / Без обмежень": "Поток / Без ограничений", "Портфоліо · Зображення, відео та Reels (9:16)": "Портфолио · Изображения, видео и Reels (9:16)", "Інтерактивна медіа-карусель": "Интерактивная медиа-карусель", "Підтримує фото, широкоформатні ролики та вертикальні Reels 9:16 без обрізання важливих деталей.": "Поддерживает фото, широкоформатные ролики и вертикальные Reels 9:16 без обрезки важных деталей.", "← Назад": "← Назад", "Далі →": "Далее →", "🖼️ Перетягніть сюди зображення (JPG/PNG/WebP) або відео / Reels (MP4/WebM)": "🖼️ Перетащите сюда изображения (JPG/PNG/WebP) или видео / Reels (MP4/WebM)", "Усі додані фото й відео Reels автоматично зберігаються у постійному сховищі браузера (IndexedDB) і не зникають при оновленні сторінки. Змінюйте порядок слайдів перетягуванням плашок мишкою.": "Все добавленные фото и видео Reels автоматически сохраняются в постоянном хранилище браузера (IndexedDB) и не исчезают при обновлении страницы. Меняйте порядок слайдов перетаскиванием плашек мышью.", "Завантажити фото або відео": "Загрузить фото или видео", "Формат Reels 9:16": "Формат Reels 9:16", "AI-Reels презентація (вертикальний формат 9:16)": "AI-Reels презентация (вертикальный формат 9:16)", "Адаптивний вертикальний контейнер для відеооглядів та динамічних роликів.": "Адаптивный вертикальный контейнер для видеообзоров и динамичных роликов.", "Фото": "Фото", "Інтерактивна вітрина та архітектура рішень «ЄВРОМЕГАС»": "Интерактивная витрина и архитектура решений «ЕВРОМЕГАС»", "Кастомні інтерфейси, фінансові моделі та візуальні модулі під бренд замовника.": "Кастомные интерфейсы, финансовые модели и визуальные модули под бренд заказчика.", "Відео": "Видео", "Демонстрація цифрових систем та AI-автоматизації": "Демонстрация цифровых систем и AI-автоматизации", "Підтримка відеороликів MP4/WebM та зображень високої роздільної здатності.": "Поддержка видеороликов MP4/WebM и изображений высокого разрешения.", "Живий кастомний додаток · BRAND Real Estate Engine": "Живое кастомное приложение · BRAND Real Estate Engine", "Інтерактивна картка та калькулятор активів нерухомості": "Интерактивная карточка и калькулятор активов недвижимости", "Натисніть «Розгорнути», щоб відкрити детальну картку активу, перемикати шари плану, тестувати 3 сценарії девелопменту та рахувати CAPEX, чистий дохід (NOI), строк окупності й ROI.": "Нажмите «Развернуть», чтобы открыть подробную карточку актива, переключать слои плана, тестировать 3 сценария девелопмента и считать CAPEX, чистый доход (NOI), срок окупаемости и ROI.", "Розгорнути ▾": "Развернуть ▾", "Згорнути ▴": "Свернуть ▴", "⤢ На весь екран": "⤢ На весь экран", "✕ Вийти з повного екрана": "✕ Выйти из полного экрана", "▶ Відеоогляд AI-Reels (15 сек)": "▶ Видеообзор AI-Reels (15 сек)", "EXCLUSIVE · Інвестиційна земельна ділянка": "EXCLUSIVE · Инвестиционный земельный участок", "Фасадний інвестиційний актив під девелопмент": "Фасадный инвестиционный актив под девелопмент", "(Південний напрямок, зручний під’їзд)": "(Южное направление, удобный подъезд)", "Прямий продаж без комісії": "Прямая продажа без комиссии", "Площа ділянки": "Площадь участка", "Ціна за сотку": "Цена за сотку", "Призначення": "Назначение", "Житлова / комерційна": "Жилая / коммерческая", "цільове призначення": "целевое назначение", "Локація": "Локация", "Передмістя / траса": "Пригород / трасса", "асфальтований заїзд": "асфальтированный въезд", "Інженерія": "Инженерия", "Світло · Газ · Вода": "Свет · Газ · Вода", "підведення поруч": "подведение рядом", "Документи": "Документы", "Приватна власність": "Частная собственность", "кадастр за запитом": "кадастр по запросу", "Потенціал": "Потенциал", "Аерофото / Галерея": "Аэрофото / Галерея", "3D-план забудови": "3D-план застройки", "Пул / Межі": "Пул / Границы", "+ Додати фото об’єкта": "+ Добавить фото объекта", "МАГІСТРАЛЬ / ПІД’ЇЗД": "МАГИСТРАЛЬ / ПОДЪЕЗД", "ОПЦІЯ РОЗШИРЕННЯ": "ОПЦИЯ РАСШИРЕНИЯ", "Інвестиційна ділянка": "Инвестиционный участок", "КОРПУС А": "КОРПУС А", "КОРПУС Б": "КОРПУС Б", "КОМЕРЦІЙНО-ЖИТЛОВИЙ БЛОК": "КОММЕРЧЕСКО-ЖИЛОЙ БЛОК", "Інвестиційна модель: 3 сценарії реалізації": "Инвестиционная модель: 3 сценария реализации", "Оберіть сценарій і рухайте повзунки для розрахунку": "Выберите сценарий и двигайте ползунки для расчёта", "Сценарій 1 · Житловий формат": "Сценарий 1 · Жилой формат", "Таунхауси / котеджі": "Таунхаусы / коттеджи", "Малоповерхова забудова для довгострокової оренди.": "Малоэтажная застройка для долгосрочной аренды.", "Сценарій 2 · Апарт-формат": "Сценарий 2 · Апарт-формат", "Апарт-комплекс": "Апарт-комплекс", "Подобова та середньострокова оренда з вищою ставкою.": "Посуточная и среднесрочная аренда с более высокой ставкой.", "Подобова та середньострокова оренда.": "Посуточная и среднесрочная аренда.", "Сценарій 3 · Бізнес-формат": "Сценарий 3 · Бизнес-формат", "Офіси та сервіс": "Офисы и сервис", "Комерційні блоки для локального сервісу й офісів.": "Коммерческие блоки для локального сервиса и офисов.", "Комерційні блоки для локального бізнесу.": "Коммерческие блоки для локального бизнеса.", "Таунхауси / котеджі під оренду": "Таунхаусы / коттеджи под аренду", "Апарт-комплекс / міні-готель": "Апарт-комплекс / мини-отель", "Офіси та сервісні приміщення": "Офисы и сервисные помещения", "Площа забудови (м²)": "Площадь застройки (м²)", "Орендна ставка ($ / м² на міс.)": "Арендная ставка ($ / м² в мес.)", "Заповнюваність об’єкта (%)": "Заполняемость объекта (%)", "Загальний бюджет (CAPEX)": "Общий бюджет (CAPEX)", "Чистий дохід на рік (NOI)": "Чистый доход в год (NOI)", "Термін окупності": "Срок окупаемости", "З моменту запуску оренди": "С момента запуска аренды", "Річна дохідність (ROI)": "Годовая доходность (ROI)", "У валюті (USD) без кредиту": "В валюте (USD) без кредита", "Безпечна відправка заявки": "Безопасная отправка заявки", "Замовити розробку сайту, додатку або AI-рішення": "Заказать разработку сайта, приложения или AI-решения", "Опишіть вашу задачу — ми підготуємо архітектуру, прототип і кошторис. Заявка безпечно передається через серверну функцію": "Опишите вашу задачу — мы подготовим архитектуру, прототип и смету. Заявка безопасно передаётся через серверную функцию", "у Telegram та на пошту студії без розкриття ключів у браузері.": "в Telegram и на почту студии без раскрытия ключей в браузере.", "Ваше ім’я *": "Ваше имя *", "Телефон або @Telegram *": "Телефон или @Telegram *", "Напрям проєкту": "Направление проекта", "Розробка кастомного інтерактивного додатку або сайту": "Разработка кастомного интерактивного приложения или сайта", "Інтерактивний модуль нерухомості / інвестиційний каталог": "Интерактивный модуль недвижимости / инвестиционный каталог", "AI-асистент, автоматизація та візуальний продакшн": "AI-ассистент, автоматизация и визуальный продакшн", "Правовий, ISO або будівельно-інвестиційний супровід": "Правовое, ISO или строительно-инвестиционное сопровождение", "Коротко про задачу": "Коротко о задаче", "Погоджуюсь на обробку персональних даних для зв’язку щодо мого звернення.": "Согласен на обработку персональных данных для связи по моему обращению.", "Надіслати заявку": "Отправить заявку", "Надсилаємо заявку...": "Отправляем заявку...", "✅ Заявку прийнято! Ми зв’яжемося з вами найближчим часом.": "✅ Заявка принята! Мы свяжемся с вами в ближайшее время.", "⚠️ Не вдалося надіслати автоматично. Напишіть напряму в Telegram: @pravnichadiya або на euromegastaff@gmail.com": "⚠️ Не удалось отправить автоматически. Напишите напрямую в Telegram: @pravnichadiya или на euromegastaff@gmail.com", "Асистент підтримки ЄВРОМЕГАС": "Ассистент поддержки ЕВРОМЕГАС", "Онлайн-консультація · Відповідь миттєво": "Онлайн-консультация · Ответ мгновенно", "Вітаю! Я асистент студії": "Приветствую! Я ассистент студии", "ЄВРОМЕГАС": "ЕВРОМЕГАС", ". Підкажу щодо розробки кастомних додатків і сайтів, AI-систем, ISO/права або інвестиційного модуля нерухомості. Оберіть тему або напишіть питання:": ". Подскажу по разработке кастомных приложений и сайтов, AI-систем, ISO/права или инвестиционного модуля недвижимости. Выберите тему или напишите вопрос:", "💻 Сайт / додаток": "💻 Сайт / приложение", "🤖 AI-системи": "🤖 AI-системы", "⚖️ Право / ISO": "⚖️ Право / ISO", "✈️ Telegram": "✈️ Telegram", "Асистент підтримки": "Ассистент поддержки", "Розробка сайту чи додатку": "Разработка сайта или приложения", "AI-рішення та боти": "AI-решения и боты", "Право, ISO та будівництво": "Право, ISO и строительство", "Зв’язок у Telegram": "Связь в Telegram", "Вхід у режим редактора": "Вход в режим редактора", "Скасувати": "Отмена", "Увійти": "Войти", "00:00 – 00:15 · AI-Reels презентація активу": "00:00 – 00:15 · AI-Reels презентация актива", "Закрити ✕": "Закрыть ✕", "Інвестиційний огляд «ЄВРОМЕГАС»": "Инвестиционный обзор «ЕВРОМЕГАС»", "Вибір колірної схеми": "Выбор цветовой схемы", "Фіолетова студія (фірмова)": "Фиолетовая студия (фирменная)", "Смарагдовий архітектор": "Изумрудный архитектор", "Кобальтовий технологічний": "Кобальтовый технологичный", "Тепле ательє": "Тёплое ателье", "Графітовий преміум": "Графитовый премиум", "Бордово-рубіновий статус": "Бордово-рубиновый статус", "Бірюзовий океан": "Бирюзовый океан", "Оливковий девелопмент": "Оливковый девелопмент", "Королівський індиго": "Королевский индиго", "Назва (для головного фото необов’язково)": "Название (для главного фото необязательно)", "URL (https://...) або /assets/photo.jpg": "URL (https://...) или /assets/photo.jpg", "Попередній трек": "Предыдущий трек", "Наступний трек": "Следующий трек", "Фото об’єкта нерухомості": "Фото объекта недвижимости", "+380... або @username": "+380... или @username", "Який сайт, калькулятор чи систему ви хочете створити?": "Какой сайт, калькулятор или систему вы хотите создать?", "Напишіть ваше питання...": "Напишите ваш вопрос...", "⠿ Перетягнути": "⠿ Перетащить", "Видалити": "Удалить", "Перетягніть картку мишкою, щоб змінити порядок": "Перетащите карточку мышью, чтобы изменить порядок", "Завантажено у вітрину портфоліо": "Загружено в витрину портфолио", "Вертикальний відеоогляд Reels (9:16)": "Вертикальный видеообзор Reels (9:16)", "Відеопрезентація проєкту": "Видеопрезентация проекта", "Додано за посиланням": "Добавлено по ссылке", "Вкажіть коректне посилання (https://... або /assets/...).": "Укажите корректную ссылку (https://... или /assets/...).", "Вкажіть назву для слайду або треку.": "Укажите название для слайда или трека.", "Помилка читання JSON-файлу.": "Ошибка чтения JSON-файла.", "Усю збірку (фото, відео Reels та аудіо) успішно відновлено!": "Вся сборка (фото, видео Reels и аудио) успешно восстановлена!", "🌐 Опублікувати поточну збірку для всіх відвідувачів": "🌐 Опубликовать текущую сборку для всех посетителей", "Публікація для всіх відвідувачів": "Публикация для всех посетителей", "Натисніть один раз після того, як додали потрібні фото, відео, музику та фото об’єкта. Сайт для всіх оновиться приблизно за 1–2 хвилини.": "Нажмите один раз после того, как добавили нужные фото, видео, музыку и фото объекта. Сайт у всех обновится примерно через 1–2 минуты.", "Введіть ключ власника.": "Введите ключ владельца.", "Публікація… підготовка файлів": "Публикация… подготовка файлов", "Публікація… завантаження файлів": "Публикация… загрузка файлов", "Публікація… фіксація збірки": "Публикация… фиксация сборки", "✅ Опубліковано. Усі відвідувачі побачать нову збірку приблизно за 1–2 хвилини.": "✅ Опубликовано. Все посетители увидят новую сборку примерно через 1–2 минуты.", "⚠️ Не вдалося опублікувати:": "⚠️ Не удалось опубликовать:", "📥 Завантажити об’єкт (OLX / DOM.RIA)": "📥 Загрузить объект (OLX / DOM.RIA)", "Імпорт об’єкта нерухомості": "Импорт объекта недвижимости", "Спосіб 1 · Посилання на оголошення": "Способ 1 · Ссылка на объявление", "Отримати дані": "Получить данные", "Спосіб 2 · Вставте скопійований текст оголошення": "Способ 2 · Вставьте скопированный текст объявления", "Розпізнати текст": "Распознать текст", "Спосіб 3 · Закладка-букмарклет": "Способ 3 · Закладка-букмарклет", "Перетягніть цю кнопку на панель закладок браузера. Потім відкрийте оголошення на OLX або DOM.RIA і натисніть закладку — сайт відкриється із заповненою карткою.": "Перетащите эту кнопку на панель закладок браузера. Затем откройте объявление на OLX или DOM.RIA и нажмите закладку — сайт откроется с заполненной карточкой.", "📌 Імпорт в ЄВРОМЕГАС": "📌 Импорт в ЕВРОМЕГАС", "Перетягніть кнопку на панель закладок — натискати її тут не потрібно.": "Перетащите кнопку на панель закладок — нажимать её здесь не нужно.", "Перевірте та за потреби виправте дані": "Проверьте и при необходимости исправьте данные", "Назва": "Название", "Ціна": "Цена", "Валюта": "Валюта", "Курс до USD (скільки одиниць валюти за 1 $)": "Курс к USD (сколько единиц валюты за 1 $)", "Площа, соток": "Площадь, соток", "Призначення / тип": "Назначение / тип", "Опис": "Описание", "Фото (посилання, по одному в рядку)": "Фото (ссылки, по одной в строке)", "Застосувати до картки": "Применить к карточке", "Закрити": "Закрыть", "Фото в оголошеннях належать їхнім авторам. Використовуйте лише власні оголошення або матеріали, на які маєте дозвіл.": "Фото в объявлениях принадлежат их авторам. Используйте только собственные объявления или материалы, на которые у вас есть разрешение.", "Дані підставлено у форму імпорту. Перевірте їх і натисніть «Застосувати до картки».": "Данные подставлены в форму импорта. Проверьте их и нажмите «Применить к карточке».", "Картку нерухомості оновлено. Не забудьте опублікувати збірку для всіх.": "Карточка недвижимости обновлена. Не забудьте опубликовать сборку для всех.", "Імпорт отримано. Увійдіть у режим редактора, щоб застосувати його.": "Импорт получен. Войдите в режим редактора, чтобы применить его.", "Сайт не зміг прочитати оголошення автоматично (маркетплейс може блокувати запити). Скористайтеся способом 2 або закладкою.": "Сайт не смог прочитать объявление автоматически (маркетплейс может блокировать запросы). Воспользуйтесь способом 2 или закладкой.", "Дозволені лише посилання olx.ua та dom.ria.com.": "Разрешены только ссылки olx.ua и dom.ria.com.", "Нічого не розпізнано. Перевірте текст або заповніть поля вручну.": "Ничего не распознано. Проверьте текст или заполните поля вручную.", "Вкажіть курс валюти до USD.": "Укажите курс валюты к USD.", "Політика конфіденційності": "Политика конфиденциальности", "Режим власника": "Режим владельца", "Які дані ми збираємо.": "Какие данные мы собираем.", "Лише те, що ви вказуєте у формі заявки та в чаті: ім’я, контакт (телефон, Telegram чи email), опис задачі та текст ваших повідомлень асистенту.": "Только то, что вы указываете в форме заявки и в чате: имя, контакт (телефон, Telegram или email), описание задачи и текст ваших сообщений ассистенту.", "Навіщо.": "Зачем.", "Щоб відповісти вам і підготувати пропозицію. Дані не продаються третім особам і не використовуються для розсилок.": "Чтобы ответить вам и подготовить предложение. Данные не продаются третьим лицам и не используются для рассылок.", "ШІ-асистент і Telegram.": "ИИ-ассистент и Telegram.", "Повідомлення в чаті обробляє ШІ-сервіс (Google Gemini або Cloudflare Workers AI) і копіюються власнику сайту в Telegram. Не вказуйте в чаті чутливі дані — для зв’язку використовуйте форму заявки.": "Сообщения в чате обрабатывает ИИ-сервис (Google Gemini или Cloudflare Workers AI) и копируются владельцу сайта в Telegram. Не указывайте в чате чувствительные данные — для связи используйте форму заявки.", "Куди передаються заявки.": "Куда передаются заявки.", "У Telegram та на пошту euromegastaff@gmail.com власника сайту.": "В Telegram и на почту euromegastaff@gmail.com владельца сайта.", "Скільки зберігаємо.": "Сколько храним.", "Стільки, скільки потрібно для опрацювання звернення. Видалення — за запитом на euromegastaff@gmail.com або в Telegram @pravnichadiya.": "Столько, сколько нужно для обработки обращения. Удаление — по запросу на euromegastaff@gmail.com или в Telegram @pravnichadiya.", "Пам’ять браузера.": "Память браузера.", "Сайт зберігає у вашому браузері лише вибір мови та колірної схеми. Рекламної аналітики немає.": "Сайт сохраняет в вашем браузере только выбор языка и цветовой схемы. Рекламной аналитики нет.", "Діалог з асистентом копіюється власнику сайту в Telegram.": "Диалог с ассистентом копируется владельцу сайта в Telegram.", "Асистент думає…": "Ассистент думает…", "Це зручний замок інтерфейсу, а не серверний захист: усе, що ви змінюєте, діє лише у вашому браузері, доки ви не опублікуєте збірку (для цього потрібен секретний ключ власника).": "Это удобный замок интерфейса, а не серверная защита: всё, что вы меняете, действует только в вашем браузере, пока вы не опубликуете сборку (для этого нужен секретный ключ владельца).", "Забагато спроб. Зачекайте 30 секунд.": "Слишком много попыток. Подождите 30 секунд.", "Збірку збережено у файл.": "Сборка сохранена в файл.", "Колірна схема": "Цветовая схема", "Мова": "Язык", "Введіть мастер-пароль власника для доступу до керування контентом.": "Введите мастер-пароль владельца для доступа к управлению контентом.", "Невірний пароль. Доступ заборонено.": "Неверный пароль. Доступ запрещён.", "Введіть мастер-пароль": "Введите мастер-пароль", "Ваш мастер-пароль:": "Ваш мастер-пароль:", "Змінити пароль": "Изменить пароль", "Створіть мастер-пароль власника (12–32 символи: літери, цифри та спецсимволи). Він зберігається лише в цьому браузері.": "Создайте мастер-пароль владельца (12–32 символа: буквы, цифры и спецсимволы). Он хранится только в этом браузере.", "Створити пароль і увійти": "Создать пароль и войти", "Пароль має містити 12–32 символи: літери, цифри та спецсимволи.": "Пароль должен содержать 12–32 символа: буквы, цифры и спецсимволы.", "Пароль змінено.": "Пароль изменён.", "Секретний ключ власника (OWNER_SECRET_KEY із Cloudflare)": "Секретный ключ владельца (OWNER_SECRET_KEY из Cloudflare)", "Введіть ваше ім’я": "Введите ваше имя", "🎵 Перетягніть сюди аудіофайли (MP3, WAV, OGG, M4A) або відеокліпи (MP4 / WebM / MOV), чи оберіть з комп’ютера": "🎵 Перетащите сюда аудиофайлы (MP3, WAV, OGG, M4A) или видеоклипы (MP4 / WebM / MOV) либо выберите с компьютера", "Підтримуються повноцінні композиції та пісні будь-якої тривалості. Для відеокліпів у плеєрі відтворюється лише звукова доріжка. Усі завантажені треки автоматично зберігаються у постійному сховищі браузера (IndexedDB).": "Поддерживаются полноценные композиции и песни любой длительности. Для видеоклипов в плеере воспроизводится только звуковая дорожка. Все загруженные треки автоматически сохраняются в постоянном хранилище браузера (IndexedDB).", "Щоб розпочати діалог з AI-асистентом ЄВРОМЕГАС, вкажіть ваше ім’я та номер телефону": "Чтобы начать диалог с AI-ассистентом ЕВРОМЕГАС, укажите ваше имя и номер телефона", "Ваше ім’я": "Ваше имя", "Номер телефону": "Номер телефона", "Розпочати чат": "Начать чат", "Вкажіть ім’я (мінімум 2 символи).": "Укажите имя (минимум 2 символа).", "Вкажіть коректний номер телефону (мінімум 9 цифр).": "Укажите корректный номер телефона (минимум 9 цифр).", "Меню": "Меню", "Слайд": "Слайд", "Пудрова лаванда · шавлія · гірчиця": "Пудровая лаванда · шалфей · горчица", "Теплий сірий · гірчиця · денім": "Тёплый серый · горчица · деним", "М’яка шавлія · пісок · теракота": "Мягкий шалфей · песок · терракота", "Бліда гірчиця · таупе · фісташка": "Бледная горчица · таупе · фисташка", "Туманний денім · грейдж · охра": "Туманный деним · грейдж · охра", "Пильна троянда · сірий · фісташка": "Пыльная роза · серый · фисташка", "Світлий петрол · беж · корал": "Светлый петрол · беж · коралл", "Бліда олива · кашемір · слива": "Бледная олива · кашемир · слива", "Перлинно-сірий · гірчиця · індиго": "Жемчужно-серый · горчица · индиго", "Вкажіть PIN довжиною від 6 символів.": "Пароль должен содержать 12–32 символа: буквы, цифры и спецсимволы.", "Введіть ключ власника у блоці «Публікація для всіх відвідувачів», потім повторіть.": "Введите ключ владельца в блоке «Публикация для всех посетителей», затем повторите.", "Прямий контакт керівника проєктів у Telegram: @pravnichadiya або пошта euromegastaff@gmail.com. Також ви можете залишити заявку у формі нижче.": "Прямой контакт руководителя проектов в Telegram: @pravnichadiya или почта euromegastaff@gmail.com. Также вы можете оставить заявку в форме ниже.", "Інтерактивний модуль нерухомості розташований у розділі «Інтерактивна картка та калькулятор активів». Ви можете обрати один із 3 сценаріїв і рухати повзунки CAPEX / NOI / ROI.": "Интерактивный модуль недвижимости находится в разделе «Интерактивная карточка и калькулятор активов». Вы можете выбрать один из 3 сценариев и двигать ползунки CAPEX / NOI / ROI.", "Розробляємо ШІ-асистентів для сайтів і Telegram, автоматизацію воронок та AI-візуал під ключ. Натисніть «Обговорити проєкт», щоб отримати кошторис.": "Разрабатываем ИИ-ассистентов для сайтов и Telegram, автоматизацию воронок и AI-визуал под ключ. Нажмите «Обсудить проект», чтобы получить смету.", "Супроводжуємо проєкти за стандартами ISO 9001, 14001, 27001, 37001, 42001, 45001, проводимо аудит активів та фінансове моделювання будівництва.": "Сопровождаем проекты по стандартам ISO 9001, 14001, 27001, 37001, 42001, 45001, проводим аудит активов и финансовое моделирование строительства.", "Ми створюємо кастомні інтерактивні додатки, сайти, калькулятори, AI-системи та забезпечуємо правовий і будівельний супровід. Опишіть задачу у формі заявки або напишіть у Telegram @pravnichadiya.": "Мы создаём кастомные интерактивные приложения, сайты, калькуляторы, AI-системы и обеспечиваем правовое и строительное сопровождение. Опишите задачу в форме заявки или напишите в Telegram @pravnichadiya."}, "en": {"ЄВРОМЕГАС — Кастомні інтерактивні додатки, сайти, AI, право, бізнес та будівництво": "EUROMEGAS — Custom interactive apps, websites, AI, law, business and construction", "ЄВРОМЕГАС — кастомні інтерактивні додатки, сайти, AI Production, право, бізнес та будівництво.": "EUROMEGAS — custom interactive apps, websites, AI Production, law, business and construction.", "© 2026 ЄВРОМЕГАС — Кастомні інтерактивні додатки, сайти, AI, право, бізнес та будівництво": "© 2026 EUROMEGAS — Custom interactive apps, websites, AI, law, business and construction", "Кастомні додатки · Сайти · AI · Право · Будівництво": "Custom apps · Websites · AI · Law · Construction", "Оформлення": "Appearance", "🏢 Об’єкт нерухомості": "🏢 Real estate property", "Режим редактора": "Editor mode", "Редактор активний": "Editor active", "Обговорити проєкт": "Discuss a project", "Напрями та послуги": "Services", "Інтерактивний модуль нерухомості": "Interactive real estate module", "Медіа та Reels (9:16)": "Media & Reels (9:16)", "Музичний плеєр": "Music player", "Замовити сайт / додаток": "Order a website / app", "Колірна схема (9 палітр локально):": "Colour scheme (9 palettes, local):", "Локальна примірка колірних рішень": "Local colour try-on", "Зміни кольорів застосовуються лише у вашому браузері на час перегляду й не змінюють вигляд сайту для інших користувачів.": "Colour changes apply only in your browser while you browse and do not change the site for other users.", "Акцент:": "Accent:", "Скинути до фірмової": "Reset to brand", "Готово": "Done", "Режим редактора власника (активний)": "Owner editor mode (active)", "Керування головним фото, каруселлю, музичним плеєром та конфігурацією": "Manage the main photo, carousel, music player and configuration", "⬇ Зберегти збірку з медіа (.json)": "⬇ Save build with media (.json)", "⬆ Відновити збірку (.json)": "⬆ Restore build (.json)", "Скинути локальні правки": "Reset local edits", "Вийти з редактора ✕": "Exit editor ✕", "Постійне сховище (IndexedDB) та перенесення в нові версії": "Persistent storage (IndexedDB) and moving to new versions", "Усі додані фото, відео Reels та аудіо автоматично зберігаються у постійній базі браузера (": "All added photos, Reels videos and audio are automatically saved in the browser's persistent database (", ") і не зникають під час оновлення сторінки. А щоб миттєво перенести весь набір у новий скачаний HTML-файл, натисніть": ") and do not disappear when the page is refreshed. To move the whole set into a newly downloaded HTML file, click", "«Зберегти збірку з медіа (.json)»": "“Save build with media (.json)”", "і відкрийте його через": "and open it with", "«Відновити збірку (.json)»": "“Restore build (.json)”", "Швидке додавання або заміна за HTTPS-посиланням": "Quick add or replace via HTTPS link", "Головна фотографія (перший екран)": "Main photo (first screen)", "Зображення у карусель": "Image for carousel", "Відео (16:9) у карусель": "Video (16:9) for carousel", "Вертикальний Reels (9:16)": "Vertical Reels (9:16)", "Музичний трек у плеєр": "Music track for the player", "Застосувати / Додати": "Apply / Add", "✨ Жива інтерактивна демоверсія студії «ЄВРОМЕГАС»": "✨ Live interactive demo of the EUROMEGAS studio", "Клікайте · Тестуйте 9 колірних схем · Відкривайте модулі": "Click · Try 9 colour schemes · Open the modules", "Розробка кастомних інтерактивних додатків та сайтів під ключ": "Custom interactive apps and websites, turnkey", "Цей сайт працює як": "This site works as a", "живий демонстраційний стенд": "live demo stand", ": перемикайте 9 колірних схем у своєму браузері, гортайте змішану медіа-карусель, вмикайте фоновий музичний плеєр і тестуйте повноцінний інвестиційний додаток нерухомості з калькулятором окупності.": ": switch between 9 colour schemes in your browser, browse the mixed media carousel, turn on the background music player and test a full real estate investment app with a payback calculator.", "01 · Розробка": "01 · Development", "Сайти та кастомні додатки": "Websites and custom apps", "Інтерактивні платформи, калькулятори, каталоги та вебсервіси під ключ.": "Interactive platforms, calculators, catalogues and web services, turnkey.", "AI-системи та автоматизація": "AI systems and automation", "ШІ-асистенти, генерація контенту, Telegram-боти та інтеграції з CRM.": "AI assistants, content generation, Telegram bots and CRM integrations.", "03 · Консалтинг": "03 · Consulting", "Право, бізнес і будівництво": "Law, business and construction", "Юридичний та ISO-супровід, аудит активів і фінансові моделі девелопменту.": "Legal and ISO support, asset audit and development financial models.", "Перетягніть фото або оберіть файл": "Drag a photo or choose a file", "📷 Замінити": "📷 Replace", "Скинути": "Reset", "🏢 Відкрити інтерактивний модуль нерухомості": "🏢 Open the interactive real estate module", "Замовити розробку під ваш проєкт →": "Order development for your project →", "Напрями роботи": "Areas of work", "Ключові напрями та галузеві рішення": "Key areas and industry solutions", "Кожен напрям представлено окремим модулем: ви можете замовити розробку чи супровід у «ЄВРОМЕГАС» або протестувати готову логіку прямо тут.": "Each area is presented as a separate module: you can order development or support from EUROMEGAS or test the ready-made logic right here.", "Стандарти управління: ISO 9001 · 14001 · 27001 · 37001 · 42001 · 45001": "Management standards: ISO 9001 · 14001 · 27001 · 37001 · 42001 · 45001", "КВЕД 62.02 · Пріоритет №1": "KVED 62.02 · Priority #1", "Розробка кастомних додатків та сайтів": "Development of custom apps and websites", "Інтерактивні вебплатформи, вітрини, калькулятори та кабінети": "Interactive web platforms, showcases, calculators and dashboards", "Прикладні скрипти, Telegram-боти та інтеграція з CRM / API": "Applied scripts, Telegram bots and CRM / API integration", "Повний цикл: від проєктування архітектури до запуску": "Full cycle: from architecture design to launch", "Дивитись живий модуль →": "View the live module →", "Замовити": "Order", "AI Production · Автоматизація": "AI Production · Automation", "Інтелектуальні системи та AI-асистенти": "Intelligent systems and AI assistants", "ШІ-консультанти на сайті та в месенджерах 24/7": "AI consultants on the site and in messengers 24/7", "Генерація візуального та текстового контенту під бренд": "Visual and text content generation for your brand", "Автоматична кваліфікація лідів та аналітика діалогів": "Automatic lead qualification and dialogue analytics", "Приклади AI-візуалу →": "AI visual examples →", "Право · ISO · Будівництво": "Law · ISO · Construction", "Комплексний бізнес- і юридичний супровід": "Comprehensive business and legal support", "Юридичний аудит активів, земельних ділянок та договорів": "Legal audit of assets, land plots and contracts", "Впровадження стандартів менеджменту ISO та документообіг": "Implementation of ISO management standards and document flow", "Девелопмент, фінансове моделювання та будівництво": "Development, financial modelling and construction", "Розрахунок девелопменту →": "Development calculation →", "Фоновий музичний плеєр · Старт 15%": "Background music player · Start at 15%", "Атмосферний фоновий трек (демо-синтезатор 15%)": "Ambient background track (demo synth 15%)", "🔊 Атмосферний фоновий трек (демо-синтезатор 15%)": "🔊 Ambient background track (demo synth 15%)", "Стартова гучність встановлена на 15% — ви можете плавно збільшити звук, перемотати або перемкнути трек.": "The starting volume is set to 15% — you can smoothly raise the sound, seek, or switch the track.", "▶ Слухати": "▶ Listen", "⏸ Пауза": "⏸ Pause", "Повтор треку": "Repeat track", "Гучність:": "Volume:", "Обрати аудіофайли": "Choose audio files", "Потік / Без обмежень": "Stream / Unlimited", "Портфоліо · Зображення, відео та Reels (9:16)": "Portfolio · Images, videos and Reels (9:16)", "Інтерактивна медіа-карусель": "Interactive media carousel", "Підтримує фото, широкоформатні ролики та вертикальні Reels 9:16 без обрізання важливих деталей.": "Supports photos, widescreen clips and vertical 9:16 Reels without cropping important details.", "← Назад": "← Back", "Далі →": "Next →", "🖼️ Перетягніть сюди зображення (JPG/PNG/WebP) або відео / Reels (MP4/WebM)": "🖼️ Drag images (JPG/PNG/WebP) or video / Reels (MP4/WebM) here", "Усі додані фото й відео Reels автоматично зберігаються у постійному сховищі браузера (IndexedDB) і не зникають при оновленні сторінки. Змінюйте порядок слайдів перетягуванням плашок мишкою.": "All added photos and Reels videos are automatically saved in the browser's persistent storage (IndexedDB) and do not disappear when the page is refreshed. Change the slide order by dragging the tiles with your mouse.", "Завантажити фото або відео": "Upload a photo or video", "Формат Reels 9:16": "Reels format 9:16", "AI-Reels презентація (вертикальний формат 9:16)": "AI Reels presentation (vertical 9:16 format)", "Адаптивний вертикальний контейнер для відеооглядів та динамічних роликів.": "Adaptive vertical container for video reviews and dynamic clips.", "Фото": "Photo", "Інтерактивна вітрина та архітектура рішень «ЄВРОМЕГАС»": "EUROMEGAS interactive showcase and solution architecture", "Кастомні інтерфейси, фінансові моделі та візуальні модулі під бренд замовника.": "Custom interfaces, financial models and visual modules for the client's brand.", "Відео": "Video", "Демонстрація цифрових систем та AI-автоматизації": "Demonstration of digital systems and AI automation", "Підтримка відеороликів MP4/WebM та зображень високої роздільної здатності.": "Support for MP4/WebM videos and high-resolution images.", "Живий кастомний додаток · BRAND Real Estate Engine": "Live custom app · BRAND Real Estate Engine", "Інтерактивна картка та калькулятор активів нерухомості": "Interactive card and calculator for real estate assets", "Натисніть «Розгорнути», щоб відкрити детальну картку активу, перемикати шари плану, тестувати 3 сценарії девелопменту та рахувати CAPEX, чистий дохід (NOI), строк окупності й ROI.": "Click “Expand” to open the detailed asset card, switch plan layers, test 3 development scenarios and calculate CAPEX, net operating income (NOI), payback period and ROI.", "Розгорнути ▾": "Expand ▾", "Згорнути ▴": "Collapse ▴", "⤢ На весь екран": "⤢ Full screen", "✕ Вийти з повного екрана": "✕ Exit full screen", "▶ Відеоогляд AI-Reels (15 сек)": "▶ AI Reels video overview (15 sec)", "EXCLUSIVE · Інвестиційна земельна ділянка": "EXCLUSIVE · Investment land plot", "Фасадний інвестиційний актив під девелопмент": "Frontage investment asset for development", "(Південний напрямок, зручний під’їзд)": "(Southern direction, convenient access)", "Прямий продаж без комісії": "Direct sale, no commission", "Площа ділянки": "Plot area", "Ціна за сотку": "Price per sotka (100 m²)", "Призначення": "Purpose", "Житлова / комерційна": "Residential / commercial", "цільове призначення": "designated use", "Локація": "Location", "Передмістя / траса": "Suburb / highway", "асфальтований заїзд": "paved access", "Інженерія": "Utilities", "Світло · Газ · Вода": "Electricity · Gas · Water", "підведення поруч": "connections nearby", "Документи": "Documents", "Приватна власність": "Private ownership", "кадастр за запитом": "cadastral data on request", "Потенціал": "Potential", "Аерофото / Галерея": "Aerial photo / Gallery", "3D-план забудови": "3D development plan", "Пул / Межі": "Pool / Boundaries", "+ Додати фото об’єкта": "+ Add property photo", "МАГІСТРАЛЬ / ПІД’ЇЗД": "MAIN ROAD / ACCESS", "ОПЦІЯ РОЗШИРЕННЯ": "EXPANSION OPTION", "Інвестиційна ділянка": "Investment plot", "КОРПУС А": "BUILDING A", "КОРПУС Б": "BUILDING B", "КОМЕРЦІЙНО-ЖИТЛОВИЙ БЛОК": "COMMERCIAL-RESIDENTIAL BLOCK", "Інвестиційна модель: 3 сценарії реалізації": "Investment model: 3 implementation scenarios", "Оберіть сценарій і рухайте повзунки для розрахунку": "Choose a scenario and move the sliders to calculate", "Сценарій 1 · Житловий формат": "Scenario 1 · Residential format", "Таунхауси / котеджі": "Townhouses / cottages", "Малоповерхова забудова для довгострокової оренди.": "Low-rise development for long-term rental.", "Сценарій 2 · Апарт-формат": "Scenario 2 · Apart format", "Апарт-комплекс": "Apart complex", "Подобова та середньострокова оренда з вищою ставкою.": "Daily and mid-term rentals at a higher rate.", "Подобова та середньострокова оренда.": "Daily and mid-term rentals.", "Сценарій 3 · Бізнес-формат": "Scenario 3 · Business format", "Офіси та сервіс": "Offices and services", "Комерційні блоки для локального сервісу й офісів.": "Commercial blocks for local services and offices.", "Комерційні блоки для локального бізнесу.": "Commercial blocks for local business.", "Таунхауси / котеджі під оренду": "Townhouses / cottages for rent", "Апарт-комплекс / міні-готель": "Apart complex / mini-hotel", "Офіси та сервісні приміщення": "Offices and service premises", "Площа забудови (м²)": "Built-up area (m²)", "Орендна ставка ($ / м² на міс.)": "Rental rate ($ / m² per month)", "Заповнюваність об’єкта (%)": "Occupancy (%)", "Загальний бюджет (CAPEX)": "Total budget (CAPEX)", "Чистий дохід на рік (NOI)": "Net operating income per year (NOI)", "Термін окупності": "Payback period", "З моменту запуску оренди": "From the start of rental", "Річна дохідність (ROI)": "Annual return (ROI)", "У валюті (USD) без кредиту": "In currency (USD), no loan", "Безпечна відправка заявки": "Secure request submission", "Замовити розробку сайту, додатку або AI-рішення": "Order a website, app or AI solution", "Опишіть вашу задачу — ми підготуємо архітектуру, прототип і кошторис. Заявка безпечно передається через серверну функцію": "Describe your task — we will prepare the architecture, prototype and estimate. Your request is securely sent through the server function", "у Telegram та на пошту студії без розкриття ключів у браузері.": "to the studio's Telegram and email without exposing keys in the browser.", "Ваше ім’я *": "Your name *", "Телефон або @Telegram *": "Phone or @Telegram *", "Напрям проєкту": "Project type", "Розробка кастомного інтерактивного додатку або сайту": "Development of a custom interactive app or website", "Інтерактивний модуль нерухомості / інвестиційний каталог": "Interactive real estate module / investment catalogue", "AI-асистент, автоматизація та візуальний продакшн": "AI assistant, automation and visual production", "Правовий, ISO або будівельно-інвестиційний супровід": "Legal, ISO or construction-investment support", "Коротко про задачу": "Briefly about the task", "Погоджуюсь на обробку персональних даних для зв’язку щодо мого звернення.": "I agree to the processing of personal data to contact me about my request.", "Надіслати заявку": "Send request", "Надсилаємо заявку...": "Sending your request...", "✅ Заявку прийнято! Ми зв’яжемося з вами найближчим часом.": "✅ Request received! We will contact you shortly.", "⚠️ Не вдалося надіслати автоматично. Напишіть напряму в Telegram: @pravnichadiya або на euromegastaff@gmail.com": "⚠️ Could not send automatically. Write directly on Telegram: @pravnichadiya or to euromegastaff@gmail.com", "Асистент підтримки ЄВРОМЕГАС": "EUROMEGAS support assistant", "Онлайн-консультація · Відповідь миттєво": "Online consultation · Instant reply", "Вітаю! Я асистент студії": "Hello! I'm the assistant of the studio", "ЄВРОМЕГАС": "EUROMEGAS", ". Підкажу щодо розробки кастомних додатків і сайтів, AI-систем, ISO/права або інвестиційного модуля нерухомості. Оберіть тему або напишіть питання:": ". I can help with custom app and website development, AI systems, ISO/law, or the real estate investment module. Choose a topic or write your question:", "💻 Сайт / додаток": "💻 Website / app", "🤖 AI-системи": "🤖 AI systems", "⚖️ Право / ISO": "⚖️ Law / ISO", "✈️ Telegram": "✈️ Telegram", "Асистент підтримки": "Support assistant", "Розробка сайту чи додатку": "Website or app development", "AI-рішення та боти": "AI solutions and bots", "Право, ISO та будівництво": "Law, ISO and construction", "Зв’язок у Telegram": "Contact on Telegram", "Вхід у режим редактора": "Enter editor mode", "Скасувати": "Cancel", "Увійти": "Enter", "00:00 – 00:15 · AI-Reels презентація активу": "00:00 – 00:15 · AI Reels presentation of the asset", "Закрити ✕": "Close ✕", "Інвестиційний огляд «ЄВРОМЕГАС»": "EUROMEGAS investment overview", "Вибір колірної схеми": "Choose a colour scheme", "Фіолетова студія (фірмова)": "Violet studio (brand)", "Смарагдовий архітектор": "Emerald architect", "Кобальтовий технологічний": "Cobalt tech", "Тепле ательє": "Warm atelier", "Графітовий преміум": "Graphite premium", "Бордово-рубіновий статус": "Burgundy-ruby status", "Бірюзовий океан": "Turquoise ocean", "Оливковий девелопмент": "Olive development", "Королівський індиго": "Royal indigo", "Назва (для головного фото необов’язково)": "Title (optional for the main photo)", "URL (https://...) або /assets/photo.jpg": "URL (https://...) or /assets/photo.jpg", "Попередній трек": "Previous track", "Наступний трек": "Next track", "Фото об’єкта нерухомості": "Real estate property photo", "+380... або @username": "+380... or @username", "Який сайт, калькулятор чи систему ви хочете створити?": "What website, calculator or system do you want to build?", "Напишіть ваше питання...": "Write your question...", "⠿ Перетягнути": "⠿ Drag", "Видалити": "Delete", "Перетягніть картку мишкою, щоб змінити порядок": "Drag the card with your mouse to change the order", "Завантажено у вітрину портфоліо": "Uploaded to the portfolio showcase", "Вертикальний відеоогляд Reels (9:16)": "Vertical Reels video review (9:16)", "Відеопрезентація проєкту": "Project video presentation", "Додано за посиланням": "Added by link", "Вкажіть коректне посилання (https://... або /assets/...).": "Enter a valid link (https://... or /assets/...).", "Вкажіть назву для слайду або треку.": "Enter a title for the slide or track.", "Помилка читання JSON-файлу.": "Error reading the JSON file.", "Усю збірку (фото, відео Reels та аудіо) успішно відновлено!": "The whole build (photos, Reels videos and audio) was restored successfully!", "🌐 Опублікувати поточну збірку для всіх відвідувачів": "🌐 Publish the current build for all visitors", "Публікація для всіх відвідувачів": "Publishing for all visitors", "Натисніть один раз після того, як додали потрібні фото, відео, музику та фото об’єкта. Сайт для всіх оновиться приблизно за 1–2 хвилини.": "Click once after you have added the photos, videos, music and property photos. The site will update for everyone in about 1–2 minutes.", "Введіть ключ власника.": "Enter the owner key.", "Публікація… підготовка файлів": "Publishing… preparing files", "Публікація… завантаження файлів": "Publishing… uploading files", "Публікація… фіксація збірки": "Publishing… committing the build", "✅ Опубліковано. Усі відвідувачі побачать нову збірку приблизно за 1–2 хвилини.": "✅ Published. All visitors will see the new build in about 1–2 minutes.", "⚠️ Не вдалося опублікувати:": "⚠️ Publishing failed:", "📥 Завантажити об’єкт (OLX / DOM.RIA)": "📥 Import a property (OLX / DOM.RIA)", "Імпорт об’єкта нерухомості": "Import a real estate property", "Спосіб 1 · Посилання на оголошення": "Method 1 · Listing link", "Отримати дані": "Fetch data", "Спосіб 2 · Вставте скопійований текст оголошення": "Method 2 · Paste the copied listing text", "Розпізнати текст": "Parse text", "Спосіб 3 · Закладка-букмарклет": "Method 3 · Bookmarklet", "Перетягніть цю кнопку на панель закладок браузера. Потім відкрийте оголошення на OLX або DOM.RIA і натисніть закладку — сайт відкриється із заповненою карткою.": "Drag this button to your browser's bookmarks bar. Then open a listing on OLX or DOM.RIA and click the bookmark — the site will open with the card filled in.", "📌 Імпорт в ЄВРОМЕГАС": "📌 Import to EUROMEGAS", "Перетягніть кнопку на панель закладок — натискати її тут не потрібно.": "Drag the button to the bookmarks bar — no need to click it here.", "Перевірте та за потреби виправте дані": "Check and correct the data if needed", "Назва": "Title", "Ціна": "Price", "Валюта": "Currency", "Курс до USD (скільки одиниць валюти за 1 $)": "Rate to USD (units of currency per $1)", "Площа, соток": "Area, sotkas", "Призначення / тип": "Purpose / type", "Опис": "Description", "Фото (посилання, по одному в рядку)": "Photos (links, one per line)", "Застосувати до картки": "Apply to the card", "Закрити": "Close", "Фото в оголошеннях належать їхнім авторам. Використовуйте лише власні оголошення або матеріали, на які маєте дозвіл.": "Photos in listings belong to their authors. Use only your own listings or materials you have permission for.", "Дані підставлено у форму імпорту. Перевірте їх і натисніть «Застосувати до картки».": "The data was placed in the import form. Check it and click “Apply to the card”.", "Картку нерухомості оновлено. Не забудьте опублікувати збірку для всіх.": "The property card was updated. Don't forget to publish the build for everyone.", "Імпорт отримано. Увійдіть у режим редактора, щоб застосувати його.": "Import received. Enter editor mode to apply it.", "Сайт не зміг прочитати оголошення автоматично (маркетплейс може блокувати запити). Скористайтеся способом 2 або закладкою.": "The site could not read the listing automatically (the marketplace may block requests). Use method 2 or the bookmarklet.", "Дозволені лише посилання olx.ua та dom.ria.com.": "Only olx.ua and dom.ria.com links are allowed.", "Нічого не розпізнано. Перевірте текст або заповніть поля вручну.": "Nothing was recognised. Check the text or fill in the fields manually.", "Вкажіть курс валюти до USD.": "Enter the currency rate to USD.", "Політика конфіденційності": "Privacy policy", "Режим власника": "Owner mode", "Які дані ми збираємо.": "What data we collect.", "Лише те, що ви вказуєте у формі заявки та в чаті: ім’я, контакт (телефон, Telegram чи email), опис задачі та текст ваших повідомлень асистенту.": "Only what you enter in the request form and in the chat: your name, contact (phone, Telegram or email), task description and the text of your messages to the assistant.", "Навіщо.": "Why.", "Щоб відповісти вам і підготувати пропозицію. Дані не продаються третім особам і не використовуються для розсилок.": "To reply to you and prepare a proposal. Data is not sold to third parties or used for mailings.", "ШІ-асистент і Telegram.": "AI assistant and Telegram.", "Повідомлення в чаті обробляє ШІ-сервіс (Google Gemini або Cloudflare Workers AI) і копіюються власнику сайту в Telegram. Не вказуйте в чаті чутливі дані — для зв’язку використовуйте форму заявки.": "Chat messages are processed by an AI service (Google Gemini or Cloudflare Workers AI) and copied to the site owner on Telegram. Do not enter sensitive data in the chat — use the request form to get in touch.", "Куди передаються заявки.": "Where requests go.", "У Telegram та на пошту euromegastaff@gmail.com власника сайту.": "To the site owner's Telegram and email euromegastaff@gmail.com.", "Скільки зберігаємо.": "How long we keep it.", "Стільки, скільки потрібно для опрацювання звернення. Видалення — за запитом на euromegastaff@gmail.com або в Telegram @pravnichadiya.": "As long as needed to handle your request. Deletion on request at euromegastaff@gmail.com or Telegram @pravnichadiya.", "Пам’ять браузера.": "Browser storage.", "Сайт зберігає у вашому браузері лише вибір мови та колірної схеми. Рекламної аналітики немає.": "The site stores only your language and colour scheme choice in your browser. There is no advertising analytics.", "Діалог з асистентом копіюється власнику сайту в Telegram.": "The conversation with the assistant is copied to the site owner on Telegram.", "Асистент думає…": "The assistant is thinking…", "Це зручний замок інтерфейсу, а не серверний захист: усе, що ви змінюєте, діє лише у вашому браузері, доки ви не опублікуєте збірку (для цього потрібен секретний ключ власника).": "This is a convenience lock for the interface, not server-side security: everything you change applies only in your browser until you publish the build (which requires the owner's secret key).", "Забагато спроб. Зачекайте 30 секунд.": "Too many attempts. Wait 30 seconds.", "Збірку збережено у файл.": "The build was saved to a file.", "Колірна схема": "Colour scheme", "Мова": "Language", "Введіть мастер-пароль власника для доступу до керування контентом.": "Enter the owner's master password to access content management.", "Невірний пароль. Доступ заборонено.": "Incorrect password. Access denied.", "Введіть мастер-пароль": "Enter master password", "Ваш мастер-пароль:": "Your master password:", "Змінити пароль": "Change password", "Створіть мастер-пароль власника (12–32 символи: літери, цифри та спецсимволи). Він зберігається лише в цьому браузері.": "Create an owner master password (12–32 characters: letters, digits and special characters). It is stored only in this browser.", "Створити пароль і увійти": "Create password and enter", "Пароль має містити 12–32 символи: літери, цифри та спецсимволи.": "The password must be 12–32 characters: letters, digits and special characters.", "Пароль змінено.": "Password changed.", "Секретний ключ власника (OWNER_SECRET_KEY із Cloudflare)": "Owner secret key (OWNER_SECRET_KEY from Cloudflare)", "Введіть ваше ім’я": "Your name", "🎵 Перетягніть сюди аудіофайли (MP3, WAV, OGG, M4A) або відеокліпи (MP4 / WebM / MOV), чи оберіть з комп’ютера": "🎵 Drag audio files (MP3, WAV, OGG, M4A) or video clips (MP4 / WebM / MOV) here, or choose from your computer", "Підтримуються повноцінні композиції та пісні будь-якої тривалості. Для відеокліпів у плеєрі відтворюється лише звукова доріжка. Усі завантажені треки автоматично зберігаються у постійному сховищі браузера (IndexedDB).": "Full compositions and songs of any length are supported. For video clips the player plays only the audio track. All uploaded tracks are automatically saved in the browser's persistent storage (IndexedDB).", "Щоб розпочати діалог з AI-асистентом ЄВРОМЕГАС, вкажіть ваше ім’я та номер телефону": "To start a conversation with the EUROMEGAS AI assistant, enter your name and phone number", "Ваше ім’я": "Your name", "Номер телефону": "Phone number", "Розпочати чат": "Start chat", "Вкажіть ім’я (мінімум 2 символи).": "Enter your name (at least 2 characters).", "Вкажіть коректний номер телефону (мінімум 9 цифр).": "Enter a valid phone number (at least 9 digits).", "Меню": "Menu", "Слайд": "Slide", "Пудрова лаванда · шавлія · гірчиця": "Powder lavender · sage · mustard", "Теплий сірий · гірчиця · денім": "Warm grey · mustard · denim", "М’яка шавлія · пісок · теракота": "Soft sage · sand · terracotta", "Бліда гірчиця · таупе · фісташка": "Pale mustard · taupe · pistachio", "Туманний денім · грейдж · охра": "Misty denim · greige · ochre", "Пильна троянда · сірий · фісташка": "Dusty rose · grey · pistachio", "Світлий петрол · беж · корал": "Light petrol · beige · coral", "Бліда олива · кашемір · слива": "Pale olive · cashmere · plum", "Перлинно-сірий · гірчиця · індиго": "Pearl grey · mustard · indigo", "Вкажіть PIN довжиною від 6 символів.": "The password must be 12–32 characters: letters, digits and special characters.", "Введіть ключ власника у блоці «Публікація для всіх відвідувачів», потім повторіть.": "Enter the owner key in the “Publishing for all visitors” block, then try again.", "Прямий контакт керівника проєктів у Telegram: @pravnichadiya або пошта euromegastaff@gmail.com. Також ви можете залишити заявку у формі нижче.": "Direct contact of the project manager on Telegram: @pravnichadiya or email euromegastaff@gmail.com. You can also leave a request in the form below.", "Інтерактивний модуль нерухомості розташований у розділі «Інтерактивна картка та калькулятор активів». Ви можете обрати один із 3 сценаріїв і рухати повзунки CAPEX / NOI / ROI.": "The real estate module is in the “Interactive card and calculator for real estate assets” section. You can choose one of 3 scenarios and move the CAPEX / NOI / ROI sliders.", "Розробляємо ШІ-асистентів для сайтів і Telegram, автоматизацію воронок та AI-візуал під ключ. Натисніть «Обговорити проєкт», щоб отримати кошторис.": "We build AI assistants for websites and Telegram, funnel automation and AI visuals, turnkey. Click “Discuss a project” to get an estimate.", "Супроводжуємо проєкти за стандартами ISO 9001, 14001, 27001, 37001, 42001, 45001, проводимо аудит активів та фінансове моделювання будівництва.": "We support projects under ISO 9001, 14001, 27001, 37001, 42001, 45001, and carry out asset audits and construction financial modelling.", "Ми створюємо кастомні інтерактивні додатки, сайти, калькулятори, AI-системи та забезпечуємо правовий і будівельний супровід. Опишіть задачу у формі заявки або напишіть у Telegram @pravnichadiya.": "We build custom interactive apps, websites, calculators and AI systems, and provide legal and construction support. Describe your task in the request form or write on Telegram @pravnichadiya."}}, "patterns": [["^(\\d)\\. (.+)$", "<1>. {2}", "<1>. {2}"], ["^(.+) \\(локально у вашому браузері\\)$", "{1} (локально в вашем браузере)", "{1} (local, in your browser)"], ["^(.+) \\((\\d[\\d\\u00a0\\u202f ]*) м²\\)$", "{1} (<2> м²)", "{1} (<2> m²)"], ["^\\$(\\d[\\d\\u00a0\\u202f ]*) / сотка$", "$<1> / сотка", "$<1> / sotka"], ["^\\$(\\d[\\d\\u00a0\\u202f ]*) / СОТКА$", "$<1> / СОТКА", "$<1> / SOTKA"], ["^([\\d\\u00a0\\u202f ,.]+) соток$", "<1> соток", "<1> sotkas"], ["^≈ ([\\d\\u00a0\\u202f ,.]+) м² · ([\\d\\u00a0\\u202f ,.]+) га$", "≈ <1> м² · <2> га", "≈ <1> m² · <2> ha"], ["^за 1 сотку · всього \\$(\\d[\\d\\u00a0\\u202f ]*)$", "за 1 сотку · всего $<1>", "per 1 sotka · total $<1>"], ["^Забудова ≈ ([\\d\\u00a0\\u202f ,.]+) м²$", "Застройка ≈ <1> м²", "Built-up ≈ <1> m²"], ["^сценарій (\\d)$", "сценарий <1>", "scenario <1>"], ["^Фото (\\d+) / (\\d+)$", "Фото <1> / <2>", "Photo <1> / <2>"], ["^([\\d\\u00a0\\u202f ,.]+) м²$", "<1> м²", "<1> m²"], ["^\\$([\\d,.]+) / м²$", "$<1> / м²", "$<1> / m²"], ["^\\$([\\d\\u00a0\\u202f ]+) тис\\.$", "$<1> тыс.", "$<1>k"], ["^Ділянка \\(\\$([\\d\\u00a0\\u202f ,.]+) тис\\.\\) \\+ будівництво$", "Участок ($<1> тыс.) + строительство", "Plot ($<1>k) + construction"], ["^\\$([\\d\\u00a0\\u202f ]+) / міс\\. після витрат$", "$<1> / мес. после расходов", "$<1> / month after costs"], ["^([\\d,.]+) року$", "<1> года", "<1> years"], ["^Орієнтовна забудова ([\\d\\u00a0\\u202f ,.]+) м² \\(([\\d,.]+)% від площі ділянки ([\\d\\u00a0\\u202f ,.]+) м²\\)\\. (.+)$", "Ориентировочная застройка <1> м² (<2>% от площади участка <3> м²). {4}", "Estimated built-up area <1> m² (<2>% of the <3> m² plot). {4}"], ["^([\\d\\u00a0\\u202f ,.]+) соток · Фасад під девелопмент$", "<1> соток · Фасад под девелопмент", "<1> sotkas · Frontage for development"], ["^Орієнтовна забудова ([\\d\\u00a0\\u202f ,.]+) м² · Чистий дохід \\(NOI\\) \\$([\\d\\u00a0\\u202f ]+) / рік · ROI ([\\d,.]+)% у валюті\\.$", "Ориентировочная застройка <1> м² · Чистый доход (NOI) $<2> / год · ROI <3>% в валюте.", "Estimated built-up area <1> m² · Net operating income (NOI) $<2> / year · ROI <3>% in currency."], ["^Додано файлів: (\\d+)$", "Добавлено файлов: <1>", "Files added: <1>"], ["^Публікація… завантаження файлів \\((\\d+)/(\\d+)\\)$", "Публикация… загрузка файлов (<1>/<2>)", "Publishing… uploading files (<1>/<2>)"], ["^Фото: (\\d+) / (\\d+)$", "Фото: <1> / <2>", "Photos: <1> / <2>"], ["^Слайд (\\d+)$", "Слайд <1>", "Slide <1>"]]};
+        const LANG_KEY = 'euromegas_lang';
+        const I18N_RX = I18N.patterns.map(p => [new RegExp(p[0]), p[1], p[2]]);
+        const CYR = /[А-Яа-яІіЇїЄєҐґ]/;
+        const I18N_ATTRS = ['placeholder', 'aria-label', 'title', 'alt', 'content'];
+        const I18N_OBS_OPTS = { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: I18N_ATTRS };
+        const textRec = new WeakMap();
+        const attrRec = new WeakMap();
+        let currentLang = 'uk';
+
+        function i18nNorm(s) { return String(s).replace(/\s+/g, ' ').trim(); }
+        function enNum(s) { return String(s).replace(/,(\d+)$/, '.$1').replace(/[\u00a0\u202f ]/g, ','); }
+
+        function trStr(uk, lang, depth) {
+            const key = i18nNorm(uk);
+            if (!key || lang === 'uk') return null;
+            const hit = I18N.dict[lang][key];
+            if (hit !== undefined) return hit;
+            if ((depth || 0) > 3) return null;
+            for (const [rx, ru, en] of I18N_RX) {
+                const m = rx.exec(key);
+                if (!m) continue;
+                let ok = true;
+                const out = (lang === 'ru' ? ru : en).replace(/<(\d)>|\{(\d)\}/g, (all, a, b) => {
+                    if (a !== undefined) return lang === 'en' ? enNum(m[a]) : m[a];
+                    const t = trStr(m[b], lang, (depth || 0) + 1);
+                    if (t === null) { ok = false; return m[b]; }
+                    return t;
+                });
+                if (ok) return out;
             }
+            return null;
+        }
+
+        function xText(n, lang) {
+            if (n.parentNode && n.parentNode.nodeName === 'TEXTAREA') return;
+            const v = n.nodeValue;
+            let rec = textRec.get(n);
+            if (!(rec && v === rec.last)) {
+                if (!rec && !CYR.test(v)) return;
+                if (!rec) { rec = { uk: v, last: v }; textRec.set(n, rec); } else { rec.uk = v; rec.last = v; }
+            }
+            let out = rec.uk;
+            if (lang !== 'uk') {
+                const t = trStr(rec.uk, lang);
+                if (t !== null) {
+                    const m = /^(\s*)[\s\S]*?(\s*)$/.exec(rec.uk);
+                    out = (m ? m[1] : '') + t + (m ? m[2] : '');
+                }
+            }
+            if (out !== n.nodeValue) n.nodeValue = out;
+            rec.last = out;
+        }
+
+        function xAttrs(el, lang) {
+            for (const a of I18N_ATTRS) {
+                if (!el.hasAttribute || !el.hasAttribute(a)) continue;
+                if (a === 'content' && !(el.tagName === 'META' && /description/i.test(el.getAttribute('name') || ''))) continue;
+                let map = attrRec.get(el);
+                if (!map) { map = {}; attrRec.set(el, map); }
+                const v = el.getAttribute(a);
+                let rec = map[a];
+                if (!(rec && v === rec.last)) {
+                    if (!rec && !CYR.test(v)) continue;
+                    if (!rec) { rec = { uk: v, last: v }; map[a] = rec; } else { rec.uk = v; rec.last = v; }
+                }
+                let out = rec.uk;
+                if (lang !== 'uk') { const t = trStr(rec.uk, lang); if (t !== null) out = t; }
+                if (out !== v) el.setAttribute(a, out);
+                rec.last = out;
+            }
+        }
+
+        function xTree(root, lang) {
+            if (!root) return;
+            if (root.nodeType === 3) { xText(root, lang); return; }
+            if (root.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(root.tagName)) return;
+            xAttrs(root, lang);
+            const w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+                acceptNode: n => (n.nodeType === 1 && /^(SCRIPT|STYLE)$/.test(n.tagName)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+            });
+            let n;
+            while ((n = w.nextNode())) { if (n.nodeType === 3) xText(n, lang); else xAttrs(n, lang); }
+        }
+
+        const i18nObs = new MutationObserver(muts => {
+            i18nObs.disconnect();
+            try {
+                for (const m of muts) {
+                    if (m.type === 'characterData') xText(m.target, currentLang);
+                    else if (m.type === 'attributes') xAttrs(m.target, currentLang);
+                    else m.addedNodes.forEach(n => xTree(n, currentLang));
+                }
+            } finally {
+                if (currentLang !== 'uk') i18nObs.observe(document.documentElement, I18N_OBS_OPTS);
+            }
+        });
+
+        function applyLang(lang) {
+            if (!['uk', 'ru', 'en'].includes(lang)) lang = 'uk';
+            currentLang = lang;
+            try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* ignore */ }
+            document.documentElement.lang = lang;
+            i18nObs.disconnect();
+            try { recalcRealEstate(); renderReGallery(); updatePlayerHeader(); renderAudioPlaylist(); renderCarousel(); } catch (e) { /* ignore */ }
+            xTree(document.documentElement, lang);
+            if (lang !== 'uk') i18nObs.observe(document.documentElement, I18N_OBS_OPTS);
+            document.querySelectorAll('.lang-btn').forEach(b => {
+                const on = b.dataset.lang === lang;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+        }
+
+        function tr(ukText) {
+            const t = trStr(ukText, currentLang);
+            return t === null ? ukText : t;
+        }
+
+        // ---------- Toast (замість alert) ----------
+        let toastTimer = null;
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            if (!t) return;
+            t.textContent = msg;
+            t.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.add('hidden'), 5000);
+        }
+
+        // ---------- PIN власника (хеш у браузері; без пароля за замовчуванням) ----------
+        let pinFails = 0;
+        let pinLockUntil = 0;
+
+        async function hashPin(p) {
+            if (window.crypto && crypto.subtle) {
+                const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('euromegas-pin|' + p));
+                return 'h:' + Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+            }
+            return 'p:' + p;
+        }
+        function validMasterPassword(p) { return typeof p === 'string' && p.length >= 12 && p.length <= 32 && /[A-Za-zА-Яа-яІіЇїЄєҐґ]/.test(p) && /\d/.test(p) && /[^A-Za-zА-Яа-яІіЇїЄєҐґ0-9\s]/.test(p); }
+        function getStoredPin() { try { return localStorage.getItem(STORAGE_PIN_KEY) || ''; } catch (e) { return ''; } }
+        function showPinError(msg) {
+            const err = document.getElementById('pin-modal-error');
+            if (err) { err.textContent = msg; err.classList.remove('hidden'); }
+        }
+        function updatePinModalMode() {
+            const first = !getStoredPin();
+            const hint = document.getElementById('pin-modal-hint');
+            const btn = document.getElementById('pin-modal-submit');
+            const note = document.getElementById('pin-modal-note');
+            if (hint) hint.textContent = first ? 'Створіть мастер-пароль власника (12–32 символи: літери, цифри та спецсимволи). Він зберігається лише в цьому браузері.' : 'Введіть мастер-пароль власника для доступу до керування контентом.';
+            if (btn) btn.textContent = first ? 'Створити пароль і увійти' : 'Увійти';
+            if (note) note.classList.toggle('hidden', !first);
+            const inp = document.getElementById('pin-modal-input');
+            if (inp) inp.setAttribute('autocomplete', first ? 'new-password' : 'current-password');
+        }
+
+        function handleEditorToggle() {
+            if (isEditorMode) { exitEditorMode(); return; }
+            const modal = document.getElementById('pin-modal');
+            const inp = document.getElementById('pin-modal-input');
+            const err = document.getElementById('pin-modal-error');
+            if (err) err.classList.add('hidden');
+            if (inp) inp.value = '';
+            updatePinModalMode();
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => inp && inp.focus(), 40);
+            }
+        }
+
+        async function verifyEditorPin(e) {
+            e.preventDefault();
+            const inp = document.getElementById('pin-modal-input');
+            const val = inp ? inp.value.trim() : '';
+            if (Date.now() < pinLockUntil) { showPinError('Забагато спроб. Зачекайте 30 секунд.'); return; }
+            const stored = getStoredPin();
+            if (!stored) {
+                if (!validMasterPassword(val)) { showPinError('Пароль має містити 12–32 символи: літери, цифри та спецсимволи.'); return; }
+                try { localStorage.setItem(STORAGE_PIN_KEY, await hashPin(val)); } catch (err) { /* ignore */ }
+                closePinModal();
+                enterEditorMode();
+                return;
+            }
+            let ok = false;
+            if (stored.startsWith('h:') || stored.startsWith('p:')) {
+                ok = (await hashPin(val)) === stored;
+            } else {
+                // старий формат (відкритий текст): перевіряємо та одразу переводимо у хеш
+                ok = val === stored;
+                if (ok) { try { localStorage.setItem(STORAGE_PIN_KEY, await hashPin(val)); } catch (err) { /* ignore */ } }
+            }
+            if (ok) {
+                pinFails = 0;
+                closePinModal();
+                enterEditorMode();
+            } else {
+                pinFails++;
+                if (pinFails >= 5) { pinLockUntil = Date.now() + 30000; pinFails = 0; showPinError('Забагато спроб. Зачекайте 30 секунд.'); }
+                else showPinError('Невірний пароль. Доступ заборонено.');
+            }
+        }
+
+        async function saveNewEditorPin() {
+            if (!isEditorMode) return;
+            const inp = document.getElementById('editor-pin-setting');
+            const val = inp.value.trim();
+            if (validMasterPassword(val)) {
+                try { localStorage.setItem(STORAGE_PIN_KEY, await hashPin(val)); } catch (e) { /* ignore */ }
+                inp.value = '';
+                showToast('Пароль змінено.');
+            } else {
+                showToast('Пароль має містити 12–32 символи: літери, цифри та спецсимволи.');
+            }
+        }
+
+        // ---------- Публічна збірка (/public-config.json) для всіх відвідувачів ----------
+        function cfgStr(v, n) { return String(v == null ? '' : v).trim().slice(0, n); }
+        function cfgUrl(v) {
+            const s = cfgStr(v, 2000);
+            if (/^https:\/\//i.test(s)) return s;
+            if (/^\/(?!\/)[\w\-./%]*$/.test(s)) return s;
+            return '';
+        }
+
+        function sanitizeListing(l) {
+            if (!l || typeof l !== 'object') return null;
+            const num = v => { const n = Number(String(v == null ? '' : v).replace(/\s/g, '').replace(',', '.')); return isFinite(n) && n > 0 ? n : 0; };
+            const out = {
+                title: cfgStr(l.title, 140),
+                priceUsd: num(l.priceUsd),
+                areaSotki: num(l.areaSotki),
+                location: cfgStr(l.location, 120),
+                purpose: cfgStr(l.purpose, 80),
+                description: cfgStr(l.description, 1500),
+                photos: (Array.isArray(l.photos) ? l.photos : []).map(cfgUrl).filter(Boolean).slice(0, 12)
+            };
+            if (out.areaSotki > 100000) out.areaSotki = 0;
+            if (out.priceUsd > 1e10) out.priceUsd = 0;
+            return (out.title || out.priceUsd || out.areaSotki || out.location) ? out : null;
+        }
+
+        function sanitizePublicConfig(raw) {
+            const out = {};
+            if (!raw || typeof raw !== 'object') return out;
+            const hero = cfgUrl(raw.heroPhotoUrl);
+            if (hero) out.heroPhotoUrl = hero;
+            if (Array.isArray(raw.carouselItems)) {
+                out.carouselItems = raw.carouselItems.slice(0, 100).map((x, i) => {
+                    if (!x || !['image', 'video', 'reel'].includes(x.kind)) return null;
+                    return { id: cfgStr(x.id, 60) || ('pub-sl-' + i), kind: x.kind, title: cfgStr(x.title, 160), desc: cfgStr(x.desc, 600), src: cfgUrl(x.src) };
+                }).filter(Boolean);
+            }
+            if (Array.isArray(raw.audioPlaylist)) {
+                out.audioPlaylist = raw.audioPlaylist.slice(0, 200).map((x, i) => {
+                    if (!x) return null;
+                    const src = cfgUrl(x.src);
+                    const synth = x.synthPreset === 'ambient-violet' ? 'ambient-violet' : '';
+                    if (!src && !synth) return null;
+                    const item = { id: cfgStr(x.id, 60) || ('pub-trk-' + i), title: cfgStr(x.title, 160) || 'Трек', src, durationLabel: cfgStr(x.durationLabel, 40) };
+                    if (synth) item.synthPreset = synth;
+                    return item;
+                }).filter(Boolean);
+            }
+            if (Array.isArray(raw.rePhotos)) out.rePhotos = raw.rePhotos.map(cfgUrl).filter(Boolean).slice(0, 40);
+            const listing = sanitizeListing(raw.reListing);
+            if (listing) out.reListing = listing;
+            return out;
+        }
+
+        function applyConfigObject(cfg) {
+            if (cfg.heroPhotoUrl) heroPhotoUrl = cfg.heroPhotoUrl;
+            if (cfg.carouselItems && cfg.carouselItems.length) carouselItems = cfg.carouselItems;
+            if (cfg.audioPlaylist && cfg.audioPlaylist.length) audioPlaylist = cfg.audioPlaylist;
+            if (cfg.reListing) { applyReListing(cfg.reListing, true); }
+            if (cfg.rePhotos && cfg.rePhotos.length) rePhotos = cfg.rePhotos;
+        }
+
+        async function loadPublicConfig() {
+            try {
+                const r = await fetch('public-config.json?ts=' + Date.now(), { cache: 'no-store' });
+                if (!r.ok) return false;
+                const ct = r.headers.get('content-type') || '';
+                if (ct && !/json|text\/plain/i.test(ct)) return false;
+                const cfg = sanitizePublicConfig(await r.json());
+                applyConfigObject(cfg);
+                return true;
+            } catch (e) { return false; }
+        }
+
+        // ---------- Публікація для всіх (1 клік) ----------
+        function setPubStatus(text, isError) {
+            const el = document.getElementById('pub-status');
+            if (!el) return;
+            el.textContent = text;
+            el.style.color = isError ? '#FDA4AF' : '#6EE7B7';
+        }
+
+        async function checkPublishServer() {
+            try {
+                const r = await fetch('/api/publish', { cache: 'no-store' });
+                const j = await r.json();
+                if (j && j.ok && !j.configured) setPubStatus('⚠️ Сервер публікації ще не налаштований (потрібні GITHUB_TOKEN, GITHUB_REPO, OWNER_SECRET_KEY у Cloudflare).', true);
+            } catch (e) { /* локальний запуск без Cloudflare */ }
+        }
+
+        const EXT_BY_MIME = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'video/mp4': 'mp4', 'video/quicktime': 'mov', 'video/webm': 'webm', 'audio/mpeg': 'mp3', 'audio/mp3': 'mp3', 'audio/mp4': 'm4a', 'audio/x-m4a': 'm4a', 'audio/aac': 'm4a', 'audio/ogg': 'ogg', 'audio/wav': 'wav', 'audio/x-wav': 'wav', 'audio/wave': 'wav' };
+        const MAX_ASSET_BYTES = 24 * 1024 * 1024;
+
+        function dataUrlToBlob(u) {
+            const m = /^data:([^;,]+)(;base64)?,(.*)$/s.exec(u);
+            if (!m) throw new Error('bad data url');
+            const mime = m[1].toLowerCase();
+            const bin = m[2] ? atob(m[3]) : decodeURIComponent(m[3]);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return new Blob([bytes], { type: mime });
+        }
+
+        async function shrinkImageBlob(blob) {
+            if (!/^image\/(jpeg|png|webp)$/.test(blob.type)) return blob;
+            try {
+                const bmp = await createImageBitmap(blob);
+                const maxSide = 1920;
+                const scale = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
+                if (scale === 1 && blob.size < 900 * 1024) return blob;
+                const c = document.createElement('canvas');
+                c.width = Math.round(bmp.width * scale);
+                c.height = Math.round(bmp.height * scale);
+                const ctx = c.getContext('2d');
+                if (!ctx) return blob;
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, c.width, c.height);
+                ctx.drawImage(bmp, 0, 0, c.width, c.height);
+                const out = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.85));
+                return out && out.size < blob.size ? out : blob;
+            } catch (e) { return blob; }
+        }
+
+        function blobToBase64(blob) {
+            return new Promise((resolve, reject) => {
+                const fr = new FileReader();
+                fr.onload = () => resolve(String(fr.result).split(',')[1] || '');
+                fr.onerror = () => reject(fr.error);
+                fr.readAsDataURL(blob);
+            });
+        }
+
+        async function sha16(blob) {
+            const buf = await crypto.subtle.digest('SHA-256', await blob.arrayBuffer());
+            return Array.from(new Uint8Array(buf)).slice(0, 8).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        async function publishBuild() {
+            const keyInp = document.getElementById('pub-owner-key');
+            const btn = document.getElementById('pub-btn');
+            const key = keyInp ? keyInp.value.trim() : '';
+            if (!key) { setPubStatus(tr('Введіть ключ власника.'), true); return; }
+            btn.disabled = true;
+            try {
+                setPubStatus(tr('Публікація… підготовка файлів'));
+                const uploaded = new Map();
+                const toUpload = [];
+                const mapSrc = async src => {
+                    const s = String(src || '');
+                    if (!/^data:/i.test(s)) return s;
+                    if (uploaded.has(s)) return uploaded.get(s).path;
+                    let blob = dataUrlToBlob(s);
+                    blob = await shrinkImageBlob(blob);
+                    const ext = EXT_BY_MIME[blob.type];
+                    if (!ext) throw new Error('Непідтримуваний тип файлу: ' + blob.type);
+                    if (blob.size > MAX_ASSET_BYTES) throw new Error('Файл більший за 24 МБ — використайте зовнішнє посилання (YouTube, Cloudflare R2 тощо).');
+                    const path = 'assets/' + (await sha16(blob)) + '.' + ext;
+                    const rec = { path: '/' + path, repoPath: path, blob };
+                    uploaded.set(s, rec);
+                    toUpload.push(rec);
+                    return rec.path;
+                };
+                const cfg = {
+                    heroPhotoUrl: await mapSrc(heroPhotoUrl && heroPhotoUrl !== DEFAULT_HERO_PHOTO_DATA_URI ? heroPhotoUrl : ''),
+                    carouselItems: [],
+                    audioPlaylist: [],
+                    rePhotos: [],
+                    reListing: reListing || null
+                };
+                for (const it of carouselItems) cfg.carouselItems.push({ id: it.id, kind: it.kind, title: it.title, desc: it.desc, src: await mapSrc(it.src) });
+                for (const t of audioPlaylist) cfg.audioPlaylist.push({ id: t.id, title: t.title, src: await mapSrc(t.src), synthPreset: t.synthPreset || '', durationLabel: t.durationLabel || '' });
+                for (const p of rePhotos) cfg.rePhotos.push(await mapSrc(p));
+
+                const assetRefs = [];
+                let done = 0;
+                for (const rec of toUpload) {
+                    setPubStatus(tr('Публікація… завантаження файлів') + ' (' + (done + 1) + '/' + toUpload.length + ')');
+                    const b64 = await blobToBase64(rec.blob);
+                    const r = await fetch('/api/publish', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain', 'X-Owner-Key': key, 'X-Action': 'asset', 'X-Path': rec.repoPath },
+                        body: b64
+                    });
+                    const j = await r.json().catch(() => ({}));
+                    if (!r.ok || !j.ok) throw new Error(j.error || ('HTTP ' + r.status));
+                    assetRefs.push({ path: rec.repoPath, sha: j.sha });
+                    done++;
+                }
+                setPubStatus(tr('Публікація… фіксація збірки'));
+                const r2 = await fetch('/api/publish', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-Owner-Key': key, 'X-Action': 'config' },
+                    body: JSON.stringify({ config: cfg, assets: assetRefs })
+                });
+                const j2 = await r2.json().catch(() => ({}));
+                if (!r2.ok || !j2.ok) throw new Error(j2.error || ('HTTP ' + r2.status));
+                setPubStatus(tr('✅ Опубліковано. Усі відвідувачі побачать нову збірку приблизно за 1–2 хвилини.'));
+            } catch (err) {
+                setPubStatus(tr('⚠️ Не вдалося опублікувати:') + ' ' + (err && err.message ? err.message : err), true);
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        // ---------- Картка нерухомості: узагальнення під будь-який об’єкт ----------
+        const RE_SCENARIO_DEFS = {
+            townhouse: { label: 'Таунхауси / котеджі під оренду', short: 'Таунхауси / котеджі', pct: 0.40, desc: 'Малоповерхова забудова для довгострокової оренди.', rate: 8, occ: 92, costPerSqm: 650, opex: 0.10 },
+            apart: { label: 'Апарт-комплекс / міні-готель', short: 'Апарт-комплекс', pct: 0.50, desc: 'Подобова та середньострокова оренда.', rate: 13, occ: 70, costPerSqm: 720, opex: 0.28 },
+            office: { label: 'Офіси та сервісні приміщення', short: 'Офіси та сервіс', pct: 0.25, desc: 'Комерційні блоки для локального бізнесу.', rate: 9, occ: 88, costPerSqm: 600, opex: 0.12 }
         };
+        let rePlotM2 = 1000;
+        let reLandPrice = 100000;
+        let reListing = null;
+
+        function fmtInt(n) { return Math.round(n).toLocaleString('uk-UA'); }
+        function fmtSotki(n) { return Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/0$/, '').replace('.', ','); }
+
+        function buildScenarios(plot) {
+            const out = {};
+            Object.keys(RE_SCENARIO_DEFS).forEach(k => {
+                const d = RE_SCENARIO_DEFS[k];
+                const area = Math.max(20, Math.round(plot * d.pct / 10) * 10);
+                out[k] = {
+                    title: d.label + ' (' + area + ' м²)', shortTitle: d.short + ' (' + area + ' м²)',
+                    desc: 'Орієнтовна забудова ' + area + ' м² (' + Math.round(d.pct * 100) + '% від площі ділянки ' + fmtInt(plot) + ' м²). ' + d.desc,
+                    area: area, minArea: Math.max(10, Math.round(area * 0.6 / 10) * 10), maxArea: Math.round(area * 1.4 / 10) * 10,
+                    rate: d.rate, occ: d.occ, costPerSqm: d.costPerSqm, opex: d.opex
+                };
+            });
+            return out;
+        }
+
+        function setTxt(id, text) { const el = document.getElementById(id); if (el) el.textContent = text; }
+
+        function applyReListing(l, silent) {
+            const clean = sanitizeListing(l);
+            if (!clean) return;
+            reListing = clean;
+            const sotki = clean.areaSotki > 0 ? clean.areaSotki : 10;
+            rePlotM2 = Math.round(sotki * 100);
+            reLandPrice = clean.priceUsd > 0 ? clean.priceUsd : 100000;
+            RE_SCENARIOS = buildScenarios(rePlotM2);
+            const unit = reLandPrice / sotki;
+            if (clean.title) setTxt('re-title', clean.title);
+            if (clean.location) setTxt('re-location', ' (' + clean.location + ')');
+            setTxt('re-price', '$' + fmtInt(reLandPrice));
+            setTxt('re-unit-price', '$' + fmtInt(unit) + ' / сотка');
+            setTxt('re-c1-val', fmtSotki(sotki) + ' соток');
+            setTxt('re-c1-sub', '≈ ' + fmtInt(rePlotM2) + ' м² · ' + (rePlotM2 / 10000).toFixed(2).replace('.', ',') + ' га');
+            setTxt('re-c2-val', '$' + fmtInt(unit));
+            setTxt('re-c2-sub', 'за 1 сотку · всього $' + fmtInt(reLandPrice));
+            if (clean.purpose) setTxt('re-c3-val', clean.purpose);
+            if (clean.location) setTxt('re-c4-val', clean.location.length > 36 ? clean.location.slice(0, 34) + '…' : clean.location);
+            setTxt('re-svg-price', '$' + fmtInt(unit) + ' / СОТКА');
+            setTxt('re-svg-area', fmtSotki(sotki) + ' соток');
+            const dEl = document.getElementById('re-description');
+            if (dEl) { dEl.textContent = clean.description; dEl.classList.toggle('hidden', !clean.description); }
+            Object.keys(RE_SCENARIOS).forEach(k => {
+                const t = document.getElementById('re-tab-title-' + k);
+                if (t) t.textContent = RE_SCENARIOS[k].shortTitle;
+            });
+            if (clean.photos && clean.photos.length) { rePhotos = clean.photos.slice(); rePhotoIdx = 0; }
+            selectReScenario(activeReScenario);
+            renderReGallery();
+            updateReelsModalTexts();
+            if (!silent) showToast('Картку нерухомості оновлено. Не забудьте опублікувати збірку для всіх.');
+        }
+
+        function updateReelsModalTexts() {
+            const cfg = RE_SCENARIOS[activeReScenario];
+            if (!cfg) return;
+            const area = Number(document.getElementById('re-slider-area').value);
+            const rate = Number(document.getElementById('re-slider-rate').value);
+            const occ = Number(document.getElementById('re-slider-occ').value) / 100;
+            const capex = reLandPrice + area * cfg.costPerSqm;
+            const noi = area * rate * 12 * occ * (1 - cfg.opex);
+            const roi = noi / capex * 100;
+            setTxt('reels-modal-head', fmtSotki(rePlotM2 / 100) + ' соток · Фасад під девелопмент');
+            setTxt('reels-modal-body', 'Орієнтовна забудова ' + fmtInt(area) + ' м² · Чистий дохід (NOI) $' + fmtInt(noi) + ' / рік · ROI ' + roi.toFixed(1).replace('.', ',') + '% у валюті.');
+        }
+
+        // ---------- Імпорт оголошень (OLX / DOM.RIA) ----------
+        const IMPORT_PENDING_KEY = 'euromegas_import_pending';
+
+        function parseNumber(s) {
+            let t = String(s || '').replace(/[\u00a0\u202f\s]/g, '');
+            if (/,\d{3}(\D|$)/.test(t) && !/\.\d/.test(t)) t = t.replace(/,/g, '');
+            else t = t.replace(',', '.');
+            const n = parseFloat(t);
+            return isFinite(n) ? n : 0;
+        }
+
+        function parseListingText(text) {
+            const src = String(text || '').slice(0, 20000);
+            const out = { title: '', price: 0, currency: 'USD', areaSotki: 0, location: '', purpose: '', description: '', photos: [] };
+            const lines = src.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+            out.title = (lines[0] || '').slice(0, 140);
+            out.description = src.replace(/\s+\n/g, '\n').trim().slice(0, 1500);
+            let m = /(\d[\d\s\u00a0.,]*)\s*(\$|usd|у\.?\s?о\.?|дол\.?|€|eur|грн|uah|₴)/i.exec(src) || (function () { const x = /(\$|€|₴)\s*(\d[\d\s\u00a0.,]*)/.exec(src); return x ? [x[0], x[2], x[1]] : null; })();
+            if (m) {
+                out.price = parseNumber(m[1]);
+                const c = m[2].toLowerCase();
+                out.currency = /\$|usd|у\.?\s?о|дол/.test(c) ? 'USD' : (/€|eur/.test(c) ? 'EUR' : 'UAH');
+            }
+            let a = /(\d+(?:[.,]\d+)?)\s*(?:соток|сотки|сотка|сот\.?)(?![а-яі])/i.exec(src);
+            if (a) out.areaSotki = parseNumber(a[1]);
+            if (!out.areaSotki) { a = /(\d+(?:[.,]\d+)?)\s*га\b/i.exec(src); if (a) out.areaSotki = parseNumber(a[1]) * 100; }
+            if (!out.areaSotki) { a = /(\d[\d\s\u00a0]*(?:[.,]\d+)?)\s*(?:м²|м2|кв\.?\s?м)/i.exec(src); if (a) out.areaSotki = parseNumber(a[1]) / 100; }
+            const per = /(\d[\d\s\u00a0.,]*)\s*(?:\$|usd|у\.?\s?о\.?)\s*(?:\/|за)\s*(?:1\s*)?сот/i.exec(src);
+            if (!out.price && per && out.areaSotki) out.price = parseNumber(per[1]) * out.areaSotki;
+            const loc = /(?:м\.|місто|с\.|село|смт|селище)\s*[А-ЯІЇЄҐA-Z][А-Яа-яІіЇїЄєҐґ’'\- A-Za-z]{2,30}/.exec(src);
+            if (loc) out.location = loc[0].trim().replace(/\s+/g, ' ');
+            const low = src.toLowerCase();
+            if (/комерційн/.test(low) && /житлов/.test(low)) out.purpose = 'Житлова / комерційна';
+            else if (/комерційн/.test(low)) out.purpose = 'Комерційна';
+            else if (/сільськогосп/.test(low)) out.purpose = 'Сільськогосподарська';
+            else if (/іжс|житлов|під забудову/.test(low)) out.purpose = 'Житлова забудова';
+            return out;
+        }
+
+        function sanitizeImportPayload(p) {
+            if (!p || typeof p !== 'object') return null;
+            const cur = String(p.currency || '').toUpperCase();
+            let price = 0, currency = ['USD', 'EUR', 'UAH'].includes(cur) ? cur : 'USD';
+            if (typeof p.price === 'number') price = p.price;
+            else if (typeof p.price === 'string') { const q = parseListingText(p.price + ' '); price = q.price || parseNumber(p.price); if (!cur && q.price) currency = q.currency; }
+            const photos = (Array.isArray(p.photos) ? p.photos : []).map(cfgUrl).filter(u => /^https:\/\//i.test(u)).slice(0, 12);
+            const sot = Number(String(p.areaSotki == null ? '' : p.areaSotki).replace(',', '.'));
+            return {
+                title: cfgStr(p.title, 140), price: price > 0 && price < 1e10 ? price : 0, currency: currency,
+                areaSotki: isFinite(sot) && sot > 0 && sot < 100000 ? sot : 0,
+                location: cfgStr(p.location, 120), purpose: cfgStr(p.purpose, 80), description: cfgStr(p.description, 1500), photos: photos
+            };
+        }
+
+        function openImportModal() {
+            const m = document.getElementById('import-modal');
+            if (!m) return;
+            m.classList.remove('hidden'); m.classList.add('flex');
+            const bm = document.getElementById('imp-bookmarklet');
+            if (bm && !bm.dataset.ready) { bm.href = buildBookmarklet(); bm.dataset.ready = '1'; }
+        }
+        function closeImportModal() {
+            const m = document.getElementById('import-modal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        }
+
+        function fillImportForm(d) {
+            document.getElementById('imp-title').value = d.title || '';
+            document.getElementById('imp-price').value = d.price || '';
+            document.getElementById('imp-currency').value = d.currency || 'USD';
+            document.getElementById('imp-sotki').value = d.areaSotki || '';
+            document.getElementById('imp-location').value = d.location || '';
+            document.getElementById('imp-purpose').value = d.purpose || '';
+            document.getElementById('imp-desc').value = d.description || '';
+            document.getElementById('imp-photos').value = (d.photos || []).join('\n');
+            toggleRateField();
+        }
+
+        function toggleRateField() {
+            const cur = document.getElementById('imp-currency').value;
+            document.getElementById('imp-rate-wrap').classList.toggle('hidden', cur === 'USD');
+        }
+
+        async function importFromUrl() {
+            const url = document.getElementById('imp-url').value.trim();
+            const st = document.getElementById('imp-status');
+            if (!/^https:\/\/([\w-]+\.)*(olx\.ua|dom\.ria\.com)(\/|$)/i.test(url)) { st.textContent = tr('Дозволені лише посилання olx.ua та dom.ria.com.'); return; }
+            st.textContent = '…';
+            try {
+                const ownerKey = (document.getElementById('pub-owner-key') || {}).value || '';
+                const r = await fetch('/api/import-listing?url=' + encodeURIComponent(url), { cache: 'no-store', headers: ownerKey ? { 'X-Owner-Key': ownerKey.trim() } : {} });
+                if (r.status === 403) { st.textContent = tr('Введіть ключ власника у блоці «Публікація для всіх відвідувачів», потім повторіть.'); return; }
+                const j = await r.json();
+                if (!r.ok || !j.ok) throw new Error('blocked');
+                const d = sanitizeImportPayload(j.data);
+                fillImportForm(d);
+                st.textContent = tr('Дані підставлено у форму імпорту. Перевірте їх і натисніть «Застосувати до картки».');
+            } catch (e) {
+                st.textContent = tr('Сайт не зміг прочитати оголошення автоматично (маркетплейс може блокувати запити). Скористайтеся способом 2 або закладкою.');
+            }
+        }
+
+        function importFromText() {
+            const st = document.getElementById('imp-status');
+            const d = parseListingText(document.getElementById('imp-text').value);
+            if (!d.price && !d.areaSotki && !d.title) { st.textContent = tr('Нічого не розпізнано. Перевірте текст або заповніть поля вручну.'); return; }
+            fillImportForm(d);
+            st.textContent = tr('Дані підставлено у форму імпорту. Перевірте їх і натисніть «Застосувати до картки».');
+        }
+
+        function applyImportForm() {
+            const st = document.getElementById('imp-status');
+            const cur = document.getElementById('imp-currency').value;
+            let price = parseNumber(document.getElementById('imp-price').value);
+            if (cur !== 'USD') {
+                const rate = parseNumber(document.getElementById('imp-rate').value);
+                if (!(rate > 0)) { st.textContent = tr('Вкажіть курс валюти до USD.'); return; }
+                price = price / rate;
+            }
+            const listing = {
+                title: document.getElementById('imp-title').value,
+                priceUsd: Math.round(price),
+                areaSotki: parseNumber(document.getElementById('imp-sotki').value),
+                location: document.getElementById('imp-location').value,
+                purpose: document.getElementById('imp-purpose').value,
+                description: document.getElementById('imp-desc').value,
+                photos: document.getElementById('imp-photos').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean)
+            };
+            applyReListing(listing);
+            saveEditorConfigToStorage();
+            closeImportModal();
+            setRealEstateExpanded(true);
+        }
+
+        function handleIncomingImport(payload) {
+            const d = sanitizeImportPayload(payload);
+            if (!d) return;
+            if (!isEditorMode) {
+                try { sessionStorage.setItem(IMPORT_PENDING_KEY, JSON.stringify(d)); } catch (e) { /* ignore */ }
+                showToast('Імпорт отримано. Увійдіть у режим редактора, щоб застосувати його.');
+                return;
+            }
+            openImportModal();
+            fillImportForm(d);
+            showToast('Дані підставлено у форму імпорту. Перевірте їх і натисніть «Застосувати до картки».');
+        }
+
+        function applyPendingImport() {
+            let raw = null;
+            try { raw = sessionStorage.getItem(IMPORT_PENDING_KEY); sessionStorage.removeItem(IMPORT_PENDING_KEY); } catch (e) { /* ignore */ }
+            if (!raw) return;
+            try { handleIncomingImport(JSON.parse(raw)); } catch (e) { /* ignore */ }
+        }
+
+        function checkImportHash() {
+            const m = /^#import=([A-Za-z0-9_\-]+)$/.exec(location.hash);
+            if (!m) return;
+            try {
+                let b = m[1].replace(/-/g, '+').replace(/_/g, '/');
+                while (b.length % 4) b += '=';
+                const json = decodeURIComponent(escape(atob(b)));
+                history.replaceState(null, '', location.pathname + location.search);
+                handleIncomingImport(JSON.parse(json));
+            } catch (e) { /* ignore */ }
+        }
+
+        window.addEventListener('message', ev => {
+            if (ev.origin !== location.origin) return;
+            const d = ev.data;
+            if (!d || d.type !== 'EUROMEGAS_IMPORT_LISTING') return;
+            handleIncomingImport(d.payload);
+        });
+
+        function buildBookmarklet() {
+            const origin = location.origin;
+            const code = "(function(){try{var q=function(s){return document.querySelector(s)},m=function(p){var e=q('meta[property=\"'+p+'\"]');return e?e.content:''};" +
+                "var t=m('og:title')||(q('h1')||{}).innerText||document.title;var tx=(document.body.innerText||'').slice(0,6000);" +
+                "var ph=[];var add=function(u){if(u&&/^https:/.test(u)&&ph.indexOf(u)<0&&ph.length<10)ph.push(u)};add(m('og:image'));" +
+                "Array.prototype.forEach.call(document.images,function(i){var u=i.currentSrc||i.src;if(i.naturalWidth>=400)add(u)});" +
+                "var d={title:String(t).slice(0,140),price:tx,description:(m('og:description')||tx).slice(0,1200),photos:ph};" +
+                "var pm=/(\\d[\\d\\s.,]*)\\s*(\\$|usd|у\\.?о\\.?|грн|€)/i.exec(tx);if(pm){d.price=pm[0]}" +
+                "var am=/(\\d+(?:[.,]\\d+)?)\\s*(?:соток|сотки|сотка|сот\\.?)/i.exec(tx);if(am)d.areaSotki=am[1];" +
+                "var b=btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'');" +
+                "window.open('" + origin + "/#import='+b,'_blank')}catch(e){console.error('EUROMEGAS import',e)}})();";
+            return 'javascript:' + encodeURIComponent(code);
+        }
+
+        // ---------- Політика конфіденційності ----------
+        function openPrivacy() { const m = document.getElementById('privacy-modal'); if (m) { m.classList.remove('hidden'); m.classList.add('flex'); } }
+        function closePrivacy() { const m = document.getElementById('privacy-modal'); if (m) { m.classList.add('hidden'); m.classList.remove('flex'); } }
+        document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { closePrivacy(); closeImportModal(); } });
+
+        // ---------- ШІ-асистент (/api/chat) з резервними відповідями ----------
+        const chatHistory = [];
+        const BOT_REPLIES = {
+            telegram: 'Прямий контакт керівника проєктів у Telegram: @pravnichadiya або пошта euromegastaff@gmail.com. Також ви можете залишити заявку у формі нижче.',
+            realty: 'Інтерактивний модуль нерухомості розташований у розділі «Інтерактивна картка та калькулятор активів». Ви можете обрати один із 3 сценаріїв і рухати повзунки CAPEX / NOI / ROI.',
+            ai: 'Розробляємо ШІ-асистентів для сайтів і Telegram, автоматизацію воронок та AI-візуал під ключ. Натисніть «Обговорити проєкт», щоб отримати кошторис.',
+            law: 'Супроводжуємо проєкти за стандартами ISO 9001, 14001, 27001, 37001, 42001, 45001, проводимо аудит активів та фінансове моделювання будівництва.',
+            fallback: 'Ми створюємо кастомні інтерактивні додатки, сайти, калькулятори, AI-системи та забезпечуємо правовий і будівельний супровід. Опишіть задачу у формі заявки або напишіть у Telegram @pravnichadiya.'
+        };
+
+        function getSupportBotReply(q) {
+            const low = String(q || '').toLowerCase();
+            const has = (...k) => k.some(x => low.includes(x));
+            if (has('telegram', 'телеграм', 'зв’язок', 'связь', 'связаться', 'contact', 'phone', 'телефон')) return BOT_REPLIES.telegram;
+            if (has('нерухом', 'недвиж', 'real estate', 'property', 'ділянк', 'участ', 'plot', 'roi', 'land')) return BOT_REPLIES.realty;
+            if (/\bai\b/.test(low) || has('бот', 'ші', 'ии', 'ai-', 'bot', 'assistant', 'ассистент')) return BOT_REPLIES.ai;
+            if (has('прав', 'law', 'legal', 'iso', 'будів', 'строит', 'construct')) return BOT_REPLIES.law;
+            return BOT_REPLIES.fallback;
+        }
+
+        function appendSupportMessage(text, isUser) {
+            const box = document.getElementById('support-chat-messages');
+            if (!box) return null;
+            const div = document.createElement('div');
+            div.className = 'p-3 rounded-xl border site-border ' + (isUser ? 'ml-6 font-semibold' : 'mr-4');
+            div.style.backgroundColor = isUser ? 'var(--accent-soft)' : 'var(--bg-subpanel)';
+            div.textContent = text;
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+            return div;
+        }
+
+        const VISITOR_KEY = 'euromegas_visitor';
+        function getVisitor() {
+            try {
+                const v = JSON.parse(sessionStorage.getItem(VISITOR_KEY) || 'null');
+                if (v && typeof v.name === 'string' && typeof v.phone === 'string' && v.name.length >= 2 && v.phone.replace(/\D/g, '').length >= 9) return v;
+            } catch (e) { /* ignore */ }
+            return null;
+        }
+        function updateChatAuthUI() {
+            const authed = !!getVisitor();
+            const auth = document.getElementById('chat-auth');
+            if (auth) auth.classList.toggle('hidden', authed);
+            ['support-chat-messages', 'chat-quick', 'chat-input-form'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('hidden', !authed);
+            });
+        }
+        function startChatSession(e) {
+            e.preventDefault();
+            const name = document.getElementById('chat-visitor-name').value.trim().slice(0, 60);
+            const phone = document.getElementById('chat-visitor-phone').value.trim().slice(0, 24);
+            const err = document.getElementById('chat-auth-error');
+            const showErr = msg => { if (err) { err.textContent = msg; err.classList.remove('hidden'); } };
+            if (name.length < 2) { showErr('Вкажіть ім’я (мінімум 2 символи).'); return; }
+            const digits = phone.replace(/\D/g, '');
+            if (digits.length < 9 || digits.length > 15 || !/^[+\d\s().-]+$/.test(phone)) { showErr('Вкажіть коректний номер телефону (мінімум 9 цифр).'); return; }
+            if (err) err.classList.add('hidden');
+            try { sessionStorage.setItem(VISITOR_KEY, JSON.stringify({ name: name, phone: phone })); } catch (e2) { /* ignore */ }
+            updateChatAuthUI();
+            fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ event: 'start', lang: currentLang, visitorName: name, visitorPhone: phone })
+            }).catch(() => { /* повідомлення про старт чату необов’язкове */ });
+        }
+
+        async function askAssistant(text) {
+            const visitor = getVisitor();
+            if (!visitor) { updateChatAuthUI(); return; }
+            appendSupportMessage(text, true);
+            const typing = appendSupportMessage('Асистент думає…', false);
+            let reply = null;
+            try {
+                const r = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: text.slice(0, 800), lang: currentLang, history: chatHistory.slice(-8), visitorName: visitor.name, visitorPhone: visitor.phone })
+                });
+                if (r.ok) {
+                    const j = await r.json();
+                    if (j && typeof j.reply === 'string' && j.reply.trim()) reply = j.reply.trim().slice(0, 1500);
+                }
+            } catch (e) { /* резервна відповідь нижче */ }
+            if (!reply) reply = getSupportBotReply(text);
+            if (typing) typing.textContent = reply;
+            chatHistory.push({ role: 'user', text: text.slice(0, 800) }, { role: 'assistant', text: reply });
+            const box = document.getElementById('support-chat-messages');
+            if (box) box.scrollTop = box.scrollHeight;
+        }
+
+        function askSupportQuick(topic) { askAssistant(topic); }
+
+        function submitSupportQuestion(e) {
+            e.preventDefault();
+            const inp = document.getElementById('support-chat-input');
+            const val = inp ? inp.value.trim() : '';
+            if (!val) return;
+            inp.value = '';
+            askAssistant(val);
+        }
+
+        // ---------- Форма заявки: згода, антиспам, запасні кнопки ----------
+        async function submitOrderForm(e) {
+            e.preventDefault();
+            const btn = document.getElementById('ord-submit-btn');
+            const status = document.getElementById('ord-status');
+            const hp = document.getElementById('ord-website');
+            if (hp && hp.value) return;
+            const payload = {
+                name: document.getElementById('ord-name').value.trim(),
+                contact: document.getElementById('ord-contact').value.trim(),
+                topic: document.getElementById('ord-topic').value,
+                details: document.getElementById('ord-details').value.trim(),
+                consent: document.getElementById('ord-consent').checked,
+                lang: currentLang,
+                website: ''
+            };
+            btn.disabled = true;
+            status.textContent = 'Надсилаємо заявку...';
+            try {
+                const ctrl = new AbortController();
+                const timer = setTimeout(() => ctrl.abort(), 15000);
+                let res;
+                try {
+                    res = await fetch('/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: ctrl.signal });
+                } finally { clearTimeout(timer); }
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                status.textContent = '✅ Заявку прийнято! Ми зв’яжемося з вами найближчим часом.';
+                document.getElementById('order-form').reset();
+            } catch (err) {
+                status.textContent = '⚠️ Не вдалося надіслати автоматично. Напишіть напряму в Telegram: @pravnichadiya або на euromegastaff@gmail.com';
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        let RE_SCENARIOS = buildScenarios(1000);
         let activeReScenario = 'townhouse';
         let rePhotos = [];
         let rePhotoIdx = 0;
@@ -2048,18 +2961,20 @@
             document.getElementById('re-val-rate').textContent = '$' + rate.toFixed(2).replace('.', ',') + ' / м²';
             document.getElementById('re-val-occ').textContent = Math.round(occ * 100) + '%';
 
-            const capex = RE_LAND_PRICE + area * cfg.costPerSqm;
+            const capex = reLandPrice + area * cfg.costPerSqm;
             const annualNoi = area * rate * 12 * occ * (1 - cfg.opex);
             const monthlyNoi = annualNoi / 12;
             const payback = capex / Math.max(1, annualNoi);
             const roi = (annualNoi / capex) * 100;
 
             document.getElementById('re-kpi-capex').textContent = '$' + Math.round(capex / 1000).toLocaleString('uk-UA') + ' тис.';
+            document.getElementById('re-kpi-capex-sub').textContent = 'Ділянка ($' + Math.round(reLandPrice / 1000).toLocaleString('uk-UA') + ' тис.) + будівництво';
             document.getElementById('re-kpi-noi').textContent = '$' + Math.round(annualNoi).toLocaleString('uk-UA');
             document.getElementById('re-kpi-monthly').textContent = '$' + Math.round(monthlyNoi).toLocaleString('uk-UA') + ' / міс. після витрат';
             document.getElementById('re-kpi-payback').textContent = payback.toFixed(1).replace('.', ',') + ' року';
             document.getElementById('re-kpi-roi').textContent = roi.toFixed(1).replace('.', ',') + '%';
             document.getElementById('re-c7-val').textContent = 'Забудова ≈ ' + area.toLocaleString('uk-UA') + ' м²';
+            updateReelsModalTexts();
         }
 
         function renderReGallery() {
@@ -2146,93 +3061,38 @@
             if (win) win.classList.toggle('hidden');
         }
 
-        function appendSupportMessage(text, isUser) {
-            const box = document.getElementById('support-chat-messages');
-            if (!box) return;
-            const div = document.createElement('div');
-            div.className = 'p-3 rounded-xl border site-border ' + (isUser ? 'ml-6 font-semibold' : 'mr-4');
-            div.style.backgroundColor = isUser ? 'var(--accent-soft)' : 'var(--bg-subpanel)';
-            div.innerHTML = escHtml(text);
-            box.appendChild(div);
-            box.scrollTop = box.scrollHeight;
-        }
+        
 
-        function getSupportBotReply(q) {
-            const low = String(q || '').toLowerCase();
-            if (low.includes('telegram') || low.includes('телеграм') || low.includes('зв’язок')) {
-                return 'Прямий контакт керівника проєктів у Telegram: @pravnichadiya або пошта euromegastaff@gmail.com. Також ви можете залишити заявку у формі нижче.';
-            }
-            if (low.includes('нерухом') || low.includes('ділянк') || low.includes('roi')) {
-                return 'Інтерактивний модуль нерухомості розташований у розділі «Інтерактивна картка та калькулятор активів». Ви можете обрати один із 3 сценаріїв і рухати повзунки CAPEX / NOI / ROI.';
-            }
-            if (low.includes('ai') || low.includes('бот') || low.includes('ші')) {
-                return 'Розробляємо ШІ-асистентів для сайтів і Telegram, автоматизацію воронок та AI-візуал під ключ. Натисніть «Обговорити проєкт», щоб отримати кошторис.';
-            }
-            if (low.includes('прав') || low.includes('iso') || low.includes('будів')) {
-                return 'Супроводжуємо проєкти за стандартами ISO 9001, 14001, 27001, 37001, 42001, 45001, проводимо аудит активів та фінансове моделювання будівництва.';
-            }
-            return 'Ми створюємо кастомні інтерактивні додатки, сайти, калькулятори, AI-системи та забезпечуємо правовий і будівельний супровід. Опишіть задачу у формі заявки або напишіть у Telegram @pravnichadiya.';
-        }
+        
 
-        function askSupportQuick(topic) {
-            appendSupportMessage(topic, true);
-            setTimeout(() => appendSupportMessage(getSupportBotReply(topic), false), 180);
-        }
+        
 
-        function submitSupportQuestion(e) {
-            e.preventDefault();
-            const inp = document.getElementById('support-chat-input');
-            const val = inp ? inp.value.trim() : '';
-            if (!val) return;
-            inp.value = '';
-            appendSupportMessage(val, true);
-            setTimeout(() => appendSupportMessage(getSupportBotReply(val), false), 220);
-        }
+        
 
         function presetOrderTopic(topic) {
             const sel = document.getElementById('ord-topic');
             if (sel) sel.value = topic;
         }
 
-        async function submitOrderForm(e) {
-            e.preventDefault();
-            const btn = document.getElementById('ord-submit-btn');
-            const status = document.getElementById('ord-status');
-            const payload = {
-                name: document.getElementById('ord-name').value.trim(),
-                contact: document.getElementById('ord-contact').value.trim(),
-                topic: document.getElementById('ord-topic').value,
-                details: document.getElementById('ord-details').value.trim()
-            };
-
-            btn.disabled = true;
-            status.textContent = 'Надсилаємо заявку...';
-
-            try {
-                const res = await fetch('/api/order', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                status.textContent = '✅ Заявку прийнято! Ми зв’яжемося з вами найближчим часом.';
-                document.getElementById('order-form').reset();
-            } catch (err) {
-                status.textContent = '⚠️ Серверний endpoint /api/order ще не активовано. Напишіть напряму в Telegram: @pravnichadiya';
-            } finally {
-                btn.disabled = false;
-            }
-        }
+        
 
         (async function initSite() {
-            applyVisitorTheme('violet-studio');
+            applyVisitorTheme('lavender-sage');
             selectReScenario('townhouse');
-            await loadEditorConfigFromStorage();
+            const hasLocal = await loadEditorConfigFromStorage();
+            if (!hasLocal) await loadPublicConfig();
             renderHeroPhoto();
             updatePlayerHeader();
             renderAudioPlaylist();
             renderCarousel();
             renderReGallery();
+            if (reListing) { selectReScenario(activeReScenario); }
+            let lang = 'uk';
+            try { lang = localStorage.getItem(LANG_KEY) || 'uk'; } catch (e) { /* ignore */ }
+            updateChatAuthUI();
+            applyLang(lang);
+            checkImportHash();
+            window.addEventListener('hashchange', checkImportHash);
         })();
     </script>
 </body>

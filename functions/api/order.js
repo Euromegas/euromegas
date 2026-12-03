@@ -7,6 +7,8 @@
 //   EMAIL_TO            — (необов’язково) куди слати лист, за замовчуванням euromegastaff@gmail.com
 //   EMAIL_FROM          — (необов’язково) відправник, за замовчуванням onboarding@resend.dev
 
+const TIMEOUT_MS = 8000;
+const MAX_BODY_BYTES = 20000;
 const LIMITS = { name: 120, contact: 160, industry: 200, note: 2000, module: 140, modules: 30 };
 
 const clip = (v, n) => String(v ?? '').trim().slice(0, n);
@@ -19,19 +21,28 @@ const json = (obj, status = 200) =>
 
 async function sendTelegram(env, html) {
   const ids = String(env.TELEGRAM_CHAT_ID).split(',').map((s) => s.trim()).filter(Boolean);
+  // Збій одного отримувача не повинен скасовувати доставку іншим
   const results = await Promise.all(
-    ids.map((chat_id) =>
-      fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          chat_id,
-          text: html.slice(0, 4000),
-          parse_mode: 'HTML',
-          disable_web_page_preview: true,
-        }),
-      }).then((r) => r.ok)
-    )
+    ids.map(async (chat_id) => {
+      try {
+        const r = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(TIMEOUT_MS),
+          body: JSON.stringify({
+            chat_id,
+            text: html.slice(0, 4000),
+            parse_mode: 'HTML',
+            disable_web_page_preview: true,
+          }),
+        });
+        if (!r.ok) console.error('Telegram error', r.status);
+        return r.ok;
+      } catch (err) {
+        console.error('Telegram request failed', String(err));
+        return false;
+      }
+    })
   );
   return results.some(Boolean);
 }
@@ -44,12 +55,19 @@ async function sendEmail(env, subject, text, replyTo) {
     text,
   };
   if (replyTo) body.reply_to = replyTo;
-  const r = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-  return r.ok;
+  try {
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+      body: JSON.stringify(body),
+    });
+    if (!r.ok) console.error('Resend error', r.status);
+    return r.ok;
+  } catch (err) {
+    console.error('Resend request failed', String(err));
+    return false;
+  }
 }
 
 export async function onRequestPost({ request, env }) {
@@ -57,9 +75,14 @@ export async function onRequestPost({ request, env }) {
   const origin = request.headers.get('Origin');
   if (origin && origin !== new URL(request.url).origin) return json({ ok: false, error: 'forbidden' }, 403);
 
+  const declared = Number(request.headers.get('Content-Length') || 0);
+  if (declared > MAX_BODY_BYTES) return json({ ok: false, error: 'too_large' }, 413);
+
   let data;
   try {
-    data = await request.json();
+    const raw = await request.text();
+    if (raw.length > MAX_BODY_BYTES) return json({ ok: false, error: 'too_large' }, 413);
+    data = JSON.parse(raw);
   } catch {
     return json({ ok: false, error: 'bad_json' }, 400);
   }
@@ -68,8 +91,9 @@ export async function onRequestPost({ request, env }) {
 
   const name = clip(data.name, LIMITS.name);
   const contact = clip(data.contact, LIMITS.contact);
-  const industry = clip(data.industry, LIMITS.industry);
-  const note = clip(data.note, LIMITS.note);
+  const industry = clip(data.industry || data.topic, LIMITS.industry);
+  const note = clip(data.note || data.details, LIMITS.note);
+  const lang = ['uk', 'ru', 'en'].includes(data.lang) ? data.lang : 'uk';
   const modules = (Array.isArray(data.modules) ? data.modules : [])
     .slice(0, LIMITS.modules)
     .map((m) => clip(m, LIMITS.module))
@@ -85,19 +109,20 @@ export async function onRequestPost({ request, env }) {
     `🆕 <b>Нова заявка · ЄВРОМЕГАС</b>\n\n` +
     `👤 <b>Клієнт:</b> ${esc(name)}\n` +
     `📞 <b>Контакт:</b> ${esc(contact)}\n` +
-    `🏢 <b>Галузь:</b> ${esc(industry || '—')}\n` +
-    `🧩 <b>Модулі (${modules.length}):</b>\n${modules.map((m) => '• ' + esc(m)).join('\n') || '—'}\n\n` +
+    `🏢 <b>Напрям:</b> ${esc(industry || '—')}\n` +
+    `🌐 <b>Мова сайту:</b> ${lang.toUpperCase()}\n` +
+    (modules.length ? `🧩 <b>Модулі (${modules.length}):</b>\n${modules.map((m) => '• ' + esc(m)).join('\n')}\n\n` : '\n') +
     `💬 <b>Коментар:</b> ${esc(note || '—')}`;
 
   const mailText =
-    `Нова заявка з сайту ЄВРОМЕГАС\n\nКлієнт: ${name}\nКонтакт: ${contact}\nГалузь: ${industry || '—'}\n\n` +
-    `Модулі (${modules.length}):\n${modules.map((m) => '- ' + m).join('\n') || '—'}\n\nКоментар: ${note || '—'}\n`;
+    `Нова заявка з сайту ЄВРОМЕГАС\n\nКлієнт: ${name}\nКонтакт: ${contact}\nНапрям: ${industry || '—'}\nМова сайту: ${lang.toUpperCase()}\n\n` +
+    (modules.length ? `Модулі (${modules.length}):\n${modules.map((m) => '- ' + m).join('\n')}\n\n` : '') + `Коментар: ${note || '—'}\n`;
 
   const replyTo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) ? contact : undefined;
 
   const jobs = [];
-  if (tgConfigured) jobs.push(sendTelegram(env, tgText).catch(() => false));
-  if (mailConfigured) jobs.push(sendEmail(env, `Нова заявка: ${name}`, mailText, replyTo).catch(() => false));
+  if (tgConfigured) jobs.push(sendTelegram(env, tgText));
+  if (mailConfigured) jobs.push(sendEmail(env, `Нова заявка: ${name}`, mailText, replyTo));
 
   const results = await Promise.all(jobs);
   return results.some(Boolean) ? json({ ok: true }) : json({ ok: false, error: 'delivery_failed' }, 502);
