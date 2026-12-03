@@ -118,8 +118,8 @@ function num(s) {
   return isFinite(n) ? n : 0;
 }
 
-export function parseListing(html) {
-  const out = { title: '', price: 0, currency: 'USD', areaSotki: 0, location: '', purpose: '', description: '', photos: [] };
+export function parseListing(html, sourceUrl) {
+  const out = { title: '', price: 0, currency: 'USD', areaSotki: 0, areaM2: 0, rooms: '', floor: '', location: '', purpose: '', description: '', photos: [], sourceUrl: sourceUrl || '' };
   const ld = jsonLd(html);
   const offer = ld.map((x) => x.offers || (x.price ? x : null)).filter(Boolean).map((o) => (Array.isArray(o) ? o[0] : o))[0];
   out.title = meta(html, 'og:title') || (ld.find((x) => x.name) || {}).name || decode((/<title[^>]*>([^<]*)<\/title>/i.exec(html) || [])[1]);
@@ -142,6 +142,13 @@ export function parseListing(html) {
   if (a) out.areaSotki = num(a[1]);
   if (!out.areaSotki) { a = /(\d+(?:[.,]\d+)?)\s*га\b/i.exec(text); if (a) out.areaSotki = num(a[1]) * 100; }
   if (!out.areaSotki) { a = /(\d[\d\s\u00a0]*(?:[.,]\d+)?)\s*(?:м²|м2|кв\.?\s?м)/i.exec(text); if (a) out.areaSotki = num(a[1]) / 100; }
+  let r = /(\d{1,2})\s*[- ]?\s*(?:кімн|комн|room)/i.exec(text) || /(?:кімнат|комнат)[^\d]{0,12}(\d{1,2})/i.exec(text);
+  if (r) out.rooms = r[1];
+  r = /(\d{1,3})\s*(?:\/|з|из)\s*(\d{1,3})\s*(?:поверх|этаж)/i.exec(text);
+  if (r) out.floor = r[1] + ' / ' + r[2];
+  else { r = /(?:поверх|этаж)[^\d]{0,12}(\d{1,3})/i.exec(text); if (r) out.floor = r[1]; }
+  const am2 = /(\d+(?:[.,]\d+)?)\s*(?:м²|м2|кв\.?\s?м)/i.exec(text);
+  if (am2) out.areaM2 = num(am2[1]);
   const addr = ld.map((x) => x.address || (x.availableAtOrFrom && x.availableAtOrFrom.address)).find(Boolean);
   if (addr) out.location = typeof addr === 'string' ? addr : [addr.addressLocality, addr.addressRegion].filter(Boolean).join(', ');
   if (!out.location) {
@@ -178,7 +185,7 @@ export async function onRequestGet({ request, env }) {
 
   try {
     const html = await fetchHtml(target);
-    const data = parseListing(html);
+    const data = parseListing(html, target.toString());
     if (!data.title && !data.price && !data.areaSotki) return json({ ok: false, error: 'blocked' }, 502);
     return json({ ok: true, data });
   } catch (e) {

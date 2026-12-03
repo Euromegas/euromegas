@@ -91,6 +91,14 @@ const okUrl = (v) => {
   return '';
 };
 
+const listingSource = (v) => {
+  try {
+    const u = new URL(clip(v, 500));
+    const h = u.hostname.toLowerCase();
+    return u.protocol === 'https:' && ['olx.ua', 'dom.ria.com'].some((d) => h === d || h.endsWith('.' + d)) ? u.toString() : '';
+  } catch { return ''; }
+};
+
 // Серверна перевірка структури: жодних data:, javascript: та сторонніх схем
 function sanitizeConfig(raw) {
   const out = { version: 1, publishedAt: new Date().toISOString() };
@@ -107,6 +115,8 @@ function sanitizeConfig(raw) {
       return t;
     })
     .filter((t) => t.src || t.synthPreset);
+  out.loopSingleTrack = raw.loopSingleTrack === true;
+  { const v = Math.round(Number(raw.defaultPlayerVolume)); out.defaultPlayerVolume = isFinite(v) ? Math.max(0, Math.min(100, v)) : 15; }
   out.rePhotos = (Array.isArray(raw.rePhotos) ? raw.rePhotos : []).map(okUrl).filter(Boolean).slice(0, 40);
   const l = raw.reListing;
   if (l && typeof l === 'object') {
@@ -114,6 +124,7 @@ function sanitizeConfig(raw) {
     out.reListing = {
       title: clip(l.title, 140), priceUsd: num(l.priceUsd), areaSotki: num(l.areaSotki),
       location: clip(l.location, 120), purpose: clip(l.purpose, 80), description: clip(l.description, 1500),
+      rooms: clip(l.rooms, 20), floor: clip(l.floor, 20), sourceUrl: listingSource(l.sourceUrl),
       photos: (Array.isArray(l.photos) ? l.photos : []).map(okUrl).filter(Boolean).slice(0, 12),
     };
   }
