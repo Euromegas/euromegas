@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>ЄВРОМЕГАС: імпорт</title>
+<style>
+  body{font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;width:360px;margin:0;padding:14px;color:#1F1A26;background:#F4F0FB}
+  h1{font-size:16px;margin:0 0 8px}
+  .row{margin:8px 0}
+  label{display:block;font-size:12px;font-weight:700;margin-bottom:3px}
+  input{width:100%;box-sizing:border-box;padding:7px 9px;border:1px solid #B9A9DC;border-radius:8px;font:inherit}
+  button{padding:9px 14px;border:0;border-radius:9px;background:#6E41E2;color:#fff;font-weight:700;cursor:pointer}
+  button:disabled{opacity:.5;cursor:default}
+  #status{margin-top:8px;font-weight:700;min-height:18px}
+  #preview{background:#fff;border:1px solid #D8CCF0;border-radius:10px;padding:9px;font-size:12.5px;word-break:break-word}
+  .ok{color:#0F7B4F}.err{color:#B42318}
+</style>
+</head>
+<body>
+  <h1>Імпорт оголошення (OLX / DOM.RIA)</h1>
+  <div id="preview">Відкрийте оголошення на OLX.ua або DOM.RIA і натисніть «Прочитати оголошення».</div>
+  <div class="row"><button id="btn-read">Прочитати оголошення</button></div>
+  <div class="row"><label for="site">Адреса вашого сайту</label><input id="site" type="url" placeholder="https://euromegas.pages.dev"></div>
+  <div class="row"><button id="btn-send" disabled>Передати на сайт</button></div>
+  <div id="status" role="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
