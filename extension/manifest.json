@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "ЄВРОМЕГАС: імпорт оголошень",
+  "version": "1.0.0",
+  "description": "Бере оголошення з OLX.ua та DOM.RIA і передає його в картку нерухомості на сайті ЄВРОМЕГАС.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://olx.ua/*",
+    "https://*.olx.ua/*",
+    "https://dom.ria.com/*",
+    "https://*.dom.ria.com/*",
+    "https://euromegas.pages.dev/*"
+  ],
+  "action": {
+    "default_title": "Імпорт оголошення в ЄВРОМЕГАС",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
