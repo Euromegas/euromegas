@@ -447,8 +447,74 @@ export function fromText(text) {
   r = /(\d{1,3})\s*(?:\/|з|из)\s*(\d{1,3})\s*(?:поверх|этаж)/i.exec(t);
   if (r) out.floor = r[1] + ' / ' + r[2]; else { r = /(?:поверх|этаж)[^\d]{0,12}(\d{1,3})/i.exec(t); if (r) out.floor = r[1]; }
   const loc = /(?:м\.|місто|с\.|село|смт|селище)\s*[А-ЯІЇЄҐA-Z][А-Яа-яІіЇїЄєҐґ’'\- A-Za-z]{2,30}/.exec(t);
-  if (loc) out.location = loc[0].trim();
+  if (loc) out.location = cleanLocation(loc[0]);
   return out;
+}
+
+// ---- Розбір цін: загальна ціна, ціна землі (за сотку / всього) і ціна нерухомості розділяються за контекстом ----
+function extractPrices(src) {
+  var text = String(src || '').slice(0, 20000);
+  var out = { price: 0, currency: '', landUnit: 0, landTotal: 0, building: 0 };
+  function pn(s) {
+    var t = String(s).replace(/[   \s]/g, '');
+    if (/^\d{1,3}([.,]\d{3})+$/.test(t)) t = t.replace(/[.,]/g, '');
+    else t = t.replace(',', '.');
+    var n = parseFloat(t);
+    return isFinite(n) ? n : 0;
+  }
+  function cur(c) {
+    c = String(c).toLowerCase();
+    if (/\$|usd|дол|у\.?\s?о/.test(c)) return 'USD';
+    if (/€|eur/.test(c)) return 'EUR';
+    return 'UAH';
+  }
+  var items = [];
+  var re = /(\d[\d\s  .,]*\d|\d)\s*(\$|usd|у\.?\s?о\.?|дол\.?|€|eur|грн|uah|₴)/gi, m;
+  while ((m = re.exec(text))) items.push({ amount: pn(m[1]), cur: cur(m[2]), at: m.index, end: m.index + m[0].length });
+  var re2 = /(\$|€|₴)\s*(\d[\d\s  .,]*\d|\d)/g;
+  while ((m = re2.exec(text))) {
+    var dup = items.some(function (x) { return m.index < x.end && m.index + m[0].length > x.at; });
+    if (!dup) items.push({ amount: pn(m[2]), cur: cur(m[1]), at: m.index, end: m.index + m[0].length });
+  }
+  items.sort(function (a, b) { return a.at - b.at; });
+  var SOT = '(?:1\\s*)?сот';
+  var mainItem = null;
+  items.forEach(function (it) {
+    if (!(it.amount > 0)) return;
+    var before = text.slice(Math.max(0, it.at - 45), it.at).toLowerCase();
+    var after = text.slice(it.end, it.end + 32).toLowerCase();
+    var kind = 'main';
+    if (new RegExp('^\\s*(?:\\/|за|per|/)\\s*' + SOT).test(after) || new RegExp('(?:ціна|цена|вартість|стоимость|price)\\s*(?:за\\s*)?' + SOT + '[а-яі]*[^\\d$€₴]{0,12}$').test(before)) kind = 'unit';
+    else if (/^\s*(?:за\s*)?(?:ділянк|земл|участ|земельн)/.test(after) || /(?:ділянк|земл|участ|земельн)[а-яіїє]*[^\d$€₴]{0,40}$/.test(before)) kind = 'land';
+    else if (/^\s*(?:за\s*)?(?:будинок|будинк|будівл|нерухом|недвиж|котедж|таунхаус|споруд)/.test(after) || /(?:будинок|будинку|будинк|будівл|нерухом|недвиж|котедж|таунхаус|споруд)[а-яіїє]*[^\d$€₴]{0,40}$/.test(before)) kind = 'building';
+    it.kind = kind;
+    if (kind === 'main' && !mainItem) mainItem = it;
+  });
+  if (mainItem) { out.price = mainItem.amount; out.currency = mainItem.cur; }
+  items.forEach(function (it) {
+    if (it === mainItem || !(it.amount > 0)) return;
+    if (out.currency && it.cur !== out.currency) return;
+    if (!out.currency) out.currency = it.cur;
+    if (it.kind === 'unit' && !out.landUnit) out.landUnit = it.amount;
+    else if (it.kind === 'land' && !out.landTotal) out.landTotal = it.amount;
+    else if (it.kind === 'building' && !out.building) out.building = it.amount;
+  });
+  if (!out.price) {
+    // немає «чистої» загальної ціни: беремо суму частин або перше згадування
+    if (out.landTotal && out.building) out.price = out.landTotal + out.building;
+    else if (out.building) out.price = out.building + (out.landTotal || 0);
+    else if (items.length && !out.landUnit) { out.price = items[0].amount; out.currency = items[0].cur; }
+  }
+  return out;
+}
+function cleanLocation(s) {
+  var t = String(s == null ? '' : s);
+  t = t.replace(/(?:[Мм]ісцезнаходження|[Мм]естоположение|[Рр]озташування|[Рр]озміщення|[Лл]окація|[Аа]дреса|[Аа]дрес)(?![а-яіїєґ])\s*:?\s*/g, ' ');
+  t = t.replace(/\s*(?:Показати на карті|Показать на карте|Сьогодні|Вчора|Сегодня|Вчера)(?![а-яіїєґ]).*$/i, '');
+  t = t.replace(/\s+/g, ' ').trim();
+  t = t.replace(/^[A-ZА-ЯІЇЄҐ](?=\s+[A-ZА-ЯІЇЄҐ][а-яіїєґa-z])\s+/, '');
+  t = t.replace(/^[\s,;:–—-]+|[\s,;:–—-]+$/g, '');
+  return t.slice(0, 80);
 }
 
 function classifyPrice(text) {
@@ -500,10 +566,23 @@ export function parseListing(html, sourceUrl = '') {
   else if (/комерційн/.test(low)) out.purpose = 'Комерційна';
   else if (/сільськогосп/.test(low)) out.purpose = 'Сільськогосподарська';
   else if (/іжс|житлов|під забудову/.test(low)) out.purpose = 'Житлова забудова';
+  // Ціна землі та ціна нерухомості: шукаємо лише в заголовку й описі (не в блоці «схожі оголошення»)
+  out.landUnit = 0; out.landTotal = 0; out.building = 0;
+  const px = extractPrices(out.title + '\n' + out.description);
+  const sameCur = !px.currency || !out.currency || px.currency === out.currency;
+  const area = out.areaSotki || 0;
+  if (sameCur) {
+    if (px.landUnit > 0 && (!out.price || !area || px.landUnit * area <= out.price * 1.001)) out.landUnit = px.landUnit;
+    if (px.landTotal > 0 && (!out.price || px.landTotal <= out.price * 1.001)) out.landTotal = px.landTotal;
+    if (px.building > 0 && (!out.price || px.building <= out.price * 1.001)) out.building = px.building;
+  }
+  if (!out.landUnit && out.landTotal && area) out.landUnit = out.landTotal / area;
+  // Якщо джерело віддало саме ціну за сотку, перераховуємо загальну ціну окремо
+  if (out.priceKind === 'land-unit' && out.price && area && !out.landUnit) { out.landUnit = out.price; out.price = Math.round(out.price * area); out.priceKind = 'land-total'; if (out.priceInfo) out.priceInfo.amount = out.price; }
   out.photos = collectPhotos(photosRaw, sourceUrl || 'https://example.invalid/');
   out.title = String(out.title).replace(/\s+/g, ' ').trim().slice(0, 140);
   out.description = String(out.description).trim().slice(0, 1500);
-  out.location = String(out.location || '').trim().slice(0, 120);
+  out.location = cleanLocation(out.location);
   if (out.areaM2 && !out.areaSotki && /ділянк|участок|земельн/.test(low) === false) { /* квартира/дом: площадь остаётся в м² */ }
   try { const h = new URL(sourceUrl).hostname; out.source = /olx\./.test(h) ? 'olx' : /ria\.com/.test(h) ? 'domria' : h; } catch { out.source = ''; }
   return out;

@@ -257,7 +257,7 @@ export function sanitizeConfig(raw) {
   if (l && typeof l === 'object') {
     const num = (v) => { const n = Number(v); return isFinite(n) && n > 0 && n < 1e10 ? n : 0; };
     out.reListing = {
-      title: clip(l.title, 140), priceUsd: num(l.priceUsd), areaSotki: num(l.areaSotki),
+      title: clip(l.title, 140), priceUsd: num(l.priceUsd), landUnitUsd: num(l.landUnitUsd), buildingUsd: num(l.buildingUsd), areaSotki: num(l.areaSotki),
       location: clip(l.location, 120), purpose: clip(l.purpose, 80), description: clip(l.description, 1500),
       rooms: clip(l.rooms, 20), floor: clip(l.floor, 20), sourceUrl: listingSource(l.sourceUrl),
       photos: (Array.isArray(l.photos) ? l.photos : []).map(okUrl).filter(Boolean).slice(0, 12),

@@ -60,6 +60,7 @@ async function sendToSite() {
   await chrome.storage.sync.set({ siteUrl: site });
   const payload = {
     title: listing.title, price: listing.price, currency: listing.currency,
+    landUnit: listing.landUnit, landTotal: listing.landTotal, building: listing.building,
     areaSotki: listing.areaSotki || undefined, areaM2: listing.areaM2 || undefined,
     rooms: listing.rooms, floor: listing.floor, location: listing.location, purpose: listing.purpose,
     description: listing.description, photos: listing.photos, sourceUrl: listing.sourceUrl
