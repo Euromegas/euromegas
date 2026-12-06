@@ -1,7 +1,7 @@
 // Cloudflare Pages Function: POST /api/broadcast
 // Точкова Email-розсилка (до 50 адрес за запуск) через Resend + звіт власнику в Telegram.
 //
-// Потрібні секрети: OWNER_SECRET_KEY, RESEND_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
+// Потрібні секрети: OWNER_SECRET_KEY (резервне ім’я OWNER_KEY), RESEND_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
 // Необов’язково: EMAIL_FROM (відправник з ПІДТВЕРДЖЕНОГО домену у Resend), EMAIL_TO (адреса для відповідей).
 //
 // ВАЖЛИВО:
@@ -55,9 +55,9 @@ async function setFails(ip, n) {
 }
 
 const COPY = {
-  uk: { subject: 'Запрошення переглянути інтерактивну демоверсію ЄВРОМЕГАС', hello: (n) => (n ? 'Вітаю, ' + n + '!' : 'Вітаю!'), button: 'Відкрити сайт', unsub: 'Це персональне запрошення від студії ЄВРОМЕГАС. Якщо ви не хочете отримувати такі листи, дайте відповідь на цей лист зі словом «Відписатися» — ми більше не будемо вам писати.', unsubLink: 'Відписатися', unsubSubject: 'Відписатися' },
-  ru: { subject: 'Приглашение посмотреть интерактивную демоверсию ЕВРОМЕГАС', hello: (n) => (n ? 'Здравствуйте, ' + n + '!' : 'Здравствуйте!'), button: 'Открыть сайт', unsub: 'Это персональное приглашение от студии ЕВРОМЕГАС. Если вы не хотите получать такие письма, ответьте на это письмо словом «Отписаться» — мы больше не будем вам писать.', unsubLink: 'Отписаться', unsubSubject: 'Отписаться' },
-  en: { subject: 'An invitation to see the EUROMEGAS interactive demo', hello: (n) => (n ? 'Hello, ' + n + '!' : 'Hello!'), button: 'Open the site', unsub: 'This is a personal invitation from the EUROMEGAS studio. If you do not want to receive such emails, reply with the word “Unsubscribe” and we will not write to you again.', unsubLink: 'Unsubscribe', unsubSubject: 'Unsubscribe' },
+  uk: { subject: 'Запрошення переглянути інтерактивну демоверсію AI Production Lab', hello: (n) => (n ? 'Вітаю, ' + n + '!' : 'Вітаю!'), button: 'Відкрити сайт', unsub: 'Це персональне запрошення від студії AI Production Lab. Якщо ви не хочете отримувати такі листи, дайте відповідь на цей лист зі словом «Відписатися» — ми більше не будемо вам писати.', unsubLink: 'Відписатися', unsubSubject: 'Відписатися' },
+  ru: { subject: 'Приглашение посмотреть интерактивную демоверсию AI Production Lab', hello: (n) => (n ? 'Здравствуйте, ' + n + '!' : 'Здравствуйте!'), button: 'Открыть сайт', unsub: 'Это персональное приглашение от студии AI Production Lab. Если вы не хотите получать такие письма, ответьте на это письмо словом «Отписаться» — мы больше не будем вам писать.', unsubLink: 'Отписаться', unsubSubject: 'Отписаться' },
+  en: { subject: 'An invitation to see the AI Production Lab interactive demo', hello: (n) => (n ? 'Hello, ' + n + '!' : 'Hello!'), button: 'Open the site', unsub: 'This is a personal invitation from the AI Production Lab studio. If you do not want to receive such emails, reply with the word “Unsubscribe” and we will not write to you again.', unsubLink: 'Unsubscribe', unsubSubject: 'Unsubscribe' },
 };
 
 export function buildLink(siteUrl) {
@@ -81,7 +81,7 @@ export function renderEmail({ lang, name, text, link, replyTo }) {
   const html = '<!DOCTYPE html><html lang="' + lang + '"><body style="margin:0;padding:24px;background:#EFEAF9;font-family:Arial,Helvetica,sans-serif;">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">' +
     '<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FFFFFF;border-radius:16px;padding:28px;">' +
-    '<tr><td><div style="font-size:22px;font-weight:800;letter-spacing:1px;color:#10B981;margin-bottom:18px;">EUROMEGAS</div>' +
+    '<tr><td><div style="font-size:22px;font-weight:800;letter-spacing:1px;color:#10B981;margin-bottom:18px;">AI Production Lab</div>' +
     body +
     '<p style="margin:22px 0;"><a href="' + esc(link) + '" style="display:inline-block;background:#6E41E2;color:#FFFFFF;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;">' + esc(c.button) + '</a></p>' +
     '<hr style="border:none;border-top:1px solid #E5E0F2;margin:22px 0 12px;">' +
@@ -128,12 +128,15 @@ export async function onRequestPost(context) {
   const origin = request.headers.get('Origin');
   if (origin && origin !== new URL(request.url).origin) return json({ ok: false, error: 'forbidden' }, 403);
 
-  if (!env.OWNER_SECRET_KEY || env.OWNER_SECRET_KEY.length < 12) return json({ ok: false, error: 'forbidden' }, 403);
+  const secret = String(env.OWNER_SECRET_KEY || env.OWNER_KEY || '');
+  if (secret.length < 12) return json({ ok: false, error: 'forbidden' }, 403);
 
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
   const fails = await getFails(ip);
   if (fails >= MAX_FAILS) { await sleep(FAIL_DELAY_MS); return json({ ok: false, error: 'Забагато невдалих спроб. Спробуйте пізніше.' }, 429); }
-  if (!(await safeEqual(request.headers.get('X-Owner-Key') || '', env.OWNER_SECRET_KEY))) {
+  const key = request.headers.get('X-Owner-Key');
+  if (!key) return json({ ok: false, error: 'missing_key', message: 'Не передан заголовок X-Owner-Key.' }, 401);
+  if (!(await safeEqual(key, secret))) {
     await setFails(ip, fails + 1);
     await sleep(FAIL_DELAY_MS);
     return json({ ok: false, error: 'forbidden' }, 403);
@@ -175,7 +178,7 @@ export async function onRequestPost(context) {
   if (!recipients.length) return json({ ok: false, error: 'no_recipients' }, 400);
   if (recipients.length > MAX_RECIPIENTS) return json({ ok: false, error: 'too_many_recipients', max: MAX_RECIPIENTS }, 400);
 
-  const from = env.EMAIL_FROM || 'ЄВРОМЕГАС <onboarding@resend.dev>';
+  const from = env.EMAIL_FROM || 'AI Production Lab <onboarding@resend.dev>';
   const replyTo = env.EMAIL_TO || 'euromegastaff@gmail.com';
   const started = Date.now();
   const results = [];

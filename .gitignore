@@ -1,2 +1,28 @@
+# Системные файлы и кеши
 .DS_Store
-*.zip
+._*
+Thumbs.db
+desktop.ini
+.Spotlight-V100
+.Trashes
+
+# Секреты и локальные настройки
+.env
+.env.*
+.dev.vars
+
+# Зависимости и сборка
+node_modules/
+.wrangler/
+.cache/
+
+# Логи и временные файлы
+*.log
+*.tmp
+*.temp
+*.swp
+*~
+
+# Редакторы
+.idea/
+.vscode/

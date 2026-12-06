@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "ЄВРОМЕГАС: імпорт оголошень",
+  "name": "AI Production Lab: імпорт оголошень",
   "version": "1.0.0",
-  "description": "Бере оголошення з OLX.ua та DOM.RIA і передає його в картку нерухомості на сайті ЄВРОМЕГАС.",
+  "description": "Бере оголошення з OLX.ua та DOM.RIA і передає його в картку нерухомості на сайті AI Production Lab.",
   "permissions": [
     "activeTab",
     "scripting",
@@ -16,7 +16,7 @@
     "https://euromegas.pages.dev/*"
   ],
   "action": {
-    "default_title": "Імпорт оголошення в ЄВРОМЕГАС",
+    "default_title": "Імпорт оголошення в AI Production Lab",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icon16.png",

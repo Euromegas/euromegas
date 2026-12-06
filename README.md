@@ -1,17 +1,20 @@
-# ЄВРОМЕГАС v5: установка, публикация, расширение
+# AI Production Lab v6: установка, публикация, расширение
 
-## Состав пакета (ничего не лишнее, ничего не пропущено)
+## Структура репозитория (ничего не лишнее, ничего не пропущено)
 ```
 index.html  404.html  _headers  og-image.png  README.md  HANDOFF.md  publish.command  .gitignore
 functions/api/  broadcast.js  chat.js  import-listing.js  order.js  publish.js  send-email.js
 extension/      manifest.json  content.js  popup.html  popup.js  icon16.png  icon48.png  icon128.png
 ```
-`public-config.json` и папку `assets/` создаёт сама кнопка «🌐 Опублікувати для всіх». Папку `functions` не переименовывайте.
+`public-config.json` и папку `assets/` создаёт сама кнопка «🌐 Опублікувати для всіх». Папку `functions` не переименовывайте. Файл `.gitignore` исключает `.DS_Store`, `.env`, `.env.*`, `node_modules/`, `*.log` и временные файлы.
+
+## Оформление
+Сайт выполнен в тёмной технологичной эстетике «AI Production Lab»: фон `#11100E → #181512 → #0E0D0B`, карточки `#1A1815` / `#1F1C18` с рамкой `rgba(255,255,255,0.08)`, плашки `#24211D` / `#2A2621`, текст `#F5F5F4` / `#D6D3D1` / `#A8A29E`. Акценты: коралловый `#E07A5F` (номера и цифры), голубой `#5B9CF6` (кнопки, «Production»), изумрудный `#34D399` (готово), красный `#E05A47` (ошибки). Переключатель из 9 тёмных палитр (массив `THEMES` в `index.html`) работает локально в браузере посетителя. Типографическая шкала задана переменными `--fs-display`, `--fs-h2`, `--fs-h3`, `--fs-body`, `--fs-small` через `clamp()`. `404.html` и `extension/popup.html` оформлены в той же гамме.
 
 ## Как залить в GitHub (ветка, к которой подключён Cloudflare Pages)
 1. Разложите файлы командой установки (она ничего не отправляет и не перезаписывает чужое).
-2. Если репозиторий `Euromegas/euromegas` ещё не создан: github.com → New repository → `euromegas` → без README.
-3. В папке `~/Desktop/euromegas-deploy`: `git add -A && git commit -m "ЄВРОМЕГАС v5" && git push -u origin main` (при запросе пароля вставьте **персональный токен** GitHub, не пароль). Если в репозитории уже есть файлы, сначала `git pull --rebase origin main` и посмотрите различия.
+2. Если репозиторий `ВАШ-ЛОГИН/ВАШ-РЕПОЗИТОРИЙ` ещё не создан: github.com → New repository → любое имя → без README.
+3. В папке проекта: `git add -A && git commit -m "AI Production Lab v6" && git push -u origin main` (при запросе пароля вставьте **персональный токен** GitHub, не пароль). Если в репозитории уже есть файлы, сначала `git pull --rebase origin main` и посмотрите различия.
 4. Дальше обновления делаются двойным кликом по `publish.command`.
 
 ## Проверка пересборки на Cloudflare Pages (до проверки в браузере)
@@ -24,7 +27,7 @@ extension/      manifest.json  content.js  popup.html  popup.js  icon16.png  ico
 |---|---|
 | `OWNER_SECRET_KEY` | публикация, email-рассылки, импорт по ссылке (12–32 символа: буквы, цифры, спецсимволы) |
 | `DEVELOPER_SECRET_KEY` | необязательно: второй ключ «режима разработчика» только для `/api/send-email` |
-| `GITHUB_TOKEN`, `GITHUB_REPO` (`Euromegas/euromegas`) | публикация в GitHub (токен fine-grained: только этот репозиторий, Contents: Read and write) |
+| `GITHUB_TOKEN`, `GITHUB_REPO` (`ВАШ-ЛОГИН/ВАШ-РЕПОЗИТОРИЙ`) | публикация в GitHub (токен fine-grained: только этот репозиторий, Contents: Read and write) |
 | `RESEND_API_KEY`, `EMAIL_FROM`, `EMAIL_TO` | письма. Без подтверждённого домена в Resend письма уходят только владельцу аккаунта |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | заявки, чат, отчёты |
 | `GEMINI_API_KEY`, `GEMINI_MODEL`, привязка `AI` | ИИ-чат (необязательно; без них отвечают правила) |
@@ -41,7 +44,7 @@ extension/      manifest.json  content.js  popup.html  popup.js  icon16.png  ico
 1. Откройте `chrome://extensions` (Edge: `edge://extensions`), включите **Режим разработчика**.
 2. **Загрузить распакованное расширение** → выберите папку `extension`.
 3. Откройте оголошення на olx.ua / dom.ria.com → значок расширения → «Прочитати оголошення» → «Передати на сайт». Откройте режим редактора и нажмите «Застосувати до картки».
-Свой домен вместо `euromegas.pages.dev`: добавьте его в `host_permissions` в `manifest.json`.
+Свой домен вместо `euromegas.pages.dev`: добавьте его в `host_permissions` в `extension/manifest.json` и в адрес по умолчанию в `extension/popup.js`. Технический адрес `euromegas.pages.dev` и почта `euromegastaff@gmail.com` сохранены, чтобы не ломать деплой и приём писем.
 Селекторы площадок меняются; что не найдено, дописывается вручную в окне импорта. Проверено на тестовой разметке, не на живых сайтах.
 
 ## Важно знать

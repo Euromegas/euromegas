@@ -1,6 +1,6 @@
 #!/bin/bash
 # =====================================================================
-#  ЄВРОМЕГАС — публікація оновлень сайту (macOS)
+#  AI Production Lab — публікація оновлень сайту (macOS)
 #
 #  ЯК КОРИСТУВАТИСЯ
 #  1. Змініть index.html (або будь-які інші файли в цій папці).
@@ -31,7 +31,7 @@ pause_and_exit() {
   exit "${1:-0}"
 }
 
-echo "=== ЄВРОМЕГАС: публікація оновлень ==="
+echo "=== AI Production Lab: публікація оновлень ==="
 echo
 
 # 1. Перевіряємо, що проєкт на місці
@@ -70,7 +70,7 @@ fi
 # 4. Ім’я та пошта автора комітів (потрібні Git один раз)
 if [ -z "$(git config user.name)" ]; then
   read -r -p "Ваше ім’я для підпису змін (наприклад, Юрій): " GIT_NAME
-  git config user.name "${GIT_NAME:-Euromegas}"
+  git config user.name "${GIT_NAME:-AI Production Lab}"
 fi
 if [ -z "$(git config user.email)" ]; then
   read -r -p "Ваш email для підпису змін: " GIT_MAIL

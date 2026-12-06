@@ -49,7 +49,7 @@ async function sendTelegram(env, html) {
 
 async function sendEmail(env, subject, text, replyTo) {
   const body = {
-    from: env.EMAIL_FROM || 'ЄВРОМЕГАС <onboarding@resend.dev>',
+    from: env.EMAIL_FROM || 'AI Production Lab <onboarding@resend.dev>',
     to: [env.EMAIL_TO || 'euromegastaff@gmail.com'],
     subject,
     text,
@@ -106,7 +106,7 @@ export async function onRequestPost({ request, env }) {
   if (!tgConfigured && !mailConfigured) return json({ ok: false, error: 'not_configured' }, 503);
 
   const tgText =
-    `🆕 <b>Нова заявка · ЄВРОМЕГАС</b>\n\n` +
+    `🆕 <b>Нова заявка · AI Production Lab</b>\n\n` +
     `👤 <b>Клієнт:</b> ${esc(name)}\n` +
     `📞 <b>Контакт:</b> ${esc(contact)}\n` +
     `🏢 <b>Напрям:</b> ${esc(industry || '—')}\n` +
@@ -115,7 +115,7 @@ export async function onRequestPost({ request, env }) {
     `💬 <b>Коментар:</b> ${esc(note || '—')}`;
 
   const mailText =
-    `Нова заявка з сайту ЄВРОМЕГАС\n\nКлієнт: ${name}\nКонтакт: ${contact}\nНапрям: ${industry || '—'}\nМова сайту: ${lang.toUpperCase()}\n\n` +
+    `Нова заявка з сайту AI Production Lab\n\nКлієнт: ${name}\nКонтакт: ${contact}\nНапрям: ${industry || '—'}\nМова сайту: ${lang.toUpperCase()}\n\n` +
     (modules.length ? `Модулі (${modules.length}):\n${modules.map((m) => '- ' + m).join('\n')}\n\n` : '') + `Коментар: ${note || '—'}\n`;
 
   const replyTo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) ? contact : undefined;

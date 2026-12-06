@@ -1,5 +1,5 @@
 // Cloudflare Pages Function: POST /api/chat
-// ШІ-асистент студії «ЄВРОМЕГАС» + дублювання діалогу власнику в Telegram.
+// ШІ-асистент студії «AI Production Lab» + дублювання діалогу власнику в Telegram.
 //
 // Секрети / налаштування (Cloudflare Pages → Settings):
 //   GEMINI_API_KEY    — ключ Google AI Studio (необов’язково)
@@ -15,7 +15,7 @@ const TIMEOUT_MS = 12000;
 const MAX_BODY = 20000;
 const LANGS = { uk: 'Ukrainian', ru: 'Russian', en: 'English' };
 
-const SYSTEM_PROMPT = (lang) => `You are the website assistant of the studio "EUROMEGAS" (ЄВРОМЕГАС).
+const SYSTEM_PROMPT = (lang) => `You are the website assistant of the studio "AI Production Lab".
 Services: custom interactive apps and websites, AI systems and automation (assistants, Telegram bots, CRM integrations), video engineering and Reels, legal / ISO / audit support, construction and investment real estate (interactive property calculator with CAPEX, NOI, payback, ROI).
 Rules:
 - Answer ONLY in ${LANGS[lang] || 'Ukrainian'}. Be warm, concise (max 110 words), practical.
